@@ -584,7 +584,7 @@ evidence/
 ```
 File names: `YYYY-MM-DD_<type>_<short-description>.<ext>` (e.g. `2026-11-12_approval_charter-signed.pdf`). Types:
 approval, email, meeting, screenshot, commit-log, test-report, receipt, progress-update, uat, handover.
-Git commit history is exported to the evidence folder at each progress update (`git log --date=iso > …`).
+Git commit history is exported to the evidence folder at each progress update **without author names or emails** (`git log --date=iso --format='%h  %ad  %s' --stat > …`).
 
 ---
 
