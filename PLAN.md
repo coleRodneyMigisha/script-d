@@ -1,0 +1,633 @@
+# PLAN.md: Scripted Project Management Plan
+
+| Field | Value |
+|---|---|
+| Project | **Scripted**: lecturer–student assessment & auto-marking web app |
+| Exam | SYE3104 Software Project Management, practical (40 marks), individual |
+| Duration | **Thu 12 Nov 2026 – Wed 25 Nov 2026** (14 calendar days). Week 1 = 12–18 Nov, Week 2 = 19–25 Nov |
+| Document version | v0.95 draft (11 Nov 2026), revised against the exam paper. Becomes **baseline v1.0** at M1 (Fri 13 Nov) |
+| Project manager (accountable) | Student (you) |
+| Sponsor / approving stakeholder | Course lecturer |
+| Editable schedule | `deliverables/Scripted_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
+| Editable budget | `deliverables/Scripted_Budget.xlsx` (Budget, Reserve log) |
+| Evidence | `evidence/` (dated folders, see §13.5) |
+| Daily tracker | `task` planner; every task's notes start with `SPM-Project` |
+
+**How to use this file day to day:** each morning open today's rows in [§4](#4-schedule-day-by-day), work critical-path
+(CP) tasks first and tick them in the planner. Each evening fill the yellow cells in `Scripted_Schedule.xlsx`, add
+the status-log row, and save any evidence into today's `evidence/YYYY-MM-DD/` folder.
+
+---
+
+## 0. Exam requirements → where this plan answers them
+
+The exam says assessors judge **project management performance, documented decisions and learning, not product
+sophistication**, and that completing a complex software product is not expected. The product scope below is
+deliberately small for that reason; about 30% of the hours go to PM documents, evidence and the report.
+
+| Exam part | Marks | Required | Where in this plan | Evidence produced |
+|---|---|---|---|---|
+| (a) Charter | 4 | Problem/opportunity, justification, measurable objectives, deliverables, scope boundaries, success criteria, sponsor, key assumptions | §1 | Signed/approved charter (T03–T04) |
+| (b) Stakeholders | 3 | Stakeholder register, engagement plan, roles & responsibilities incl. helpers and own accountable role | §2 | Register, engagement matrix, RACI |
+| (c) WBS, schedule, budget | 9 (WBS 3, schedule 4, budget 2) | Deliverable-based WBS ≥ 8 work packages; linked schedule/Gantt with dependencies & milestones; itemised budget with contingency & assumptions | §3, §4, §5, §12 | `Scripted_Schedule.xlsx`, `Scripted_Budget.xlsx` |
+| (d) Risk, comms, quality | 5 | Risk register ≥ 5 risks (P, I, priority, response, owner); communication plan; measurable quality/acceptance criteria | §7, §8, §9 | Risk register + review log |
+| (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | §10, §11 | Progress updates #1 (18 Nov) & #2 (22 Nov), issue log, change log |
+| (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | §13 | Closure pack (T45–T48) |
+| (g) Defence | 6 (evidence 4, response 2) | Explain key decisions; respond to examiner-proposed delay, cost increase or scope change | §15 | Defence notes (T51) |
+| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | §14 | Submitted 25 Nov (M8) |
+
+### 0.1 Integrity rules for this project
+1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and signs acceptance. Nothing is role-played or back-dated.
+2. **Changes are recorded as they actually happen**: who raised them, when, and how. If no real change happens by Sat 21 Nov, a **clearly labelled HYPOTHETICAL** change analysis is written instead (T37). A planned scenario is never presented as a real event.
+3. **Pre-period work is disclosed.** This plan was first drafted on 11 Nov 2026, the day before the 14-day period. The drafts are kept in `evidence/2026-11-11/` and the report says so.
+4. **AI assistance.** Check the UCU examination guidelines on AI tools and disclose any assistance as they require (exam instruction 1).
+5. **No personal data.** Test data is synthetic; UAT testers are identified by role (e.g. "Tester A") in the report; no student numbers, phone numbers or photos of faces in evidence.
+
+---
+
+## 1. Project charter
+
+### 1.1 Problem / opportunity
+Lecturers mark every test, assignment and exam script by hand against the same marking guide, which takes many
+hours for each assessment and delays feedback. The topics actually covered in class are not recorded in one place,
+so setting exercises that match what was taught is also slow.
+
+### 1.2 Justification
+A small web app that records course content, builds assessments from it, and marks every submission automatically
+against one marking guide would cut the lecturer's marking time for objective questions to minutes and give
+students faster, consistent feedback. The project is also a bounded, 14-day vehicle for demonstrating the full
+project management life cycle, as the exam requires.
+
+### 1.3 Measurable objectives
+| # | Objective | Measure | By |
+|---|---|---|---|
+| O1 | Lecturer can record course content and build a test, assignment or exam from topic-tagged questions | All 3 assessment types created from recorded topics during UAT | Sun 15 Nov (built), Mon 23 Nov (UAT) |
+| O2 | Students can submit answers online before a deadline | 100% of UAT submissions stored with timestamps; late submissions blocked | Mon 16 Nov |
+| O3 | Every submission is marked automatically against one marking guide | Objective items: **100%** agreement with hand-marking on a 30-submission test set | Tue 17 Nov (built), Wed 18 Nov (verified) |
+| O4 | Lecturer can review, override and export results | Override and CSV export pass UAT | Tue 17 Nov |
+| O5 | Run and evidence the full PM life cycle within 14 days and within budget | All artifacts in §13.2 complete; cash spend ≤ UGX 6,900 cost baseline; effort within +10% of 97.5 h | Wed 25 Nov |
+
+### 1.4 Deliverables
+**Project management:** charter; stakeholder register & engagement plan; WBS; schedule/Gantt; budget; risk register;
+communication plan; quality & acceptance criteria; 2 progress updates; issue log; change log; acceptance record;
+handover record; planned vs actual expenditure; lessons learned; archive index; final report (PDF).
+**Product:** Scripted web app v1.0 (source + README), user guide, UAT results.
+
+### 1.5 Scope boundaries
+**In scope (MoSCoW)**
+
+| Priority | Feature |
+|---|---|
+| Must | Two roles, lecturer and student, with login and role-based access |
+| Must | Course content log: topics covered per week |
+| Must | Question bank tagged by topic: MCQ, true/false, exact text, numeric (with tolerance) |
+| Must | Assessment builder: test, assignment or exam, built from topics |
+| Must | Student flow: view, answer, submit before the deadline |
+| Must | One marking guide per assessment; automatic marking of every submission |
+| Must | Results per student and per question; lecturer override; CSV export |
+| Should | Simple results dashboard (per-question and per-topic averages) |
+| Should | UI polish & accessibility pass; input validation and hardening |
+| Could | Short-answer keyword marking with partial credit (only if SPI ≥ 1 on 18 Nov) |
+
+**Out of scope:** essay/AI marking; AI question generation; paper/hard-copy assessments (unless added through a
+real, approved change); OCR scanning; LMS/SSO integration; plagiarism checks; notifications; hosting/production
+deployment (runs locally); real student data.
+
+### 1.6 Success criteria
+1. Lecturer approves the charter (M0) and signs acceptance of the deliverables (M7).
+2. All **Must** features pass UAT; 0 open critical/high defects at release.
+3. Marking accuracy: 100% agreement on objective items; results deterministic.
+4. Delivered and submitted by Wed 25 Nov 2026.
+5. Cash spend within the UGX 6,900 cost baseline (contingency included); effort ≤ 107 h (+10% of 97.5 h).
+6. Two progress updates sent on time; every change (real or hypothetical) documented through the change process.
+
+### 1.7 Key assumptions
+- A1. Individual project: the student holds the PM, analyst, developer and tester roles (exam requires individual work).
+- A2. The lecturer is available for approval on 12 Nov, a change decision on 19 Nov if needed, and UAT/acceptance on 23 Nov (in person or by email).
+- A3. About 6–8.5 focused hours per day, weekends included.
+- A4. Printing costs UGX 200–500 per page (student's quote); planned at 500. No data-bundle, transport or hosting costs.
+- A5. Free tools only (Python, Flask, SQLite, Git, LibreOffice); one laptop.
+- A6. 2–3 classmates can act as student testers on 23 Nov.
+- A7. Marking is rule-based (deterministic); no external AI service.
+
+### 1.8 Constraints
+Fixed 14-day window; individual; no paid tools; report ~10–15 pages; evidence must be dated and free of personal data.
+
+### 1.9 Approval
+| Role | Decision | Date | Evidence |
+|---|---|---|---|
+| Course lecturer (sponsor) | ☐ Approved ☐ Approved with changes ☐ Not approved | Thu 12 Nov 2026 | Signed printout scan or email in `evidence/2026-11-12/` |
+| Student (project manager) | Prepared | 11 Nov 2026 (draft), 12 Nov 2026 (final) | - |
+
+---
+
+## 2. Stakeholder register & engagement plan
+
+### 2.1 Stakeholder register
+| ID | Stakeholder | Role | Interest / expectations | Influence | Interest | Strategy |
+|---|---|---|---|---|---|---|
+| S1 | Student (you) | **Accountable project manager**; also analyst, developer, tester | Deliver on time; strong PM evidence | High | High | Owns plan, daily control |
+| S2 | Course lecturer | Sponsor and approving stakeholder; examiner; represents lecturer users | Feasible scope, credible evidence, honest reporting | High | High | **Manage closely** |
+| S3 | Head of Department | Governance; academic integrity | Policy compliance | High | Low | **Keep satisfied**: informed only if escalation is needed |
+| S4 | Classmates acting as testers (2–3) | **People providing assistance**: UAT as student users | Short, clear test session | Low | Medium | **Keep informed**: invite by 20 Nov, brief before UAT |
+| S5 | Students (future end users) | Represented by S4 in UAT | Fair, fast results; privacy | Low | High | Keep informed via user guide |
+
+### 2.2 Engagement assessment (C = current, D = desired)
+| Stakeholder | Unaware | Resistant | Neutral | Supportive | Leading | Action to close the gap |
+|---|---|---|---|---|---|---|
+| Lecturer | | | C | D | | Approval meeting 12 Nov; short, regular updates; ask only for decisions |
+| HoD | C | | D | | | Mention only in escalation; no action unless needed |
+| Testers | C | | | D | | Personal invitation, 30-minute slot, clear script |
+| Student (PM) | | | | | C / D | - |
+
+### 2.3 Roles & responsibilities (RACI)
+R = Responsible, A = Accountable, C = Consulted, I = Informed
+
+| Activity / deliverable | Student (PM) | Lecturer | HoD | Testers |
+|---|---|---|---|---|
+| Charter & scope | R/A | Approves | - | - |
+| Plan baseline (WBS, schedule, budget, risks) | R/A | I (receives) | - | - |
+| Build & test product | R/A | - | - | - |
+| Progress updates | R/A | I | - | - |
+| Change decisions | R (analyses) | A (decides) | C if major | - |
+| UAT | R/A | C (participates) | - | C (participate) |
+| Acceptance & handover | R | A (signs) | I | - |
+| Report & submission | R/A | I | - | - |
+
+---
+
+## 3. Work Breakdown Structure (deliverable-based)
+
+```
+Scripted project
+├── 1  Project management deliverables
+│   ├── 1.1 Approved charter & scope                 (T01, T03, T04)
+│   ├── 1.2 Stakeholder register & engagement plan   (T05)
+│   ├── 1.3 Baseline plan: WBS, schedule, budget, risk, comms, quality   (T07–T11)
+│   ├── 1.4 Evidence repository                      (T02, daily)
+│   ├── 1.5 Control & closure records: progress updates, issue/change/status logs, acceptance, handover, expenditure, lessons, archive index   (T26, T39, T45–T48, daily)
+│   └── 1.6 Final report & defence notes             (T19, T29, T42, T49–T52)
+├── 2  Scripted application v1.0
+│   ├── 2.1 Design pack: ERD, marking rules, wireframes   (T06, T12, T13)
+│   ├── 2.2 Accounts & access control                (T14, T15)
+│   ├── 2.3 Course content & question bank           (T16, T17)
+│   ├── 2.4 Assessment builder & student submission  (T18, T20)
+│   ├── 2.5 Marking guide & auto-marking engine      (T21, T22, T28 optional)
+│   ├── 2.6 Results, override, CSV export & dashboard (T23, T24)
+│   ├── 2.7 Tested release: accuracy test, hardening, polish, system test, UAT, fixes   (T25, T27, T32, T33, T36, T40, T41, T43, T44)
+│   └── 2.8 User guide & README                      (T38)
+└── 3  Change management
+    ├── 3.1 Change records: change log, impact analyses, decisions (real), or labelled hypothetical analysis   (T30, T31, T37)
+    └── 3.2 Approved change implementation (reserve; used only if a real change is approved)   (T34, T35)
+```
+
+**16 work packages** (exam minimum: 8).
+
+### 3.1 WBS dictionary
+| WBS | Work package | Acceptance / done when | Est (h) |
+|---|---|---|---|
+| 1.1 | Approved charter & scope | Lecturer's approval recorded (signed copy or email) | 3 |
+| 1.2 | Stakeholder register & engagement plan | §2 complete; testers confirmed | 1.5 |
+| 1.3 | Baseline plan | Spreadsheets and §3–§9 reviewed; baseline v1.0 sent to lecturer | 4 |
+| 1.4 | Evidence repository | Dated folder per working day; index current | 1 + daily |
+| 1.5 | Control & closure records | 14 status-log rows, 2 progress updates, issue/change logs, closure pack complete | 7 + 7 recurring |
+| 1.6 | Final report & defence | PDF of 10–15 pages + appendices; defence notes | 14.5 |
+| 2.1 | Design pack | ERD, marking rules, wireframes reviewed against requirements | 5 |
+| 2.2 | Accounts & access | Role checks covered by tests | 5.5 |
+| 2.3 | Content & question bank | 4 question types tagged by topic | 4.5 |
+| 2.4 | Builder & submission | 3 assessment types; deadline enforced | 6 |
+| 2.5 | Marking engine | All rules unit-tested; deterministic; (keywords optional) | 5 (+2.5) |
+| 2.6 | Results & dashboard | Override, CSV, dashboard work | 4.5 |
+| 2.7 | Tested release | Accuracy 100% objective; 0 critical/high defects; UAT passed | 19.5 |
+| 2.8 | User guide & README | A new user can follow it unaided | 2 |
+| 3.1 | Change records | Every change logged with impact and decision, or hypothetical analysis labelled | 5 |
+| 3.2 | Change implementation | Only if approved: built, verified, regression-tested | 6 (reserve) |
+
+### 3.2 Completed before the period
+Drafted on **11 Nov 2026**: this plan, both spreadsheets, and the one-page charter for approval. On days 1–2 they are
+**reviewed, corrected and approved**, not rewritten.
+
+---
+
+## 4. Schedule (day by day)
+
+The editable, linked version is `deliverables/Scripted_Schedule.xlsx` (sheets Schedule and Gantt). **CP** = critical
+path (★ Focus in the planner). Every day also has **08:45 Review risk register** and **end of day: Update status log +
+issue log** (15 min each). Lunch 13:00–14:00. The lecturer meeting time (T03) is a placeholder; move it to the agreed slot.
+
+| Day | Date | Time | ID | Phase | Task | Est (h) | Owner | Depends on | CP | Milestone |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Thu 12 Nov | 09:00-10:00 | T01 | INIT | Review & print one-page charter + scope proposal for lecturer | 1 | PM | - | **Yes** |  |
+|  |  | 10:00-11:00 | T02 | INIT | Set up git repo + dated evidence folder; save planning drafts as evidence | 1 | PM | - | - |  |
+|  |  | 11:00-12:00 | T03 | INIT | Lecturer approval meeting: charter & feasible scope | 1 | PM; Lecturer approves | T01 | **Yes** | **M0** |
+|  |  | 12:00-13:00 | T04 | INIT | Apply lecturer feedback to charter; file approval evidence | 1 | PM | T03 | **Yes** |  |
+|  |  | 14:00-15:30 | T05 | INIT | Stakeholder register & engagement plan; confirm helpers (UAT testers) | 1.5 | PM | T03 | - |  |
+|  |  | 15:30-17:30 | T06 | PLAN | Requirements: user stories & acceptance criteria | 2 | BA | T04 | **Yes** |  |
+| 2 | Fri 13 Nov | 09:00-10:00 | T07 | PLAN | Review deliverable-based WBS + dictionary (>=8 work packages) | 1 | PM | T06 | **Yes** |  |
+|  |  | 10:00-11:00 | T08 | PLAN | Review Gantt schedule in spreadsheet: dependencies, milestones, critical path | 1 | PM | T07 | **Yes** |  |
+|  |  | 11:00-11:30 | T09 | PLAN | Confirm itemised budget, contingency & assumptions in spreadsheet | 0.5 | PM | T07 | **Yes** |  |
+|  |  | 11:30-12:30 | T10 | PLAN | Review risk register, communication plan, quality & acceptance criteria | 1 | PM | T07 | - |  |
+|  |  | 12:30-13:00 | T11 | PLAN | Freeze baseline v1.0 and send it to lecturer | 0.5 | PM | T08,T09,T10 | **Yes** | **M1** |
+|  |  | 14:00-16:00 | T12 | EXEC | Design: data model (ERD) + marking-engine rules | 2 | Dev | T06 | **Yes** |  |
+|  |  | 16:00-17:00 | T13 | EXEC | Wireframes for lecturer & student screens | 1 | BA | T06 | - |  |
+| 3 | Sat 14 Nov | 09:00-12:00 | T14 | EXEC | Flask skeleton, DB models & synthetic seed data | 3 | Dev | T11,T12 | **Yes** |  |
+|  |  | 14:00-16:30 | T15 | EXEC | Login & role-based access (lecturer / student) | 2.5 | Dev | T14 | **Yes** |  |
+|  |  | 16:30-18:30 | T16 | EXEC | Course content module: topics covered per week | 2 | Dev | T14 | **Yes** |  |
+| 4 | Sun 15 Nov | 09:00-11:30 | T17 | EXEC | Question bank tagged by topic (MCQ, true/false, exact text, numeric) | 2.5 | Dev | T16 | **Yes** |  |
+|  |  | 14:00-17:00 | T18 | EXEC | Assessment builder: test / assignment / exam from topics | 3 | Dev | T17 | **Yes** |  |
+|  |  | 17:00-19:00 | T19 | CLOSE | Report: draft sections (a)-(d) from PLAN.md | 2 | PM | T11 | - |  |
+| 5 | Mon 16 Nov | 09:00-12:00 | T20 | EXEC | Student flow: view, answer & submit before deadline | 3 | Dev | T15,T18 | **Yes** | **M2** |
+|  |  | 14:00-16:00 | T21 | EXEC | Marking guide entry (one per assessment, validated) | 2 | Dev | T18 | **Yes** |  |
+|  |  | 16:00-19:00 | T22 | EXEC | Auto-marking engine for objective types + unit tests | 3 | Dev | T21 | **Yes** |  |
+| 6 | Tue 17 Nov | 09:00-11:30 | T23 | EXEC | Results: per-student breakdown, lecturer override, CSV export | 2.5 | Dev | T22,T20 | **Yes** | **M3** |
+|  |  | 14:00-16:00 | T24 | EXEC | Simple results dashboard (per-question & per-topic averages) | 2 | Dev | T23 | - |  |
+|  |  | 16:00-18:30 | T25 | EXEC | Marking accuracy test: 30 hand-marked synthetic submissions | 2.5 | QA | T23 | **Yes** |  |
+| 7 | Wed 18 Nov | 09:00-10:30 | T26 | M&C | Progress update #1: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | - | **Yes** | **M4** |
+|  |  | 10:30-12:30 | T27 | EXEC | Fix defects found by accuracy test; re-run it | 2 | Dev / QA | T25 | **Yes** |  |
+|  |  | 14:00-16:30 | T28 | EXEC | Optional: short-answer keyword marking (only if SPI >= 1) | 2.5 | Dev | T22 | - |  |
+|  |  | 16:30-18:00 | T29 | CLOSE | Report: draft section (e) so far (execution, issue log) | 1.5 | PM | T26 | - |  |
+| 8 | Thu 19 Nov | 09:00-11:00 | T30 | CHANGE | Change review: log any real change requests; impact analysis for each | 2 | PM | T26 | **Yes** |  |
+|  |  | 11:00-12:00 | T31 | CHANGE | Change decision with lecturer; record it; issue baseline v1.1 if approved | 1 | PM; Lecturer decides | T30 | **Yes** | **M5** |
+|  |  | 14:00-16:00 | T32 | EXEC | Hardening: input validation, deadlines, access-control tests | 2 | Dev / QA | T27 | **Yes** |  |
+|  |  | 16:00-18:00 | T33 | EXEC | UI polish & accessibility pass | 2 | Dev | T23 | - |  |
+| 9 | Fri 20 Nov | 09:00-12:00 | T34 | CHANGE | Change window 1: build approved change (else reserve; see PLAN 10.4) *(reserve)* | 3 | Dev | T31 | - |  |
+|  |  | 14:00-17:00 | T35 | CHANGE | Change window 2: verify change + regression (else reserve) *(reserve)* | 3 | QA | T34 | - |  |
+| 10 | Sat 21 Nov | 09:00-12:00 | T36 | EXEC | System test: full pass, issue log, fix critical defects | 3 | QA / Dev | T32,T35 | **Yes** |  |
+|  |  | 14:00-16:00 | T37 | CHANGE | If no real change occurred: labelled HYPOTHETICAL change analysis | 2 | PM | T31 | - |  |
+|  |  | 16:00-18:00 | T38 | EXEC | User guide (lecturer & student) + README | 2 | BA / Dev | T36 | **Yes** |  |
+| 11 | Sun 22 Nov | 09:00-10:30 | T39 | M&C | Progress update #2: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | T36 | **Yes** | **M6** |
+|  |  | 10:30-12:00 | T40 | EXEC | Prepare UAT script, test accounts & printed sheets; confirm testers | 1.5 | QA | T38 | **Yes** |  |
+|  |  | 14:00-16:00 | T41 | EXEC | Final fixes & regression; tag release candidate | 2 | Dev / QA | T36 | **Yes** |  |
+|  |  | 16:00-18:00 | T42 | CLOSE | Report: draft sections (e) complete + (f) skeleton | 2 | PM | T39 | - |  |
+| 12 | Mon 23 Nov | 09:00-11:00 | T43 | EXEC | UAT with lecturer + 2-3 classmates; record results | 2 | QA; Lecturer + testers | T40,T41 | **Yes** |  |
+|  |  | 14:00-16:30 | T44 | EXEC | Fix UAT defects; final regression; tag v1.0 | 2.5 | Dev / QA | T43 | **Yes** |  |
+|  |  | 16:30-17:30 | T45 | CLOSE | Stakeholder acceptance sign-off + deliverable handover record | 1 | PM; Lecturer signs | T44 | **Yes** | **M7** |
+|  |  | 17:30-18:30 | T46 | CLOSE | Planned vs actual expenditure; payments/purchases/agreements statement | 1 | PM | T45 | **Yes** |  |
+| 13 | Tue 24 Nov | 09:00-10:00 | T47 | CLOSE | Lessons-learned register | 1 | PM | T45 | **Yes** |  |
+|  |  | 10:00-11:00 | T48 | CLOSE | Archive index + evidence folder check (dated, no personal data) | 1 | PM | T46 | **Yes** |  |
+|  |  | 14:00-18:00 | T49 | CLOSE | Assemble final report (10-15 pages) + appendices | 4 | PM | T47,T48,T42 | **Yes** |  |
+| 14 | Wed 25 Nov | 09:00-11:00 | T50 | CLOSE | Proofread; export report PDF; export schedule & budget files | 2 | PM | T49 | **Yes** |  |
+|  |  | 11:00-13:00 | T51 | CLOSE | Defence prep (g): key decisions + responses to delay, cost, scope change | 2 | PM | T49 | **Yes** |  |
+|  |  | 14:00-15:00 | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; close logs | 1 | PM | T50 | **Yes** | **M8** |
+
+### 4.1 Critical path
+T01 → T03 → T04 → T06 → T07 → T08 → T11 → T14 → T16 → T17 → T18 → T21 → T22 → T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52
+
+**Float** (can slip about a day without moving 25 Nov): T02, T05, T10, T13, T19, T24, T28, T29, T33, T37, T42.
+T34/T35 are the **change window**: management reserve held for an approved change. If no change is approved,
+they absorb slippage or are released.
+
+### 4.2 Effort summary
+| Item | Hours |
+|---|---|
+| Work packages (excl. reserve) | 90.5 |
+| Recurring control tasks (28 × 0.25 h) | 7 |
+| **Effort baseline (BAC)** | **97.5** |
+| Management reserve: change window T34–T35 | 6 |
+| Total scheduled | 103.5 |
+
+---
+
+## 5. Milestones
+| ID | Milestone | Date | Exit criteria |
+|---|---|---|---|
+| M0 | Charter & scope approved | Thu 12 Nov | Lecturer's approval recorded; feedback applied |
+| M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer |
+| M2 | Online assessment flow works | Mon 16 Nov | Lecturer builds an assessment; student submits before deadline |
+| M3 | Auto-marking end to end | Tue 17 Nov | Guide → automatic marks → results, override, CSV |
+| M4 | Progress update #1 sent | Wed 18 Nov | Actual vs baseline schedule & budget, EVM, issues, risks |
+| M5 | Change decision recorded | Thu 19 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded |
+| M6 | Progress update #2 sent | Sun 22 Nov | As M4, plus system-test result |
+| M7 | UAT passed & deliverables accepted | Mon 23 Nov | UAT scripts pass; lecturer signs acceptance; handover record done |
+| M8 | Project closed & submitted | Wed 25 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed |
+
+---
+
+## 6. Resource plan
+**Individual project.** One person holds four named roles so responsibilities stay traceable. Log hours against the
+role you were working in.
+
+| Role | Held by | Responsibilities | Planned hours | % of 97.5 h |
+|---|---|---|---|---|
+| Project manager (accountable) | Student | Charter, planning, control, changes, communication, closing, report, defence | 43 | 44% |
+| Business analyst | Student | Requirements, wireframes, user guide | 5 | 5% |
+| Developer | Student | Design, build, defect fixing | 40.5 | 42% |
+| Tester / QA | Student | Accuracy test, system test, UAT, regression | 9 | 9% |
+| **Total** | | | **97.5** | 100% |
+
+| Others | Contribution | Time |
+|---|---|---|
+| Course lecturer | Approvals, change decision, UAT, acceptance | ~2 h of their time |
+| 2–3 classmates (testers) | UAT as students on 23 Nov | ~30 min each |
+
+**Equipment:** one laptop, browser, access to a printer (12 pages planned).
+
+---
+
+## 7. Risk register
+
+Probability (P) and Impact (I): 1 = very low … 5 = very high. **Score = P × I. Priority: High ≥ 15, Medium 8–14, Low ≤ 7.**
+Reviewed every morning (08:45); formally in each progress update.
+
+| ID | Risk (cause → event → effect) | P | I | Score | Priority | Response (strategy: action) | Trigger | Owner |
+|---|---|---|---|---|---|---|---|---|
+| R01 | Answer variations → engine mis-marks → wrong results, O3 fails | 4 | 5 | 20 | **High** | **Mitigate**: objective types only in Must scope; normalise case/spaces; numeric tolerance; 30-submission accuracy test; lecturer override | Any mismatch in accuracy test | Student (QA) |
+| R02 | 14 days, one person → tasks overrun → milestones slip | 4 | 4 | 16 | **High** | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
+| R03 | Report & evidence underestimated → weak PM marks | 3 | 5 | 15 | **High** | **Mitigate**: draft report sections as work happens (T19, T29, T42); evidence saved daily | Report < 50% drafted by 22 Nov | Student (PM) |
+| R04 | Lecturer requests a scope change mid-project (e.g. paper tests) → extra work | 3 | 4 | 12 | Medium | **Accept (active)**: change control; 6 h + UGX 6,000 reserve; trade off Could/Should items | Change request received | Student (PM); lecturer decides |
+| R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email approval; UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
+| R06 | Illness or other coursework → lost days | 3 | 4 | 12 | Medium | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
+| R07 | Student can see guide or others' answers → integrity breach | 2 | 5 | 10 | Medium | **Avoid**: role checks on every route; access-control tests (T32) | Any access test fails | Student (Dev) |
+| R08 | Laptop failure, no backup → work lost | 2 | 5 | 10 | Medium | **Mitigate**: push to private remote daily; evidence folder synced | No push in 24 h | Student (Dev) |
+| R09 | Scope creep / gold-plating → delay | 3 | 3 | 9 | Medium | **Avoid**: out-of-scope list; every new idea goes to the change log | Work started without a log entry | Student (PM) |
+| R10 | Personal data appears in evidence or test data → confidentiality breach | 2 | 4 | 8 | Medium | **Avoid**: synthetic data; testers named by role; redact screenshots | Real names/IDs found in check (T48) | Student (PM) |
+| R11 | Too few UAT testers → weak validation | 3 | 2 | 6 | Low | **Mitigate**: invite 3 by 20 Nov; lecturer counts as tester | < 2 confirmed by 21 Nov | Student (QA) |
+| R12 | Printing price or printer access differs from plan | 2 | 1 | 2 | Low | **Accept**: 15% contingency; print only what needs signing | Price > 500 UGX/page | Student (PM) |
+
+**Risk-review log** (add a row whenever P, I, status or response changes)
+
+| Date | Risk | Change | New score | Action |
+|---|---|---|---|---|
+| 11 Nov | All | Initial identification | - | Register drafted |
+
+---
+
+## 8. Quality plan & acceptance criteria
+
+### 8.1 Definition of done
+- [ ] Acceptance criteria met and demonstrated
+- [ ] Code committed and pushed; tests green
+- [ ] No access-control leak (guide and others' answers hidden from students)
+- [ ] Inputs validated with clear errors
+- [ ] Docs updated; task ticked in planner; hours logged; evidence saved
+
+### 8.2 Measurable acceptance criteria
+| Deliverable | Criterion | Target | Measured in |
+|---|---|---|---|
+| Marking engine | Agreement with hand-marking, objective items (30 submissions × 10 items) | **100%** | T25/T27 |
+| Marking engine | Same input marked twice gives same result | 100% | T25 |
+| Marking engine | Re-mark after guide correction updates all affected submissions | 100% | T36 |
+| Submission | Submissions stored with timestamp; late ones blocked | 100% of UAT cases | T43 |
+| Access control | Student cannot open guide, others' results or lecturer pages | 0 failures | T32 |
+| Release | Open critical / high defects | 0 / 0 | T44 |
+| UAT | Scripted scenarios passed | ≥ 90% first run, 100% after fixes | T43–T44 |
+| Usability | Testers finish "take and submit a test" without help | ≥ 2 of 3 testers | T43 |
+| Report | Length and coverage | 10–15 pages; sections (a)–(g) all present | T49–T50 |
+| Schedule | Delivered by | 25 Nov | M8 |
+
+### 8.3 Testing approach
+Unit tests (pytest) for each marking rule; integration tests via Flask test client for create → submit → mark →
+results; access-control tests; a 30-submission accuracy test hand-marked **before** running the engine; full
+regression after every change; scripted UAT with sign-off. Defects go in the issue log (Critical/High/Medium/Low).
+
+---
+
+## 9. Communication plan
+| What | To | Purpose | When | Channel | Owner |
+|---|---|---|---|---|---|
+| Charter & scope approval | Lecturer | Approve a feasible scope (exam requirement) | Thu 12 Nov | In person + printed charter; confirm by email | Student |
+| Baseline v1.0 | Lecturer | Inform: what will be delivered, when, and the budget | Fri 13 Nov | Email with spreadsheets attached | Student |
+| Progress update #1 | Lecturer | Actual vs baseline schedule & budget, risks, issues | Wed 18 Nov | Email (template §11.3) | Student |
+| Change request & decision | Lecturer | Decide on any real change | When raised; review Thu 19 Nov | Email or meeting; recorded in change log | Student |
+| UAT invitation | Testers, lecturer | Book a slot; share script | By Fri 20 Nov | Message / email | Student |
+| Progress update #2 | Lecturer | As #1, plus test results | Sun 22 Nov | Email | Student |
+| UAT, acceptance & handover | Lecturer | Accept deliverables | Mon 23 Nov | Meeting; signed form | Student |
+| Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of trigger | Email / in person | Student |
+| Daily status | Self (record) | Control | Daily | Status log + spreadsheet | Student |
+| Final submission | Examiner | Submit | Wed 25 Nov | Exam submission channel | Student |
+
+Every email or message sent or received is saved (PDF or screenshot) in that day's evidence folder.
+
+---
+
+## 10. Change management
+
+### 10.1 Process
+1. **Raise**: any stakeholder raises a change; the student logs it **the same day** with the real date and source.
+2. **Analyse**: impact on scope, schedule, cost (hours and UGX), risk and quality; options; recommendation.
+3. **Decide**: the lecturer (sponsor) approves, rejects or defers. The decision and its evidence are filed.
+4. **Replan**: if approved, issue baseline v1.1 (schedule and budget spreadsheets, WBS, risks); funding comes from the reserve (6 h + UGX 6,000), then from dropping Could/Should items.
+5. **Implement & verify**: in the change window (T34–T35), with full regression.
+6. **Communicate & close**: tell the affected stakeholders; close the log entry with evidence.
+
+Nothing is built for a change before step 3. A change requested **before** the baseline (for example at the
+approval meeting on 12 Nov) is part of the initial scope, not a change request.
+
+### 10.2 Change log (fill in as things actually happen)
+| CR ID | Date raised | Raised by | Description | Impact (scope / schedule / cost / risk / quality) | Decision | Decided by / date | Baseline | Implemented | Verified | Closed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | |
+
+### 10.3 Known candidate: paper-based assessments (risk R04)
+During planning it was identified that lecturers may want to use Scripted with **hard-copy tests**. It is **not** in
+scope. It is logged as a change only if a stakeholder actually requests it after the baseline. If that happens, use
+this pre-assessment as the starting point for the impact analysis:
+
+| Option | Content | Extra effort | Note |
+|---|---|---|---|
+| A | Reject | 0 | Online only |
+| B | Printable test & answer sheet; lecturer types each script's answers into a capture form; marked by the existing engine; results labelled online/paper | ~10 h, UGX ~6,000 printing for a trial | Fits: 6 h reserve + T28 (2.5 h) + T37 (2 h, not needed if a real change occurs) |
+| C | B + OCR scanning of handwriting | 40–60 h | Not feasible in 14 days |
+
+### 10.4 If no real change occurs (decided on Sat 21 Nov, T37)
+Write a change analysis headed **"HYPOTHETICAL CHANGE: this did not happen"**, using §10.3 option B as the scenario.
+Show the full process steps 1–6 as *what would be done*, with impact numbers, but no fake dates, approvals or
+signatures. The reserve hours (T34–T35) are then either used for slippage or released, and the progress update says
+which.
+
+---
+
+## 11. Monitoring and control
+
+### 11.1 Method
+Earned value in **effort hours**, plus cash tracking in UGX. Live values are computed in `Scripted_Schedule.xlsx →
+Progress` from the yellow cells you fill each evening.
+
+- **BAC** = 97.5 h. **PV** = planned hours up to the status date. **EV** = Σ(planned hours × % complete). **AC** = actual hours.
+- SV = EV − PV, **SPI** = EV / PV, CV = EV − AC, **CPI** = EV / AC, EAC = BAC / CPI, VAC = BAC − EAC.
+- **Cash:** planned spend to date vs actual (`Scripted_Budget.xlsx`).
+- **Thresholds:** SPI or CPI < 0.90 → corrective action the same day; < 0.80 → tell the lecturer.
+
+### 11.2 Planned value curve (baseline v1.0, reserve excluded)
+| Day | Date | PV that day (h) | Cumulative PV (h) | % of BAC |
+|---|---|---|---|---|
+| 1 | Thu 12 Nov | 8 | 8 | 8% |
+| 2 | Fri 13 Nov | 7.5 | 15.5 | 16% |
+| 3 | Sat 14 Nov | 8 | 23.5 | 24% |
+| 4 | Sun 15 Nov | 8 | 31.5 | 32% |
+| 5 | Mon 16 Nov | 8.5 | 40 | 41% |
+| 6 | Tue 17 Nov | 7.5 | 47.5 | 49% |
+| 7 | Wed 18 Nov | 8 | 55.5 | 57% |
+| 8 | Thu 19 Nov | 7.5 | 63 | 65% |
+| 9 | Fri 20 Nov | 0.5 | 63.5 | 65% |
+| 10 | Sat 21 Nov | 7.5 | 71 | 73% |
+| 11 | Sun 22 Nov | 7.5 | 78.5 | 81% |
+| 12 | Mon 23 Nov | 7 | 85.5 | 88% |
+| 13 | Tue 24 Nov | 6.5 | 92 | 94% |
+| 14 | Wed 25 Nov | 5.5 | 97.5 | 100% |
+
+### 11.3 Progress update template (used on 18 Nov and 22 Nov)
+```markdown
+# Scripted: progress update #<1|2>, status date <date>
+Overall: 🟢 On track / 🟡 At risk / 🔴 Off track       To: Course lecturer      From: <student>
+
+1. Summary (3 lines)
+2. Schedule vs baseline: PV, EV, SV, SPI; milestones planned vs actual/forecast; late tasks and why
+3. Budget vs baseline: effort AC vs EV (CV, CPI, EAC); cash planned to date vs actual (UGX)
+4. Work completed / planned next
+5. Issues (from issue log) and actions
+6. Top risks and changes in score
+7. Changes: requested / decided / none
+8. Decisions needed from you
+```
+Save each sent update as PDF in `evidence/2026-11-18/` and `evidence/2026-11-22/`, and paste the values into the
+snapshot table on the Progress sheet.
+
+### 11.4 Logs (created in T02, kept in `docs/`)
+| Log | Columns |
+|---|---|
+| Status log `status-log.md` | Date · tasks done · hours · PV · EV · AC · SPI · CPI · cash spent · blockers · tomorrow |
+| Issue log `issue-log.md` | ID · date raised · description · type (defect/blocker/other) · severity · owner · action · due · status · date closed |
+| Change log | §10.2 (copied to `change-log.md`) |
+| Decision log `decision-log.md` | Date · decision · options considered · reason · who decided (feeds the defence, §15) |
+
+### 11.5 Cadence
+Daily: risk review (08:45), status + issue log (evening). Progress updates: 18 and 22 Nov. Change review: 19 Nov
+and whenever a change is raised. Milestone exit criteria checked at M0–M8.
+
+---
+
+## 12. Budget, procurement & tooling
+
+### 12.1 Itemised budget (UGX); editable version `deliverables/Scripted_Budget.xlsx`
+| ID | Item | Qty | Unit cost | Planned | Basis / assumption |
+|---|---|---|---|---|---|
+| B01 | Printing: charter for lecturer signature | 2 pages | 500 | 1,000 | Signed copy is approval evidence |
+| B02 | Printing: UAT scripts & feedback forms | 8 pages | 500 | 4,000 | 4 testers × 2 pages |
+| B03 | Printing: acceptance & handover forms | 2 pages | 500 | 1,000 | For signatures |
+| B04 | Software & tools | 1 lot | 0 | 0 | Free / open-source |
+| B05 | Hosting / domain | - | 0 | 0 | Runs locally |
+| B06 | Internet / data | - | 0 | 0 | Student: no data-bundle cost |
+| B07 | Transport | - | 0 | 0 | Student: no transport cost |
+| B08 | Electricity | - | 0 | 0 | Assumption: no separate bill |
+| B09 | Labour (own time, 97.5 h) | - | 0 | 0 | Unpaid; tracked in hours, not cash |
+| | **Base estimate** | | | **6,000** | |
+| | Contingency (15%) | | | 900 | Reprints, extra pages, price at top of range |
+| | **Cost baseline** | | | **6,900** | |
+| | Management reserve | | | 6,000 | Released only by an approved change (e.g. 12-page paper-test trial) |
+| | **Total project budget** | | | **12,900** | |
+
+Price assumption: the student quoted UGX 200–500 per page; the plan uses 500 so actual spend should come in at or under plan.
+
+### 12.2 Procurement and agreements
+No purchases, contracts, licences or paid agreements are planned. Printing is paid in cash on the day and the receipt
+(or a note if none is given) is saved as evidence. Closing (T46) states the final status of every item.
+
+### 12.3 Tooling
+| Need | Choice | Why |
+|---|---|---|
+| Backend | Python 3.12+ with Flask 3 | Small, fast to build alone; marking logic is natural in Python |
+| Database | SQLite via Flask-SQLAlchemy | Zero setup; one file; easy to demo and archive |
+| Frontend | Jinja2 templates + Bootstrap 5 | No separate build step; fastest route to working screens |
+| Auth | Flask-Login + Werkzeug hashing | Standard role checks |
+| Tests | pytest + Flask test client | Standard, fast |
+| Version control | Git + private remote | Backup (R08) and dated evidence (commit history) |
+| Schedule & budget | LibreOffice Calc / Excel (`.xlsx`) | Exam asks for editable spreadsheet files |
+| Report | Markdown/Writer → PDF | - |
+| Daily tasks | `task` planner | Already in use |
+
+---
+
+## 13. Closing
+
+### 13.1 Closing records (T45–T48)
+| Record | Content | Evidence |
+|---|---|---|
+| Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision and signature/email, date | Signed form / email |
+| Handover record | What was handed over (source, README, user guide, demo data, spreadsheets), to whom, how, date, known issues | Handover form |
+| Planned vs actual expenditure | Cash per budget line (planned, actual, variance, reason); effort BAC vs AC by work package; final SPI/CPI | `Scripted_Budget.xlsx`, Progress sheet |
+| Payments, purchases & agreements | Status of each (expected: printing paid in cash, no purchases, no agreements) | Receipts or a statement |
+| Lessons learned | Register below | `docs/lessons-learned.md` |
+| Archive index | Every file with path, date, description | `ARCHIVE-INDEX.md` |
+
+### 13.2 Final deliverables checklist
+- [ ] Report PDF (10–15 pages + appendices) covering (a)–(g)
+- [ ] `Scripted_Schedule.xlsx` with actuals filled; `Scripted_Budget.xlsx` with actuals filled
+- [ ] Evidence folder: one dated folder per working day; no personal data
+- [ ] Charter approval, baseline email, 2 progress updates, change log (real or hypothetical), issue log, status log, decision log
+- [ ] UAT results, acceptance, handover record, expenditure statement, lessons learned, archive index
+- [ ] Source code tagged v1.0, README, user guide
+
+### 13.3 Lessons-learned register
+| # | Area | What happened (with evidence) | Impact | Keep / change | Recommendation |
+|---|---|---|---|---|---|
+| L1 | | | | | |
+
+Prompts: Which estimates were furthest off, and why? Did the risk register predict what happened? Was the reserve
+needed? How did the change process work (time to decision, accuracy of the impact estimate)? What would you cut earlier?
+
+### 13.4 Handover record template
+| Item | Version / location | Handed to | Method | Date | Received (signature/email) |
+|---|---|---|---|---|---|
+| Source code | Git tag v1.0 | Lecturer | Repo link or zip | | |
+| README & user guide | `docs/` | Lecturer | With source | | |
+| Demo data & accounts | seed script | Lecturer | With source | | |
+| Known issues & deferred items | Closure section of report | Lecturer | Report | | |
+
+### 13.5 Evidence folder & archive conventions
+```
+evidence/
+├── 2026-11-11/   pre-period planning drafts (disclosed as such)
+├── 2026-11-12/   charter approval, meeting notes …
+├── …            one folder per working day
+└── 2026-11-25/   submission confirmation
+```
+File names: `YYYY-MM-DD_<type>_<short-description>.<ext>` (e.g. `2026-11-12_approval_charter-signed.pdf`). Types:
+approval, email, meeting, screenshot, commit-log, test-report, receipt, progress-update, uat, handover.
+Git commit history is exported to the evidence folder at each progress update (`git log --date=iso > …`).
+
+---
+
+## 14. Report plan (~10–15 pages excluding appendices)
+| Section | Exam part | Pages | Main appendix |
+|---|---|---|---|
+| 1. Introduction & project summary | - | 0.5 | - |
+| 2. Project charter | (a) | 1.5 | Signed charter |
+| 3. Stakeholders, engagement, roles | (b) | 1.5 | - |
+| 4. WBS, schedule, budget | (c) | 3 | Spreadsheets, Gantt print |
+| 5. Risk, communication, quality | (d) | 2 | Full risk register |
+| 6. Execution & control: progress updates, issue log, changes | (e) | 3 | Updates #1/#2, logs, evidence index |
+| 7. Closing | (f) | 2 | Acceptance, handover, expenditure, archive index |
+| 8. Key decisions & reflection | (g) | 1 | Decision log |
+| **Total** | | **~14.5** | |
+
+---
+
+## 15. Defence preparation (part g)
+**Key decisions to be ready to explain** (keep the decision log current):
+1. Choosing a deliberately small product to match the exam's emphasis on PM over product sophistication.
+2. Deliverable-based WBS and critical path; which tasks have float and why.
+3. Budgeting in cash (UGX) and effort (hours); contingency vs management reserve.
+4. Holding a 6 h change window instead of spreading slack.
+5. Handling changes only through the change log, and treating anything raised before the baseline as initial scope.
+6. Drafting the report during the project (risk R03).
+
+**Response framework for an examiner-proposed problem:** (1) clarify what changed; (2) assess impact on scope,
+schedule, cost, risk and quality with numbers from the spreadsheets; (3) give 2–3 options; (4) recommend one and
+explain the trade-off; (5) say who decides and how it is recorded and communicated.
+
+| Scenario | Prepared response (outline) |
+|---|---|
+| **Delay**: e.g. lecturer unavailable for UAT until 25 Nov, or 2 days lost to illness | Use the change window first (6 h); re-sequence non-critical tasks (T24, T33, T28); compress the report schedule; remote UAT by screen-share; keep 25 Nov; if still short, drop Should items through the change log and report SPI honestly |
+| **Cost increase**: e.g. printing doubles, or hosting becomes required | Contingency (UGX 900) covers small increases; larger ones need the management reserve with lecturer approval; free-tier or local alternatives; record in the reserve log |
+| **Scope change**: e.g. add essay marking or paper tests | Impact analysis (§10.3 pattern); options reject / minimal version / defer; fund from reserve and Could items; lecturer decides; baseline v1.1 |
+
+---
+
+## Version history
+| Version | Date | Change |
+|---|---|---|
+| 0.9 | 11 Nov 2026 | Initial draft from brief (16–29 Nov) |
+| 0.9.1 | 11 Nov 2026 | Renamed to Scripted; dashboard & UI polish kept |
+| 0.95 | 11 Nov 2026 | Revised against the exam paper: new period 12–25 Nov; smaller product; UGX budget; real-only changes with hypothetical fallback; report, evidence and defence work added |
+| 1.0 | 13 Nov 2026 | Baseline (M1), *pending* |
