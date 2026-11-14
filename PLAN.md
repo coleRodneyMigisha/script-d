@@ -279,7 +279,28 @@ they absorb slippage or are released.
 
 ### 4.2 Effort summary
 | Item | Hours |
-|---|---|
+|### 4.3 Recovery plan after the lost day (D-13, 14 Nov 2026)
+No project work was done on Fri 13 Nov (issue I-02; SPI ≈ 0.37 at end of 13 Nov). The baseline in the table above is
+**kept unchanged**, so the slip is measured as variance in EVM and in progress update #1. The working plan below
+recovers the day by using the 6 h change reserve (T34–T35). The 25 Nov end date and the cost baseline do not change.
+Live copy: `script-d_Schedule.xlsx → Schedule`, columns R–S; the planner holds the same dates.
+
+| Date | Baseline work | Recovery plan |
+|---|---|---|
+| Sat 14 Nov | T14–T16 | T06, T07 (done), T08–T11 (baseline freeze), T12, T13 |
+| Sun 15 Nov | T17–T19 | T14, T15, T16 |
+| Mon 16 Nov | T20–T22 | T17, T18 |
+| Tue 17 Nov | T23–T25 | T20, T21, T22 (M2 slips 16 → 17 Nov) |
+| Wed 18 Nov | T26–T29 | T26 progress update #1 (date kept), T23 (M3 slips 17 → 18 Nov), T25, T29 |
+| Thu 19 Nov | T30–T33 | T27, T30, T24 |
+| Fri 20 Nov | T34–T35 (reserve) | T31 (M5 slips 19 → 20 Nov), T32, T33, T19 |
+| Sat 21 Nov → | as baseline | as baseline |
+
+**Consequences:** the change reserve (6 h) is fully used, so a real change raised after this date is handled by
+trading off Should items (T24, T33) or analysed as hypothetical (T37). **T28** (optional keyword marking) is dropped.
+M2, M3 and M5 slip one day each; M4 and M6–M8 keep their dates.
+
+---|---|
 | Work packages (excl. reserve) | 90.5 |
 | Recurring control tasks (28 × 0.25 h) | 7 |
 | **Effort baseline (BAC)** | **97.5** |
