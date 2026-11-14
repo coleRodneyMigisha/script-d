@@ -4,12 +4,12 @@
 |---|---|
 | Task | T06 (WBS 2.1 Design pack), critical path |
 | Status | **v1.0, 14 Nov 2026**, reviewed and accepted by the PM (A-01–A-04 and US-12 confirmed); based on the charter approved 13 Nov (I-01, D-12) |
-| Source | PLAN.md §1.3 objectives, §1.5 scope (MoSCoW), §8.2 acceptance criteria |
+| Source | PLAN.md section 1.3 objectives, section 1.5 scope (MoSCoW), section 8.2 acceptance criteria |
 | Used by | T12 (ERD + marking rules), T13 (wireframes), T14–T25 (build), T40/T43 (UAT script) |
 
 Format: *As a <role>, I want <goal>, so that <benefit>.* Each story has numbered acceptance criteria (AC) that are
 testable and feed the UAT script (T40). Priority follows the charter's MoSCoW. Anything not listed here is out of
-scope (PLAN.md §1.5); new ideas go to the change log, not into this file.
+scope (PLAN.md section 1.5); new ideas go to the change log, not into this file.
 
 ## Roles
 - **Lecturer**: creates course content, questions, assessments and marking guides; reviews, overrides and exports results.
@@ -73,7 +73,7 @@ deadline, so that my work is marked.
 every submission is marked against the same answers.
 1. The guide is built from each question's correct answer and marks; the lecturer can review and correct it.
 2. The system rejects publishing an assessment whose guide is incomplete (a question without an answer).
-3. Correcting the guide after marking re-marks all affected submissions (acceptance criterion §8.2, T36).
+3. Correcting the guide after marking re-marks all affected submissions (acceptance criterion section 8.2, T36).
 
 **US-08 Automatic marking.** As a lecturer, I want every submission marked automatically, so that I don't mark each
 script by hand.
@@ -114,7 +114,7 @@ topics the class found hard.
 system is reliable and easy to use.
 1. Every form validates on the server and shows the error next to the field.
 2. Pages have labels for all inputs, work with the keyboard only, and remain usable at 360 px width.
-3. Testers finish "take and submit a test" without help (≥ 2 of 3, §8.2).
+3. Testers finish "take and submit a test" without help (≥ 2 of 3, section 8.2).
 
 ### Epic E10: Short-answer marking (Could, T28, only if SPI ≥ 1 on 18 Nov)
 **US-15 Keyword marking.** As a lecturer, I want short answers marked by keywords with partial credit, so that more
@@ -126,7 +126,7 @@ question types can be automated.
 |---|---|---|
 | NFR-01 | Runs locally: Flask + SQLite, one command to start (D-07) | README steps work on a clean machine |
 | NFR-02 | Synthetic data only, no real student data (R10) | Seed script; T48 check |
-| NFR-03 | Deterministic marking | Same input → same result (§8.2) |
+| NFR-03 | Deterministic marking | Same input → same result (section 8.2) |
 | NFR-04 | Response time on seed data | Each page loads in < 1 s locally |
 | NFR-05 | Data integrity | Submissions and marks survive a restart (stored in SQLite, not memory) |
 

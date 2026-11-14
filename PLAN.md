@@ -1,19 +1,19 @@
-# PLAN.md: script'd Project Management Plan
+# script'd Project Management Plan
 
 | Field | Value |
 |---|---|
 | Project | **script'd**: lecturer–student assessment & auto-marking web app |
 | Exam | SYE3104 Software Project Management, practical (40 marks), individual |
 | Duration | **Thu 12 Nov 2026 – Wed 25 Nov 2026** (14 calendar days). Week 1 = 12–18 Nov, Week 2 = 19–25 Nov |
-| Document version | **Baseline v1.0, frozen Sat 14 Nov 2026** (M1, planned Fri 13 Nov; one day late, I-02). Changes from here only through change control (§10); the recovery plan (§4.3) is a working plan, not a re-baseline |
+| Document version | **Baseline v1.0, frozen Sat 14 Nov 2026** (M1, planned Fri 13 Nov; one day late, I-02). Changes from here only through change control (section 10); the recovery plan (section 4.3) is a working plan, not a re-baseline |
 | Project manager (accountable) | Student (you) |
 | Sponsor / approving stakeholder | Course lecturer |
 | Editable schedule | `deliverables/script-d_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
 | Editable budget | `deliverables/script-d_Budget.xlsx` (Budget, Reserve log) |
-| Evidence | `evidence/` (dated folders, see §13.5) |
+| Evidence | `evidence/` (dated folders, see section 13.5) |
 | Daily tracker | `task` planner; every task's notes start with `SPM-Project` |
 
-**How to use this file day to day:** each morning open today's rows in [§4](#4-schedule-day-by-day), work critical-path
+**How to use this file day to day:** each morning open today's rows in [section 4](#4-schedule-day-by-day), work critical-path
 (CP) tasks first and tick them in the planner. Each evening fill the yellow cells in `script-d_Schedule.xlsx`, add
 the status-log row, and save any evidence into today's `evidence/YYYY-MM-DD/` folder.
 
@@ -27,14 +27,14 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 
 | Exam part | Marks | Required | Where in this plan | Evidence produced |
 |---|---|---|---|---|
-| (a) Charter | 4 | Problem/opportunity, justification, measurable objectives, deliverables, scope boundaries, success criteria, sponsor, key assumptions | §1 | Signed/approved charter (T03–T04) |
-| (b) Stakeholders | 3 | Stakeholder register, engagement plan, roles & responsibilities incl. helpers and own accountable role | §2 | Register, engagement matrix, RACI |
-| (c) WBS, schedule, budget | 9 (WBS 3, schedule 4, budget 2) | Deliverable-based WBS ≥ 8 work packages; linked schedule/Gantt with dependencies & milestones; itemised budget with contingency & assumptions | §3, §4, §5, §12 | `script-d_Schedule.xlsx`, `script-d_Budget.xlsx` |
-| (d) Risk, comms, quality | 5 | Risk register ≥ 5 risks (P, I, priority, response, owner); communication plan; measurable quality/acceptance criteria | §7, §8, §9 | Risk register + review log |
-| (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | §10, §11 | Progress updates #1 (18 Nov) & #2 (22 Nov), issue log, change log |
-| (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | §13 | Closure pack (T45–T48) |
-| (g) Defence | 6 (evidence 4, response 2) | Explain key decisions; respond to examiner-proposed delay, cost increase or scope change | §15 | Defence notes (T51) |
-| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | §14 | Submitted 25 Nov (M8) |
+| (a) Charter | 4 | Problem/opportunity, justification, measurable objectives, deliverables, scope boundaries, success criteria, sponsor, key assumptions | section 1 | Signed/approved charter (T03–T04) |
+| (b) Stakeholders | 3 | Stakeholder register, engagement plan, roles & responsibilities incl. helpers and own accountable role | section 2 | Register, engagement matrix, RACI |
+| (c) WBS, schedule, budget | 9 (WBS 3, schedule 4, budget 2) | Deliverable-based WBS ≥ 8 work packages; linked schedule/Gantt with dependencies & milestones; itemised budget with contingency & assumptions | section 3, section 4, section 5, section 12 | `script-d_Schedule.xlsx`, `script-d_Budget.xlsx` |
+| (d) Risk, comms, quality | 5 | Risk register ≥ 5 risks (P, I, priority, response, owner); communication plan; measurable quality/acceptance criteria | section 7, section 8, section 9 | Risk register + review log |
+| (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | section 10, section 11 | Progress updates #1 (18 Nov) & #2 (22 Nov), issue log, change log |
+| (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | section 13 | Closure pack (T45–T48) |
+| (g) Defence | 6 (evidence 4, response 2) | Explain key decisions; respond to examiner-proposed delay, cost increase or scope change | section 15 | Defence notes (T51) |
+| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Submitted 25 Nov (M8) |
 
 ### 0.1 Integrity rules for this project
 1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and signs acceptance. Nothing is role-played or back-dated.
@@ -65,7 +65,7 @@ project management life cycle, as the exam requires.
 | O2 | Students can submit answers online before a deadline | 100% of UAT submissions stored with timestamps; late submissions blocked | Mon 16 Nov |
 | O3 | Every submission is marked automatically against one marking guide | Objective items: **100%** agreement with hand-marking on a 30-submission test set | Tue 17 Nov (built), Wed 18 Nov (verified) |
 | O4 | Lecturer can review, override and export results | Override and CSV export pass UAT | Tue 17 Nov |
-| O5 | Run and evidence the full PM life cycle within 14 days and within budget | All artifacts in §13.2 complete; cash spend ≤ UGX 6,900 cost baseline; effort within +10% of 97.5 h | Wed 25 Nov |
+| O5 | Run and evidence the full PM life cycle within 14 days and within budget | All artifacts in section 13.2 complete; cash spend ≤ UGX 6,900 cost baseline; effort within +10% of 97.5 h | Wed 25 Nov |
 
 ### 1.4 Deliverables
 **Project management:** charter; stakeholder register & engagement plan; WBS; schedule/Gantt; budget; risk register;
@@ -187,8 +187,8 @@ script'd project
 | WBS | Work package | Acceptance / done when | Est (h) |
 |---|---|---|---|
 | 1.1 | Approved charter & scope | Lecturer's approval recorded (signed copy, email or message). **Complete 13 Nov** (WhatsApp go-ahead, I-01, D-12) | 3 |
-| 1.2 | Stakeholder register & engagement plan | §2 complete; testers confirmed | 1.5 |
-| 1.3 | Baseline plan | Spreadsheets and §3–§9 reviewed; baseline v1.0 sent to lecturer | 4 |
+| 1.2 | Stakeholder register & engagement plan | section 2 complete; testers confirmed | 1.5 |
+| 1.3 | Baseline plan | Spreadsheets and sections 3–9 reviewed; baseline v1.0 sent to lecturer | 4 |
 | 1.4 | Evidence repository | Dated folder per working day; index current | 1 + daily |
 | 1.5 | Control & closure records | 14 status-log rows, 2 progress updates, issue/change logs, closure pack complete | 7 + 7 recurring |
 | 1.6 | Final report & defence | PDF of 10–15 pages + appendices; defence notes | 14.5 |
@@ -415,7 +415,7 @@ regression after every change; scripted UAT with sign-off. Defects go in the iss
 |---|---|---|---|---|---|
 | Charter & scope approval | Lecturer | Approve a feasible scope (exam requirement) | Thu 12 Nov (planned); **actual:** charter emailed Fri 13 Nov 02:10, WhatsApp go-ahead 04:22 (I-01, D-12) | In person + printed charter; confirm by email (actual: email + WhatsApp) | Student |
 | Baseline v1.0 | Lecturer | Inform: what will be delivered, when, and the budget; report the 13 Nov slip and recovery plan | Sat 14 Nov (was Fri 13 Nov; I-02) | Email with spreadsheets attached | Student |
-| Progress update #1 | Lecturer | Actual vs baseline schedule & budget, risks, issues | Wed 18 Nov | Email (template §11.3) | Student |
+| Progress update #1 | Lecturer | Actual vs baseline schedule & budget, risks, issues | Wed 18 Nov | Email (template section 11.3) | Student |
 | Change request & decision | Lecturer | Decide on any real change | When raised; review Thu 19 Nov, decision Fri 20 Nov (D-13) | Email or meeting; recorded in change log | Student |
 | UAT invitation | Testers, lecturer | Book a slot; share script | By Fri 20 Nov | Message / email | Student |
 | Progress update #2 | Lecturer | As #1, plus test results | Sun 22 Nov | Email | Student |
@@ -461,7 +461,7 @@ this pre-assessment as the starting point for the impact analysis:
 | C | B + OCR scanning of handwriting | 40–60 h | Not feasible in 14 days |
 
 ### 10.4 If no real change occurs (decided on Sat 21 Nov, T37)
-Write a change analysis headed **"HYPOTHETICAL CHANGE: this did not happen"**, using §10.3 option B as the scenario.
+Write a change analysis headed **"HYPOTHETICAL CHANGE: this did not happen"**, using section 10.3 option B as the scenario.
 Show the full process steps 1–6 as *what would be done*, with impact numbers, but no fake dates, approvals or
 signatures. The reserve hours (T34–T35) are then either used for slippage or released, and the progress update says
 which.
@@ -519,8 +519,8 @@ snapshot table on the Progress sheet.
 |---|---|
 | Status log `status-log.md` | Date · tasks done · hours · PV · EV · AC · SPI · CPI · cash spent · blockers · tomorrow |
 | Issue log `issue-log.md` | ID · date raised · description · type (defect/blocker/other) · severity · owner · action · due · status · date closed |
-| Change log | §10.2 (copied to `change-log.md`) |
-| Decision log `decision-log.md` | Date · decision · options considered · reason · who decided (feeds the defence, §15) |
+| Change log | section 10.2 (copied to `change-log.md`) |
+| Decision log `decision-log.md` | Date · decision · options considered · reason · who decided (feeds the defence, section 15) |
 
 ### 11.5 Cadence
 Daily: risk review (08:45), status + issue log (evening). Progress updates: 18 and 22 Nov. Change review: 19 Nov
@@ -651,7 +651,7 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 |---|---|
 | **Delay**: e.g. lecturer unavailable for UAT until 25 Nov, or 2 days lost to illness | Use the change window first (6 h); re-sequence non-critical tasks (T24, T33, T28); compress the report schedule; remote UAT by screen-share; keep 25 Nov; if still short, drop Should items through the change log and report SPI honestly |
 | **Cost increase**: e.g. printing doubles, or hosting becomes required | Contingency (UGX 900) covers small increases; larger ones need the management reserve with lecturer approval; free-tier or local alternatives; record in the reserve log |
-| **Scope change**: e.g. add essay marking or paper tests | Impact analysis (§10.3 pattern); options reject / minimal version / defer; fund from reserve and Could items; lecturer decides; baseline v1.1 |
+| **Scope change**: e.g. add essay marking or paper tests | Impact analysis (section 10.3 pattern); options reject / minimal version / defer; fund from reserve and Could items; lecturer decides; baseline v1.1 |
 
 ---
 
@@ -662,5 +662,5 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 | 0.9.1 | 11 Nov 2026 | Renamed to Scripted; dashboard & UI polish kept |
 | 0.95 | 11 Nov 2026 | Revised against the exam paper: new period 12–25 Nov; smaller product; UGX budget; real-only changes with hypothetical fallback; report, evidence and defence work added |
 | 0.96 | 13 Nov 2026 | Renamed to script'd (repo `script-d`); spreadsheet files renamed (D-10) |
-| 0.97 | 14 Nov 2026 | Requirements (T06); WBS, schedule, budget, comms and quality reviewed (T07–T10); recovery plan §4.3 (D-13) |
+| 0.97 | 14 Nov 2026 | Requirements (T06); WBS, schedule, budget, comms and quality reviewed (T07–T10); recovery plan section 4.3 (D-13) |
 | **1.0** | **14 Nov 2026** | **Baseline (M1) frozen (T11)**; git tag `baseline-v1.0`; sent to lecturer: *pending* |

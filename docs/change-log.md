@@ -1,6 +1,6 @@
 # Change log: script'd
 
-Process: PLAN.md §10. Log a change **the same day it is raised**, with the real date and who raised it. Nothing is
+Process: PLAN.md section 10. Log a change **the same day it is raised**, with the real date and who raised it. Nothing is
 built for a change until the lecturer has decided. Approved changes produce a new baseline (v1.1, v1.2 …) of the
 schedule and budget spreadsheets; draws on the reserve go in `script-d_Budget.xlsx → Reserve log`.
 
