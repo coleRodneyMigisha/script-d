@@ -7,9 +7,9 @@ with the status date set to today. Cash is the UGX spent today, and the student 
 
 | Day | Date | Tasks done (IDs) | Hours today | Cum. PV (h) | Cum. EV (h) | Cum. AC (h) | SPI | CPI | Cash today (UGX) | Blockers / issues (IDs) | Risks changed | Plan for tomorrow |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Thu 12 Nov | | | | | | | | | | | |
-| 2 | Fri 13 Nov | | | | | | | | | | | |
-| 3 | Sat 14 Nov | | | | | | | | | | | |
+| 1 | Thu 12 Nov | Risk review, T01, T02, T05 *(row filled late, on 14 Nov)* | 3 | 8 | 3.75 | 3 | 0.47 | 1.25 | 0 | I-01: lecturer off campus, so T03 became an email request (D-08); T06 not started | R05 triggered; R11 6 → 2 | Email the charter; T06 draft |
+| 2 | Fri 13 Nov | T03 (lecturer's WhatsApp go-ahead, 04:22); no project work by the student *(row filled late, on 14 Nov)* | 0 | 15.5 | 4.75 | 3 | 0.31 | 1.58 | 0 | I-02: day lost to other commitments | - | Recover: T06–T13 on Sat 14 Nov |
+| 3 | Sat 14 Nov | Risk review, T04, T06, T07, T08, T09, T10, T11 (baseline sent 19:16, M1), T12, T13 | 5 | 23.5 | 16 | 8 | 0.68 | 2.00 | 0 | I-01 closed; I-02 open (recovery plan D-13); CR-01 sent to lecturer, awaiting decision. **Correction:** SPI at the end of 13 Nov was 0.31 (EV 4.75 h), not ≈ 0.37 as first estimated in I-02 | R02 16 → 20; R06 12 → 16; R05 back to 12; R08 triggered and cleared; R13 new (12) | Mon 16 Nov: T14, T15, T16 |
 | 4 | Mon 16 Nov | | | | | | | | | | | |
 | 5 | Tue 17 Nov | | | | | | | | | | | |
 | 6 | Wed 18 Nov | | | | | | | | | | | |
