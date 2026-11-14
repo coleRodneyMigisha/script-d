@@ -322,7 +322,7 @@ as baseline v1.1.
 | ID | Milestone | Date (baseline) | Exit criteria | Actual / forecast |
 |---|---|---|---|---|
 | M0 | Charter & scope approved | Thu 12 Nov | Lecturer's approval recorded; feedback applied | **Actual Fri 13 Nov** (I-01) |
-| M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer | **Actual Sat 14 Nov** (I-02) |
+| M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer | **Actual Sat 14 Nov**, sent 19:16 (I-02) |
 | M2 | Online assessment flow works | Tue 17 Nov | Lecturer builds an assessment; student submits before deadline | Forecast Wed 18 Nov (D-13) |
 | M3 | Auto-marking end to end | Wed 18 Nov | Guide → automatic marks → results, override, CSV | Forecast Thu 19 Nov (D-13) |
 | M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | Forecast Thu 19 Nov |
@@ -457,7 +457,7 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 ### 10.2 Change log
 | CR ID | Date raised | Raised by | Description | Impact (scope / schedule / cost / risk / quality) | Decision | Decided by / date | Baseline | Implemented | Verified | Closed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CR-01 | 14 Nov | Student (PM) | Mon–Sat working calendar (Sabbath); end date 25 → 27 Nov (14 working days), before the 2 Dec submission deadline | Scope none; schedule +2 calendar days; cost 0 h / UGX 0; risk R13; quality none | *Pending* | Lecturer (requested 14 Nov) | v1.0 assumes approval; v1.1 if rejected | | | |
+| CR-01 | 14 Nov | Student (PM) | Mon–Sat working calendar (Sabbath); end date 25 → 27 Nov (14 working days), before the 2 Dec submission deadline | Scope none; schedule +2 calendar days; cost 0 h / UGX 0; risk R13; quality none | *Pending* | Lecturer (requested by email 14 Nov 19:16) | v1.0 assumes approval; v1.1 if rejected | | | |
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
@@ -675,4 +675,4 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 | 0.95 | 11 Nov 2026 | Revised against the exam paper: new period 12–25 Nov; smaller product; UGX budget; real-only changes with hypothetical fallback; report, evidence and defence work added |
 | 0.96 | 13 Nov 2026 | Renamed to script'd (repo `script-d`); spreadsheet files renamed (D-10) |
 | 0.97 | 14 Nov 2026 | Requirements (T06); WBS, schedule, budget, comms and quality reviewed (T07–T10); recovery plan section 4.3 (D-13) |
-| **1.0** | **14 Nov 2026** | **Baseline (M1) frozen (T11)** on a Mon–Sat calendar ending Fri 27 Nov (D-14, CR-01 pending); first frozen earlier the same day on the 12–25 Nov calendar, then re-frozen before it was sent; sent to lecturer: *pending* |
+| **1.0** | **14 Nov 2026** | **Baseline (M1) frozen (T11)** on a Mon–Sat calendar ending Fri 27 Nov (D-14, CR-01 pending); first frozen earlier the same day on the 12–25 Nov calendar, then re-frozen before it was sent; sent to lecturer Sat 14 Nov 19:16 by email with the plan PDF and both spreadsheets (`evidence/2026-11-14/2026-11-14_baseline_email-to-lecturer-redacted.pdf`) |
