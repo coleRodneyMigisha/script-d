@@ -400,6 +400,7 @@ Reviewed every morning (08:45); formally in each progress update.
 | UAT | Scripted scenarios passed | ≥ 90% first run, 100% after fixes | T43–T44 |
 | Usability | Testers finish "take and submit a test" without help | ≥ 2 of 3 testers | T43 |
 | Report | Length and coverage | 10–15 pages; sections (a)–(g) all present | T49–T50 |
+| Requirements coverage | Every Must user story (US-01 – US-12, `docs/requirements.md`) has its acceptance criteria passed | 100% | T43 |
 | Schedule | Delivered by | 25 Nov | M8 |
 
 ### 8.3 Testing approach
@@ -412,18 +413,21 @@ regression after every change; scripted UAT with sign-off. Defects go in the iss
 ## 9. Communication plan
 | What | To | Purpose | When | Channel | Owner |
 |---|---|---|---|---|---|
-| Charter & scope approval | Lecturer | Approve a feasible scope (exam requirement) | Thu 12 Nov | In person + printed charter; confirm by email | Student |
-| Baseline v1.0 | Lecturer | Inform: what will be delivered, when, and the budget | Fri 13 Nov | Email with spreadsheets attached | Student |
+| Charter & scope approval | Lecturer | Approve a feasible scope (exam requirement) | Thu 12 Nov (planned); **actual:** charter emailed Fri 13 Nov 02:10, WhatsApp go-ahead 04:22 (I-01, D-12) | In person + printed charter; confirm by email (actual: email + WhatsApp) | Student |
+| Baseline v1.0 | Lecturer | Inform: what will be delivered, when, and the budget; report the 13 Nov slip and recovery plan | Sat 14 Nov (was Fri 13 Nov; I-02) | Email with spreadsheets attached | Student |
 | Progress update #1 | Lecturer | Actual vs baseline schedule & budget, risks, issues | Wed 18 Nov | Email (template §11.3) | Student |
-| Change request & decision | Lecturer | Decide on any real change | When raised; review Thu 19 Nov | Email or meeting; recorded in change log | Student |
+| Change request & decision | Lecturer | Decide on any real change | When raised; review Thu 19 Nov, decision Fri 20 Nov (D-13) | Email or meeting; recorded in change log | Student |
 | UAT invitation | Testers, lecturer | Book a slot; share script | By Fri 20 Nov | Message / email | Student |
 | Progress update #2 | Lecturer | As #1, plus test results | Sun 22 Nov | Email | Student |
-| UAT, acceptance & handover | Lecturer | Accept deliverables | Mon 23 Nov | Meeting; signed form | Student |
+| UAT, acceptance & handover | Lecturer | Accept deliverables | Mon 23 Nov | Meeting (screen-share if lecturer is off campus, R05); signed form or written confirmation | Student |
 | Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of trigger | Email / in person | Student |
 | Daily status | Self (record) | Control | Daily | Status log + spreadsheet | Student |
 | Final submission | Examiner | Submit | Wed 25 Nov | Exam submission channel | Student |
 
 Every email or message sent or received is saved (PDF or screenshot) in that day's evidence folder.
+
+**WhatsApp** is a working channel with the lecturer (he replied there on 13 Nov). Anything agreed on WhatsApp is
+confirmed by email the same day and saved as a screenshot with phone numbers hidden (R10).
 
 ---
 
