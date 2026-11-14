@@ -168,7 +168,7 @@ script'd project
 │   ├── 1.5 Control & closure records: progress updates, issue/change/status logs, acceptance, handover, expenditure, lessons, archive index   (T26, T39, T45–T48, daily)
 │   └── 1.6 Final report & defence notes             (T19, T29, T42, T49–T52)
 ├── 2  script'd application v1.0
-│   ├── 2.1 Design pack: ERD, marking rules, wireframes   (T06, T12, T13)
+│   ├── 2.1 Design pack: requirements, ERD, marking rules, wireframes   (T06, T12, T13)
 │   ├── 2.2 Accounts & access control                (T14, T15)
 │   ├── 2.3 Course content & question bank           (T16, T17)
 │   ├── 2.4 Assessment builder & student submission  (T18, T20)
@@ -186,17 +186,17 @@ script'd project
 ### 3.1 WBS dictionary
 | WBS | Work package | Acceptance / done when | Est (h) |
 |---|---|---|---|
-| 1.1 | Approved charter & scope | Lecturer's approval recorded (signed copy or email) | 3 |
+| 1.1 | Approved charter & scope | Lecturer's approval recorded (signed copy, email or message). **Complete 13 Nov** (WhatsApp go-ahead, I-01, D-12) | 3 |
 | 1.2 | Stakeholder register & engagement plan | §2 complete; testers confirmed | 1.5 |
 | 1.3 | Baseline plan | Spreadsheets and §3–§9 reviewed; baseline v1.0 sent to lecturer | 4 |
 | 1.4 | Evidence repository | Dated folder per working day; index current | 1 + daily |
 | 1.5 | Control & closure records | 14 status-log rows, 2 progress updates, issue/change logs, closure pack complete | 7 + 7 recurring |
 | 1.6 | Final report & defence | PDF of 10–15 pages + appendices; defence notes | 14.5 |
-| 2.1 | Design pack | ERD, marking rules, wireframes reviewed against requirements | 5 |
+| 2.1 | Design pack | Requirements (`docs/requirements.md`, done 14 Nov); ERD, marking rules, wireframes reviewed against them | 5 |
 | 2.2 | Accounts & access | Role checks covered by tests | 5.5 |
 | 2.3 | Content & question bank | 4 question types tagged by topic | 4.5 |
 | 2.4 | Builder & submission | 3 assessment types; deadline enforced | 6 |
-| 2.5 | Marking engine | All rules unit-tested; deterministic; (keywords optional) | 5 (+2.5) |
+| 2.5 | Marking engine | All rules unit-tested; deterministic; (keywords optional) | 7.5 (incl. 2.5 optional T28) |
 | 2.6 | Results & dashboard | Override, CSV, dashboard work | 4.5 |
 | 2.7 | Tested release | Accuracy 100% objective; 0 critical/high defects; UAT passed | 19.5 |
 | 2.8 | User guide & README | A new user can follow it unaided | 2 |
