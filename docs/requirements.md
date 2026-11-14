@@ -116,7 +116,7 @@ system is reliable and easy to use.
 2. Pages have labels for all inputs, work with the keyboard only, and remain usable at 360 px width.
 3. Testers finish "take and submit a test" without help (≥ 2 of 3, section 8.2).
 
-### Epic E10: Short-answer marking (Could, T28, only if SPI ≥ 1 on 18 Nov)
+### Epic E10: Short-answer marking (Could, T28, only if SPI ≥ 1 on 19 Nov; dropped by D-13)
 **US-15 Keyword marking.** As a lecturer, I want short answers marked by keywords with partial credit, so that more
 question types can be automated.
 1. Lecturer enters keywords with marks each; the answer gets the sum of marks for keywords found (capped at the maximum).

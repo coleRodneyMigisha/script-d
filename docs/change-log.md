@@ -4,10 +4,11 @@ Process: PLAN.md section 10. Log a change **the same day it is raised**, with th
 built for a change until the lecturer has decided. Approved changes produce a new baseline (v1.1, v1.2 …) of the
 schedule and budget spreadsheets; draws on the reserve go in `script-d_Budget.xlsx → Reserve log`.
 
-## Change requests (after baseline v1.0, frozen Fri 13 Nov)
+## Change requests (after charter approval on 13 Nov; baseline v1.0 frozen 14 Nov)
 
 | CR ID | Date raised | Raised by (role) | Description | Scope impact | Schedule impact | Cost impact (h / UGX) | Risk & quality impact | Options | Decision | Decided by / date | Evidence | New baseline | Implemented | Verified | Closed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CR-01 | 2026-11-14 | Student (PM) | Working calendar Mon–Sat (no work on Sundays, the student's Sabbath). Project period becomes 14 working days, Thu 12 Nov – **Fri 27 Nov** (approved charter: 12–25 Nov), still before the submission deadline of Wed 2 Dec | None | End date +2 days (25 → 27 Nov); milestones after 14 Nov move to the next working day; Sundays 15 and 22 Nov not worked | 0 h / UGX 0 (same 97.5 h BAC over the same number of working days) | R13 (lecturer may read the exam's '14 calendar days' strictly); daily load stays ~7.5 h, which lowers R02 pressure; quality unchanged | (a) approve: 27 Nov; (b) reject: finish by 25 Nov, Sundays off, ~8.7 h/day, T24/T33 cut first if SPI < 0.9 (PLAN.md section 4.3) | *Pending* | Lecturer; requested in baseline email 14 Nov | D-14; baseline email (evidence/2026-11-14/) | v1.0 is built on (a); v1.1 if (b) | | | |
 | | | | | | | | | | | | | | | | |
 
 ## Scope requests before the baseline (initial scope, not change requests)
