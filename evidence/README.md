@@ -1,4 +1,4 @@
-# Evidence folder: Scripted (SYE3104 practical)
+# Evidence folder: script'd (SYE3104 practical)
 
 One folder per working day: `evidence/YYYY-MM-DD/`.
 File names: `YYYY-MM-DD_<type>_<short-description>.<ext>`

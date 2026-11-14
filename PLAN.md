@@ -1,20 +1,20 @@
-# PLAN.md: Scripted Project Management Plan
+# PLAN.md: script'd Project Management Plan
 
 | Field | Value |
 |---|---|
-| Project | **Scripted**: lecturer–student assessment & auto-marking web app |
+| Project | **script'd**: lecturer–student assessment & auto-marking web app |
 | Exam | SYE3104 Software Project Management, practical (40 marks), individual |
 | Duration | **Thu 12 Nov 2026 – Wed 25 Nov 2026** (14 calendar days). Week 1 = 12–18 Nov, Week 2 = 19–25 Nov |
 | Document version | v0.95 draft (11 Nov 2026), revised against the exam paper. Becomes **baseline v1.0** at M1 (Fri 13 Nov) |
 | Project manager (accountable) | Student (you) |
 | Sponsor / approving stakeholder | Course lecturer |
-| Editable schedule | `deliverables/Scripted_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
-| Editable budget | `deliverables/Scripted_Budget.xlsx` (Budget, Reserve log) |
+| Editable schedule | `deliverables/script-d_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
+| Editable budget | `deliverables/script-d_Budget.xlsx` (Budget, Reserve log) |
 | Evidence | `evidence/` (dated folders, see §13.5) |
 | Daily tracker | `task` planner; every task's notes start with `SPM-Project` |
 
 **How to use this file day to day:** each morning open today's rows in [§4](#4-schedule-day-by-day), work critical-path
-(CP) tasks first and tick them in the planner. Each evening fill the yellow cells in `Scripted_Schedule.xlsx`, add
+(CP) tasks first and tick them in the planner. Each evening fill the yellow cells in `script-d_Schedule.xlsx`, add
 the status-log row, and save any evidence into today's `evidence/YYYY-MM-DD/` folder.
 
 ---
@@ -29,7 +29,7 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 |---|---|---|---|---|
 | (a) Charter | 4 | Problem/opportunity, justification, measurable objectives, deliverables, scope boundaries, success criteria, sponsor, key assumptions | §1 | Signed/approved charter (T03–T04) |
 | (b) Stakeholders | 3 | Stakeholder register, engagement plan, roles & responsibilities incl. helpers and own accountable role | §2 | Register, engagement matrix, RACI |
-| (c) WBS, schedule, budget | 9 (WBS 3, schedule 4, budget 2) | Deliverable-based WBS ≥ 8 work packages; linked schedule/Gantt with dependencies & milestones; itemised budget with contingency & assumptions | §3, §4, §5, §12 | `Scripted_Schedule.xlsx`, `Scripted_Budget.xlsx` |
+| (c) WBS, schedule, budget | 9 (WBS 3, schedule 4, budget 2) | Deliverable-based WBS ≥ 8 work packages; linked schedule/Gantt with dependencies & milestones; itemised budget with contingency & assumptions | §3, §4, §5, §12 | `script-d_Schedule.xlsx`, `script-d_Budget.xlsx` |
 | (d) Risk, comms, quality | 5 | Risk register ≥ 5 risks (P, I, priority, response, owner); communication plan; measurable quality/acceptance criteria | §7, §8, §9 | Risk register + review log |
 | (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | §10, §11 | Progress updates #1 (18 Nov) & #2 (22 Nov), issue log, change log |
 | (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | §13 | Closure pack (T45–T48) |
@@ -71,7 +71,7 @@ project management life cycle, as the exam requires.
 **Project management:** charter; stakeholder register & engagement plan; WBS; schedule/Gantt; budget; risk register;
 communication plan; quality & acceptance criteria; 2 progress updates; issue log; change log; acceptance record;
 handover record; planned vs actual expenditure; lessons learned; archive index; final report (PDF).
-**Product:** Scripted web app v1.0 (source + README), user guide, UAT results.
+**Product:** script'd web app v1.0 (source + README), user guide, UAT results.
 
 ### 1.5 Scope boundaries
 **In scope (MoSCoW)**
@@ -116,7 +116,7 @@ Fixed 14-day window; individual; no paid tools; report ~10–15 pages; evidence 
 ### 1.9 Approval
 | Role | Decision | Date | Evidence |
 |---|---|---|---|
-| Course lecturer (sponsor) | ☐ Approved ☐ Approved with changes ☐ Not approved | Thu 12 Nov 2026 | Signed printout scan or email in `evidence/2026-11-12/` |
+| Course lecturer (sponsor) | ☑ Approved (go-ahead to proceed; no changes requested) | Fri 13 Nov 2026, 04:22 (WhatsApp reply to the emailed charter) | `evidence/2026-11-13/2026-11-13_approval_lecturer-go-ahead-file-note.md` (+ screenshot) |
 | Student (project manager) | Prepared | 11 Nov 2026 (draft), 12 Nov 2026 (final) | - |
 
 ---
@@ -159,7 +159,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed
 ## 3. Work Breakdown Structure (deliverable-based)
 
 ```
-Scripted project
+script'd project
 ├── 1  Project management deliverables
 │   ├── 1.1 Approved charter & scope                 (T01, T03, T04)
 │   ├── 1.2 Stakeholder register & engagement plan   (T05)
@@ -167,7 +167,7 @@ Scripted project
 │   ├── 1.4 Evidence repository                      (T02, daily)
 │   ├── 1.5 Control & closure records: progress updates, issue/change/status logs, acceptance, handover, expenditure, lessons, archive index   (T26, T39, T45–T48, daily)
 │   └── 1.6 Final report & defence notes             (T19, T29, T42, T49–T52)
-├── 2  Scripted application v1.0
+├── 2  script'd application v1.0
 │   ├── 2.1 Design pack: ERD, marking rules, wireframes   (T06, T12, T13)
 │   ├── 2.2 Accounts & access control                (T14, T15)
 │   ├── 2.3 Course content & question bank           (T16, T17)
@@ -211,7 +211,7 @@ Drafted on **11 Nov 2026**: this plan, both spreadsheets, and the one-page chart
 
 ## 4. Schedule (day by day)
 
-The editable, linked version is `deliverables/Scripted_Schedule.xlsx` (sheets Schedule and Gantt). **CP** = critical
+The editable, linked version is `deliverables/script-d_Schedule.xlsx` (sheets Schedule and Gantt). **CP** = critical
 path (★ Focus in the planner). Every day also has **08:45 Review risk register** and **end of day: Update status log +
 issue log** (15 min each). Lunch 13:00–14:00. The lecturer meeting time (T03) is a placeholder; move it to the agreed slot.
 
@@ -332,11 +332,11 @@ Reviewed every morning (08:45); formally in each progress update.
 | ID | Risk (cause → event → effect) | P | I | Score | Priority | Response (strategy: action) | Trigger | Owner |
 |---|---|---|---|---|---|---|---|---|
 | R01 | Answer variations → engine mis-marks → wrong results, O3 fails | 4 | 5 | 20 | **High** | **Mitigate**: objective types only in Must scope; normalise case/spaces; numeric tolerance; 30-submission accuracy test; lecturer override | Any mismatch in accuracy test | Student (QA) |
-| R02 | 14 days, one person → tasks overrun → milestones slip | 4 | 4 | 16 | **High** | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
+| R02 | 14 days, one person → tasks overrun → milestones slip | 5 | 4 | 20 | **High** | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
 | R03 | Report & evidence underestimated → weak PM marks | 3 | 5 | 15 | **High** | **Mitigate**: draft report sections as work happens (T19, T29, T42); evidence saved daily | Report < 50% drafted by 22 Nov | Student (PM) |
 | R04 | Lecturer requests a scope change mid-project (e.g. paper tests) → extra work | 3 | 4 | 12 | Medium | **Accept (active)**: change control; 6 h + UGX 6,000 reserve; trade off Could/Should items | Change request received | Student (PM); lecturer decides |
-| R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email approval; UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
-| R06 | Illness or other coursework → lost days | 3 | 4 | 12 | Medium | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
+| R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email or WhatsApp approval (lecturer replies there); UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
+| R06 | Illness or other coursework → lost days | 4 | 4 | 16 | **High** | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
 | R07 | Student can see guide or others' answers → integrity breach | 2 | 5 | 10 | Medium | **Avoid**: role checks on every route; access-control tests (T32) | Any access test fails | Student (Dev) |
 | R08 | Laptop failure, no backup → work lost | 2 | 5 | 10 | Medium | **Mitigate**: push to private remote daily; evidence folder synced | No push in 24 h | Student (Dev) |
 | R09 | Scope creep / gold-plating → delay | 3 | 3 | 9 | Medium | **Avoid**: out-of-scope list; every new idea goes to the change log | Work started without a log entry | Student (PM) |
@@ -349,6 +349,12 @@ Reviewed every morning (08:45); formally in each progress update.
 | Date | Risk | Change | New score | Action |
 |---|---|---|---|---|
 | 11 Nov | All | Initial identification | - | Register drafted |
+| 12 Nov | R05 | **Triggered**: lecturer not on campus on approval day → issue I-01 | 12 (P 3→5 for today, I 4) | Approval to be requested by email (charter emailed Fri 13 Nov 02:10) |
+| 12 Nov | R11 | Testers confirmed (names held privately; Tester A/B/C in records) | 6 → 2 (P 3→1, I 2) | Trigger "fewer than 2 confirmed" no longer applies |
+| 14 Nov | R05 | Occurrence resolved: lecturer gave go-ahead by WhatsApp 13 Nov 04:22 (I-01 closed). Shows he answers remotely | 12 (P back to 3, I 4) | WhatsApp added as a channel; agree change-decision (19 Nov) and UAT (23 Nov) slots in baseline email (T11) |
+| 14 Nov | R02 | **Triggered**: no project work on 13 Nov; SPI ≈ 0.37 at end of 13 Nov (PV 15.5 h, EV 5.75 h), below the 0.80 threshold | 16 → 20 (P 4→5) | Issue I-02; replan in T08 using the reserve; report to lecturer in baseline email |
+| 14 Nov | R06 | **Triggered**: one full day lost to other commitments (13 Nov), at the "> 1 day → escalate" limit | 12 → 16 (P 3→4) | Covered by I-02; lecturer informed in baseline email |
+| 14 Nov | R08 | **Triggered**: no push since 12 Nov 11:30 | 10 (unchanged) | Committed and pushed 14 Nov |
 
 ---
 
@@ -419,7 +425,7 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
-During planning it was identified that lecturers may want to use Scripted with **hard-copy tests**. It is **not** in
+During planning it was identified that lecturers may want to use script'd with **hard-copy tests**. It is **not** in
 scope. It is logged as a change only if a stakeholder actually requests it after the baseline. If that happens, use
 this pre-assessment as the starting point for the impact analysis:
 
@@ -440,12 +446,12 @@ which.
 ## 11. Monitoring and control
 
 ### 11.1 Method
-Earned value in **effort hours**, plus cash tracking in UGX. Live values are computed in `Scripted_Schedule.xlsx →
+Earned value in **effort hours**, plus cash tracking in UGX. Live values are computed in `script-d_Schedule.xlsx →
 Progress` from the yellow cells you fill each evening.
 
 - **BAC** = 97.5 h. **PV** = planned hours up to the status date. **EV** = Σ(planned hours × % complete). **AC** = actual hours.
 - SV = EV − PV, **SPI** = EV / PV, CV = EV − AC, **CPI** = EV / AC, EAC = BAC / CPI, VAC = BAC − EAC.
-- **Cash:** planned spend to date vs actual (`Scripted_Budget.xlsx`).
+- **Cash:** planned spend to date vs actual (`script-d_Budget.xlsx`).
 - **Thresholds:** SPI or CPI < 0.90 → corrective action the same day; < 0.80 → tell the lecturer.
 
 ### 11.2 Planned value curve (baseline v1.0, reserve excluded)
@@ -468,7 +474,7 @@ Progress` from the yellow cells you fill each evening.
 
 ### 11.3 Progress update template (used on 18 Nov and 22 Nov)
 ```markdown
-# Scripted: progress update #<1|2>, status date <date>
+# script'd: progress update #<1|2>, status date <date>
 Overall: 🟢 On track / 🟡 At risk / 🔴 Off track       To: Course lecturer      From: <student>
 
 1. Summary (3 lines)
@@ -499,7 +505,7 @@ and whenever a change is raised. Milestone exit criteria checked at M0–M8.
 
 ## 12. Budget, procurement & tooling
 
-### 12.1 Itemised budget (UGX); editable version `deliverables/Scripted_Budget.xlsx`
+### 12.1 Itemised budget (UGX); editable version `deliverables/script-d_Budget.xlsx`
 | ID | Item | Qty | Unit cost | Planned | Basis / assumption |
 |---|---|---|---|---|---|
 | B01 | Printing: charter for lecturer signature | 2 pages | 500 | 1,000 | Signed copy is approval evidence |
@@ -545,14 +551,14 @@ No purchases, contracts, licences or paid agreements are planned. Printing is pa
 |---|---|---|
 | Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision and signature/email, date | Signed form / email |
 | Handover record | What was handed over (source, README, user guide, demo data, spreadsheets), to whom, how, date, known issues | Handover form |
-| Planned vs actual expenditure | Cash per budget line (planned, actual, variance, reason); effort BAC vs AC by work package; final SPI/CPI | `Scripted_Budget.xlsx`, Progress sheet |
+| Planned vs actual expenditure | Cash per budget line (planned, actual, variance, reason); effort BAC vs AC by work package; final SPI/CPI | `script-d_Budget.xlsx`, Progress sheet |
 | Payments, purchases & agreements | Status of each (expected: printing paid in cash, no purchases, no agreements) | Receipts or a statement |
 | Lessons learned | Register below | `docs/lessons-learned.md` |
 | Archive index | Every file with path, date, description | `ARCHIVE-INDEX.md` |
 
 ### 13.2 Final deliverables checklist
 - [ ] Report PDF (10–15 pages + appendices) covering (a)–(g)
-- [ ] `Scripted_Schedule.xlsx` with actuals filled; `Scripted_Budget.xlsx` with actuals filled
+- [ ] `script-d_Schedule.xlsx` with actuals filled; `script-d_Budget.xlsx` with actuals filled
 - [ ] Evidence folder: one dated folder per working day; no personal data
 - [ ] Charter approval, baseline email, 2 progress updates, change log (real or hypothetical), issue log, status log, decision log
 - [ ] UAT results, acceptance, handover record, expenditure statement, lessons learned, archive index
@@ -630,4 +636,5 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 | 0.9 | 11 Nov 2026 | Initial draft from brief (16–29 Nov) |
 | 0.9.1 | 11 Nov 2026 | Renamed to Scripted; dashboard & UI polish kept |
 | 0.95 | 11 Nov 2026 | Revised against the exam paper: new period 12–25 Nov; smaller product; UGX budget; real-only changes with hypothetical fallback; report, evidence and defence work added |
+| 0.96 | 13 Nov 2026 | Renamed to script'd (repo `script-d`); spreadsheet files renamed (D-10) |
 | 1.0 | 13 Nov 2026 | Baseline (M1), *pending* |
