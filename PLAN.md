@@ -12,6 +12,7 @@
 | Editable budget | `deliverables/script-d_Budget.xlsx` (Budget, Reserve log) |
 | Evidence | `evidence/` (dated folders, see section 13.5) |
 | Daily tracker | `task` planner; every task's notes start with `SPM-Project` |
+| WBS tracker | Trello board "script'd: SYE3104 project (WBS)" in the *SPM Project: Script'd* workspace: one card per work package, task checklists with due dates, milestone cards (from 14 Nov; `tools/trello_board.py`) |
 
 **Working method:** each morning the project manager (the student) reviews the risk register and opens the day's rows in [section 4](#4-schedule-day-by-day); critical-path (CP) tasks are worked first and ticked in the planner. Each evening the yellow cells in `script-d_Schedule.xlsx` are filled, a status-log row and any issue-log entries are added, and evidence is saved in that day's `evidence/YYYY-MM-DD/` folder.
 
@@ -576,6 +577,7 @@ No purchases, contracts, licences or paid agreements are planned. Printing is pa
 | Schedule & budget | LibreOffice Calc / Excel (`.xlsx`) | Exam asks for editable spreadsheet files |
 | Report | Markdown/Writer → PDF | - |
 | Daily tasks | `task` planner | Already in use |
+| WBS progress tracking | Trello (free plan) | Visual status per work package (Backlog → This week → In progress → Done) and checklist progress per task; free; updated with the daily status log |
 
 ---
 
