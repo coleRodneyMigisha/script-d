@@ -1,8 +1,9 @@
 # Status log: script'd
 
-Fill one row every working evening (Mon–Sat; Sundays are not worked, D-14) (task "Update status log + issue log"). Take PV, EV, AC, SPI and CPI from
-`deliverables/script-d_Schedule.xlsx → Progress` after setting the status date to today. Cash = UGX spent today
-(record the same amount in `script-d_Budget.xlsx`). Never edit a past row; add a correction note in today's row.
+The student fills one row every working evening (Mon–Sat; the student does not work Sundays, D-14) as part of the task
+"Update status log + issue log". PV, EV, AC, SPI and CPI come from `deliverables/script-d_Schedule.xlsx → Progress`
+with the status date set to today. Cash is the UGX spent today, and the student records the same amount in
+`script-d_Budget.xlsx`. The student never edits a past row and adds any correction as a note in today's row.
 
 | Day | Date | Tasks done (IDs) | Hours today | Cum. PV (h) | Cum. EV (h) | Cum. AC (h) | SPI | CPI | Cash today (UGX) | Blockers / issues (IDs) | Risks changed | Plan for tomorrow |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

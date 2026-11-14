@@ -14,7 +14,7 @@ scope (PLAN.md section 1.5); new ideas go to the change log, not into this file.
 ## Roles
 - **Lecturer**: creates course content, questions, assessments and marking guides; reviews, overrides and exports results.
 - **Student**: takes assessments and sees their own results.
-- Accounts are seeded (synthetic data); there is no self-registration (assumption A-01).
+- The system has no self-registration (assumption A-01); accounts are seeded with synthetic data.
 
 ## User stories
 
@@ -22,8 +22,8 @@ scope (PLAN.md section 1.5); new ideas go to the change log, not into this file.
 **US-01 Log in.** As a lecturer or student, I want to log in with my username and password, so that I see only the
 pages for my role.
 1. A valid login takes a lecturer to the lecturer dashboard and a student to the student dashboard.
-2. An invalid login shows "Invalid username or password" and does not say which one was wrong.
-3. Passwords are stored hashed, never in plain text.
+2. An invalid login shows "Invalid username or password" and does not reveal which one was wrong.
+3. The system stores passwords hashed, never in plain text.
 4. Log out ends the session; the back button then shows the login page.
 
 **US-02 Role-based access.** As a lecturer, I want students blocked from lecturer pages and from other students'
@@ -36,9 +36,9 @@ data, so that marking guides and results stay confidential (risk R07).
 ### Epic E2: Course content (Must, T16, O1)
 **US-03 Record topics per week.** As a lecturer, I want to record the topics covered in each week of my course, so
 that I can build assessments from what was actually taught.
-1. Lecturer can add, edit and delete a topic with a week number (1–15) and a title (required, ≤ 100 characters).
-2. Topics are listed by week.
-3. A topic used by a question cannot be deleted; a clear message says why.
+1. The lecturer can add, edit and delete a topic with a week number (1–15) and a title (required, ≤ 100 characters).
+2. The page lists topics by week.
+3. The system refuses to delete a topic that a question uses and shows a clear message saying why.
 
 ### Epic E3: Question bank (Must, T17, O1)
 **US-04 Add questions tagged by topic.** As a lecturer, I want to add questions of four types tagged with a topic,
@@ -52,30 +52,29 @@ so that I can reuse them in assessments.
 ### Epic E4: Assessment builder (Must, T18, O1)
 **US-05 Build an assessment from topics.** As a lecturer, I want to create a test, assignment or exam by choosing
 topics and questions, so that assessments match the course content.
-1. Lecturer sets type (test / assignment / exam), title, open date-time and deadline (deadline after open time).
-2. Lecturer picks one or more topics; only questions from those topics are offered; lecturer selects which to include.
-3. Total marks are shown and equal the sum of included questions' marks.
-4. An assessment is only visible to students once **published**; a published assessment's questions are locked.
+1. The lecturer sets type (test / assignment / exam), title, open date-time and deadline (deadline after open time).
+2. The lecturer picks one or more topics; the system offers only questions from those topics, and the lecturer selects which to include.
+3. The system shows total marks, equal to the sum of the included questions' marks.
+4. Students see an assessment only once it is **published**; a published assessment's questions are locked.
 5. All three types can be created (UAT evidence for O1).
 
 ### Epic E5: Student submission (Must, T20, O2)
 **US-06 Take and submit.** As a student, I want to see open assessments, answer them and submit before the
 deadline, so that my work is marked.
 1. The student dashboard lists published assessments with their deadline and status (not started / submitted / closed).
-2. Student answers each question in a form that matches its type (radio buttons, true/false, text box, number box).
-3. On submit, the submission is stored with a server timestamp; the student sees a confirmation.
+2. The student answers each question in a form that matches its type (radio buttons, true/false, text box, number box).
+3. On submit, the system stores the submission with a server timestamp and shows the student a confirmation.
 4. **One submission per student per assessment**; after submitting, answers are read-only (assumption A-02).
-5. After the deadline, the form cannot be opened or submitted; a submit request arriving after the deadline is rejected
-   by the server, not only hidden in the UI (O2: late submissions blocked).
+5. After the deadline, the form cannot be opened or submitted; the server rejects any submit request that arrives after the deadline, so hiding the form in the UI is not enough (O2: late submissions blocked).
 
 ### Epic E6: Marking guide & auto-marking (Must, T21–T22, O3)
 **US-07 One marking guide per assessment.** As a lecturer, I want a single marking guide per assessment, so that
 every submission is marked against the same answers.
 1. The guide is built from each question's correct answer and marks; the lecturer can review and correct it.
-2. The system rejects publishing an assessment whose guide is incomplete (a question without an answer).
+2. The system refuses to publish an assessment whose guide is incomplete (a question without an answer).
 3. Correcting the guide after marking re-marks all affected submissions (acceptance criterion section 8.2, T36).
 
-**US-08 Automatic marking.** As a lecturer, I want every submission marked automatically, so that I don't mark each
+**US-08 Automatic marking.** As a lecturer, I want every submission marked automatically, so that I do not mark each
 script by hand.
 1. Each submission is marked as soon as it is submitted.
 2. Rules: MCQ and true/false = exact option match; exact text = match after trimming spaces, collapsing inner
@@ -89,8 +88,8 @@ script by hand.
 2. Opening a student's result shows each question, their answer, the correct answer and marks given.
 
 **US-10 Override a mark.** As a lecturer, I want to override the mark for a question, so that I can correct
-cases the rules can't judge.
-1. Lecturer can change the marks for one answer (0 to the question's maximum) and must enter a reason.
+cases the rules cannot judge.
+1. The lecturer can change the marks for one answer (0 to the question's maximum) and must enter a reason.
 2. Overridden marks are flagged in the results, and the original automatic mark is kept.
 3. Re-marking (US-07 AC3) does not overwrite a manual override.
 
@@ -100,13 +99,13 @@ cases the rules can't judge.
 
 **US-12 Students see own results.** As a student, I want to see my own result after marking is released, so that I
 get feedback quickly.
-1. Lecturer releases results per assessment; before release the student sees "Submitted, awaiting results".
+1. The lecturer releases results per assessment; before release the student sees "Submitted, awaiting results".
 2. After release the student sees their score and, per question, their answer and the correct answer.
 
 ### Epic E8: Dashboard (Should, T24)
 **US-13 Results dashboard.** As a lecturer, I want per-question and per-topic averages, so that I can see which
 topics the class found hard.
-1. For an assessment, shows the average % per question and per topic.
+1. For an assessment, the dashboard shows the average % per question and per topic.
 2. Values match a hand calculation on the seed data.
 
 ### Epic E9: Quality (Should, T32–T33)
@@ -119,7 +118,7 @@ system is reliable and easy to use.
 ### Epic E10: Short-answer marking (Could, T28, only if SPI ≥ 1 on 19 Nov; dropped by D-13)
 **US-15 Keyword marking.** As a lecturer, I want short answers marked by keywords with partial credit, so that more
 question types can be automated.
-1. Lecturer enters keywords with marks each; the answer gets the sum of marks for keywords found (capped at the maximum).
+1. The lecturer enters a mark for each keyword; the answer gets the sum of marks for the keywords found (capped at the maximum).
 
 ## Non-functional requirements
 | ID | Requirement | Measure |
@@ -136,7 +135,7 @@ question types can be automated.
 | A-01 | Accounts are seeded; no self-registration or password reset | Keeps E1 small; registration is not in the charter |
 | A-02 | One submission per student per assessment; no resubmission or save-draft | Simplifies E5 and marking |
 | A-03 | All-or-nothing marks per objective question (no negative marking) | Matches "rule-based marking" in the charter |
-| A-04 | A single course is enough for v1.0 (one lecturer, several students) | Multi-course support isn't in the charter's scope |
+| A-04 | A single course is enough for v1.0 (one lecturer, several students) | Multi-course support is outside the charter's scope |
 
 ## Traceability
 | Objective | Stories | Built in | Verified in |
