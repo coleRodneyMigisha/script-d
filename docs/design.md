@@ -205,3 +205,18 @@ The unit tests in T22 cover every row below; the 30-submission accuracy test in 
 | MT-16 | Any | (any) | same input marked twice | identical marks |
 | MT-17 | Re-mark | guide corrected | answer with override | override unchanged; auto mark updated |
 | MT-18 | Timing | deadline 17:00 | submitted 17:00:01 | rejected by the server |
+
+## 4. Visual style (wireframes, T13)
+
+The application looks like sheets of ruled paper written in ink, matching the script'd signature logo. The wireframes
+in `docs/wireframes/` (PNG copies in `docs/wireframes/png/`) show all 13 screens.
+
+| Element | Rule |
+|---|---|
+| Page | A sheet of ruled paper (blue rules every 28 px, red margin line, punched holes) on a warm desk background |
+| Text | One handwriting face (Caveat) for every word, including text a user types into a field |
+| Hierarchy | Weight and colour only: labels in light ink (#4A5A7A, regular), written entries in dark ink (#1B2A4A, semi-bold), headings in dark ink (bold) |
+| Marking | Red pen (#C0392B): ticks, crosses, marks per question and a circled total |
+| Buttons | Rubber stamps in a printed face (Lora, capitals), tilted slightly; red stamps for actions that cannot be undone (Publish, Submit, Release, Override) |
+| Navigation | Index tabs on the right edge of the sheet; the current page's tab is yellow |
+| Inputs | Dotted lines to write on, not boxes |

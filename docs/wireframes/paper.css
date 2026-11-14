@@ -1,5 +1,6 @@
-/* script'd wireframes: every screen is a sheet of ruled paper.
-   Printed text (labels, questions) = serif; anything a person writes = handwriting in ink; marking = red pen. */
+/* script'd wireframes: every screen is a sheet of ruled paper, and every word is handwritten in one hand (Caveat).
+   Weight and colour carry the difference: labels = light ink-soft, what people write = heavier ink, headings = boldest,
+   marking = red pen. Only the stamp buttons use a printed face (Lora). */
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap");
 
 :root {
@@ -17,7 +18,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--desk); }
-body { font-family: "Lora", Georgia, serif; color: var(--ink); font-size: 16px; line-height: var(--line); padding: 32px; }
+body { font-family: "Caveat", cursive; color: var(--ink-soft); font-weight: 400; font-size: 22px; line-height: var(--line); padding: 32px; }
 
 /* the sheet */
 .sheet {
@@ -50,19 +51,18 @@ body { font-family: "Lora", Georgia, serif; color: var(--ink); font-size: 16px; 
 
 /* type */
 h1 { font-family: "Caveat", cursive; font-weight: 700; font-size: 40px; line-height: calc(var(--line) * 2); margin: 0; }
-h2 { font-family: "Lora", serif; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; line-height: var(--line);
-     margin: var(--line) 0 0; color: var(--ink-soft); font-weight: 600; }
+h2 { font-family: "Caveat", cursive; font-size: 25px; line-height: var(--line); margin: var(--line) 0 0; color: var(--ink); font-weight: 700; }
 p { margin: 0 0 var(--line); }
-.hand { font-family: "Caveat", cursive; font-size: 23px; color: var(--ink); }
-.pencil { color: var(--pencil); font-style: italic; }
-.small { font-size: 13px; color: var(--ink-soft); }
+.hand { font-family: "Caveat", cursive; font-size: 23px; color: var(--ink); font-weight: 600; }
+.pencil { color: var(--pencil); }
+.small { font-size: 18px; color: var(--ink-soft); }
 
 /* form fields: lines to write on */
 .field { display: flex; gap: 12px; align-items: baseline; height: var(--line); margin-bottom: var(--line); }
 .field label { min-width: 170px; }
-.blank { flex: 1; border-bottom: 1.5px dotted var(--ink-soft); font-family: "Caveat", cursive; font-size: 23px; height: var(--line); }
+.blank { flex: 1; border-bottom: 1.5px dotted var(--ink-soft); font-family: "Caveat", cursive; font-size: 23px; font-weight: 600; color: var(--ink); height: var(--line); }
 .blank.short { flex: 0 0 140px; }
-.choice { font-family: "Caveat", cursive; font-size: 22px; margin-right: 18px; }
+.choice { font-family: "Caveat", cursive; font-size: 22px; font-weight: 600; color: var(--ink); margin-right: 18px; }
 .box { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--ink); margin-right: 6px; vertical-align: -2px; }
 .box.x::after { content: "✗"; position: relative; top: -9px; left: 1px; font-family: "Caveat"; font-size: 22px; }
 .circle { display: inline-block; width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
@@ -79,7 +79,7 @@ p { margin: 0 0 var(--line); }
 
 /* tables ruled to the paper */
 table { border-collapse: collapse; width: 100%; margin-bottom: var(--line); }
-th { text-align: left; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; height: var(--line); padding: 0 8px; }
+th { text-align: left; font-size: 21px; color: var(--ink-soft); font-weight: 700; height: var(--line); padding: 0 8px; }
 td { height: var(--line); padding: 0 8px; vertical-align: bottom; }
 td + td, th + th { border-left: 1px solid var(--rule); }
 
@@ -92,8 +92,9 @@ td + td, th + th { border-left: 1px solid var(--rule); }
 
 /* question blocks */
 .q { margin-bottom: var(--line); }
-.q .num { font-weight: 600; margin-right: 6px; }
-.q .marks { float: right; color: var(--ink-soft); font-size: 14px; }
+.q { color: var(--ink); }
+.q .num { font-weight: 700; margin-right: 6px; }
+.q .marks { float: right; color: var(--ink-soft); font-size: 19px; }
 
 /* sticky notes: wireframe annotations */
 .sticky {
