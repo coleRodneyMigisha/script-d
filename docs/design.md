@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Task | T12 (WBS 2.1 Design pack), critical path |
-| Status | v1.0, 14 Nov 2026 |
+| Status | v1.0, 14 Nov 2026; marking decisions (punctuation counts, plain numbers only, deadline inclusive) confirmed by the student |
 | Source | `docs/requirements.md` (US-01 – US-15, NFR-01 – NFR-05, assumptions A-01 – A-04) |
 | Used by | T14 (models and seed data), T21 (marking guide), T22 (marking engine and unit tests), T25 (accuracy test) |
 
