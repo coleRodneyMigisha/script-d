@@ -5,7 +5,7 @@
 | Project | **script'd**: lecturer–student assessment & auto-marking web app |
 | Exam | SYE3104 Software Project Management, practical (40 marks), individual |
 | Duration | **Thu 12 Nov 2026 – Wed 25 Nov 2026** (14 calendar days). Week 1 = 12–18 Nov, Week 2 = 19–25 Nov |
-| Document version | v0.95 draft (11 Nov 2026), revised against the exam paper. Becomes **baseline v1.0** at M1 (Fri 13 Nov) |
+| Document version | **Baseline v1.0, frozen Sat 14 Nov 2026** (M1, planned Fri 13 Nov; one day late, I-02). Changes from here only through change control (§10); the recovery plan (§4.3) is a working plan, not a re-baseline |
 | Project manager (accountable) | Student (you) |
 | Sponsor / approving stakeholder | Course lecturer |
 | Editable schedule | `deliverables/script-d_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
@@ -310,17 +310,17 @@ M2, M3 and M5 slip one day each; M4 and M6–M8 keep their dates.
 ---
 
 ## 5. Milestones
-| ID | Milestone | Date | Exit criteria |
-|---|---|---|---|
-| M0 | Charter & scope approved | Thu 12 Nov | Lecturer's approval recorded; feedback applied |
-| M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer |
-| M2 | Online assessment flow works | Mon 16 Nov | Lecturer builds an assessment; student submits before deadline |
-| M3 | Auto-marking end to end | Tue 17 Nov | Guide → automatic marks → results, override, CSV |
-| M4 | Progress update #1 sent | Wed 18 Nov | Actual vs baseline schedule & budget, EVM, issues, risks |
-| M5 | Change decision recorded | Thu 19 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded |
-| M6 | Progress update #2 sent | Sun 22 Nov | As M4, plus system-test result |
-| M7 | UAT passed & deliverables accepted | Mon 23 Nov | UAT scripts pass; lecturer signs acceptance; handover record done |
-| M8 | Project closed & submitted | Wed 25 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed |
+| ID | Milestone | Date (baseline) | Exit criteria | Actual / forecast |
+|---|---|---|---|---|
+| M0 | Charter & scope approved | Thu 12 Nov | Lecturer's approval recorded; feedback applied | **Actual Fri 13 Nov** (I-01) |
+| M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer | **Actual Sat 14 Nov** (I-02) |
+| M2 | Online assessment flow works | Mon 16 Nov | Lecturer builds an assessment; student submits before deadline | Forecast Tue 17 Nov (D-13) |
+| M3 | Auto-marking end to end | Tue 17 Nov | Guide → automatic marks → results, override, CSV | Forecast Wed 18 Nov (D-13) |
+| M4 | Progress update #1 sent | Wed 18 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | Forecast Wed 18 Nov |
+| M5 | Change decision recorded | Thu 19 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | Forecast Fri 20 Nov (D-13) |
+| M6 | Progress update #2 sent | Sun 22 Nov | As M4, plus system-test result | Forecast Sun 22 Nov |
+| M7 | UAT passed & deliverables accepted | Mon 23 Nov | UAT scripts pass; lecturer signs acceptance; handover record done | Forecast Mon 23 Nov |
+| M8 | Project closed & submitted | Wed 25 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed | Forecast Wed 25 Nov |
 
 ---
 
@@ -662,4 +662,5 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 | 0.9.1 | 11 Nov 2026 | Renamed to Scripted; dashboard & UI polish kept |
 | 0.95 | 11 Nov 2026 | Revised against the exam paper: new period 12–25 Nov; smaller product; UGX budget; real-only changes with hypothetical fallback; report, evidence and defence work added |
 | 0.96 | 13 Nov 2026 | Renamed to script'd (repo `script-d`); spreadsheet files renamed (D-10) |
-| 1.0 | 13 Nov 2026 | Baseline (M1), *pending* |
+| 0.97 | 14 Nov 2026 | Requirements (T06); WBS, schedule, budget, comms and quality reviewed (T07–T10); recovery plan §4.3 (D-13) |
+| **1.0** | **14 Nov 2026** | **Baseline (M1) frozen (T11)**; git tag `baseline-v1.0`; sent to lecturer: *pending* |
