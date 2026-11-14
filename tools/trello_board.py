@@ -134,7 +134,8 @@ def tick(ids):
     b = board_state()
     for cl in api("GET", f"/boards/{b['id']}/checklists"):
         for it in cl["checkItems"]:
-            tid = it["name"].split(": ")[-1].split(" ")[0]
+            m = re.match(r"(?:DROPPED \(D-13\): )?(T\d\d)\b", it["name"])
+            tid = m[1] if m else None
             if tid in ids and it["state"] != "complete":
                 api("PUT", f"/cards/{cl['idCard']}/checkItem/{it['id']}", state="complete")
                 print("ticked", tid)
