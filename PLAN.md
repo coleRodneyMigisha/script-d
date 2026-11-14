@@ -570,7 +570,7 @@ The plan includes no purchases, contracts, licences or paid agreements. The stud
 |---|---|---|
 | Backend | Python 3.12+ with Flask 3 | Small, fast to build alone; marking logic is natural in Python |
 | Database | SQLite via Flask-SQLAlchemy | Zero setup; one file; easy to demo and archive |
-| Frontend | Jinja2 templates + Bootstrap 5 | No separate build step; fastest route to working screens |
+| Frontend | Jinja2 templates + a custom paper stylesheet (D-15) | Matches the paper design in the wireframes; fonts stored locally so the app runs offline |
 | Auth | Flask-Login + Werkzeug hashing | Standard role checks |
 | Tests | pytest + Flask test client | Standard, fast |
 | Version control | Git + private remote | Backup (R08) and dated evidence (commit history) |
