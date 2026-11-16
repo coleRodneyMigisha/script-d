@@ -140,3 +140,8 @@ select.blank:focus { outline: none; border-bottom: 2px solid var(--ink); }
 .cols > .wide { flex: 3; }
 .cols .field label { min-width: 80px; }
 .topic .actions { white-space: nowrap; }
+
+/* Keep every line exactly one rule tall. Smaller text, link buttons and stamps carry their own line height and,
+   left alone, stretch the line by a pixel or two; over a page those pixels push the writing off the rules. */
+span.small, span.note-red, button.link, a.link { line-height: 1; }  /* inline only: paragraphs keep the full line */
+.stamp { vertical-align: top; }
