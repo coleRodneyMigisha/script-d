@@ -22,6 +22,7 @@
   --margin-x: 80px;  /* red margin line, from the sheet's left edge */
   --tab-w: 86px;     /* index tabs on the right edge */
   --wire: #8F96A3;
+  --coil-every: 3;   /* one spiral coil per this many ruled lines */
   --sink: 0px;  /* nudges text down; 0 keeps each line of text between two rules, clear of both */
 }
 
@@ -43,9 +44,9 @@ body { font-family: "Caveat", cursive; color: var(--ink-soft); font-weight: 400;
   padding: calc(var(--line) * 1 + var(--sink)) 48px calc(var(--line) * 2 - var(--sink)) calc(var(--margin-x) + 32px);
   box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 8px 24px rgba(27,42,74,.12);
 }
-.sheet::before { /* spiral binding: one coil per ruled line, through holes near the left edge */
+.sheet::before { /* spiral binding: one coil every --coil-every ruled lines, through holes near the left edge */
   content: ""; position: absolute; left: -24px; top: 6px; bottom: 6px; width: 60px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28' viewBox='0 0 60 28'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23C9CED6'/%3E%3Cstop offset='.45' stop-color='%23F4F6F9'/%3E%3Cstop offset='1' stop-color='%23767E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='38' cy='14' r='4.5' fill='%23CFC8BA'/%3E%3Ccircle cx='38' cy='14.6' r='3.4' fill='%23B9B1A2'/%3E%3Cpath d='M38 11.5 C30 2.5 9 2.5 6.5 12 C5 18 13 23.5 25 22' fill='none' stroke='%23666D7A' stroke-width='4.2' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M38 11 C30 2 9 2 6.5 11.5 C5 17.5 13 23 25 21.5' fill='none' stroke='url(%23w)' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 60px var(--line) repeat-y;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28' viewBox='0 0 60 28' preserveAspectRatio='xMidYMin meet'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23C9CED6'/%3E%3Cstop offset='.45' stop-color='%23F4F6F9'/%3E%3Cstop offset='1' stop-color='%23767E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='38' cy='14' r='4.5' fill='%23CFC8BA'/%3E%3Ccircle cx='38' cy='14.6' r='3.4' fill='%23B9B1A2'/%3E%3Cpath d='M38 11.5 C30 2.5 9 2.5 6.5 12 C5 18 13 23.5 25 22' fill='none' stroke='%23666D7A' stroke-width='4.2' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M38 11 C30 2 9 2 6.5 11.5 C5 17.5 13 23 25 21.5' fill='none' stroke='url(%23w)' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 60px calc(var(--line) * var(--coil-every)) repeat-y;
 }
 
 /* header: logo + who is signed in + tabs */
