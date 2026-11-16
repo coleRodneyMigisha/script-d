@@ -9,6 +9,21 @@
 </head>
 <body>
   <main class="sheet">
+    {% if current_user.is_authenticated %}
+    <header class="head">
+      <a href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd home"></a>
+      <form class="who" method="post" action="{{ url_for('auth.logout') }}">
+        {{ csrf_field() }}
+        Signed in as <b>{{ current_user.display_name }}</b> · {{ current_user.role }} ·
+        <button type="submit" class="link">sign out</button>
+      </form>
+    </header>
+    <nav class="tabs" aria-label="Pages">
+      {% for endpoint, label in tabs %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 </body>

@@ -41,11 +41,38 @@ def create_app(test_config: dict | None = None) -> Flask:
         app.config["SECRET_KEY"] = _secret_key(instance)
 
     db.init_app(app)
-    from . import models  # noqa: F401  (register the tables with the metadata)
-    from .views import bp
-    app.register_blueprint(bp)
+    from . import auth, models  # noqa: F401  (models: register the tables with the metadata)
+    from .views import TABS, lecturer, main, student
+    auth.init_app(app)
+    for blueprint in (main, lecturer, student):
+        app.register_blueprint(blueprint)
+    _register_errors(app)
+
+    @app.context_processor
+    def tabs():
+        from flask_login import current_user
+        return {"tabs": TABS.get(getattr(current_user, "role", None), [])}
+
     _register_commands(app)
     return app
+
+
+def _register_errors(app: Flask) -> None:
+    from flask import render_template
+
+    messages = {
+        400: ("That request could not be read", None),
+        403: ("This page is not yours to open", "It belongs to another role."),
+        404: ("No such page", "The address may be mistyped."),
+    }
+
+    def handler(error):
+        title, default = messages[error.code]
+        detail = error.description if error.code == 400 else default
+        return render_template("error.html", title=title, detail=detail, code=error.code), error.code
+
+    for code in messages:
+        app.register_error_handler(code, handler)
 
 
 def _register_commands(app: Flask) -> None:

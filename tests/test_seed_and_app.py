@@ -81,12 +81,10 @@ def test_question_keys_are_unique():
     assert len(keys) == len(set(keys))
 
 
-def test_skeleton_page_renders_with_counts(client, seeded):
-    page = client.get("/")
+def test_login_page_renders_without_external_fonts(client):
+    page = client.get("/login")
     assert page.status_code == 200
-    html = page.get_data(as_text=True)
-    assert "20 students" in html and "17 questions" in html
-    assert "fonts.googleapis" not in html
+    assert "fonts.googleapis" not in page.get_data(as_text=True)
 
 
 def test_stylesheet_and_fonts_are_served_locally(client):

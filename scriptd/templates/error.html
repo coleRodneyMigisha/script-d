@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · script'd{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if detail %}<p>{{ detail }}</p>{% endif %}
+<p><a class="link" href="{{ url_for('main.index') }}">back to your home page</a></p>
+<p class="pencil">Error {{ code }}</p>
+{% endblock %}

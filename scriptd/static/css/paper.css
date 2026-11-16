@@ -113,3 +113,15 @@ td + td, th + th { border-left: 1px solid var(--rule); }
 /* keep every block a whole number of lines tall, or the text below drifts off the rules */
 .wordmark { display: block; height: calc(var(--line) * 4); margin: var(--line) auto 0; }
 
+/* real form controls drawn as the wireframes' dotted lines and stamps (T15) */
+.narrow { width: 520px; max-width: 100%; margin: var(--line) auto 0; }
+input.blank {
+  border: 0; border-bottom: 1.5px dotted var(--ink-soft); border-radius: 0; background: transparent; padding: 0 2px;
+  font-family: "Caveat", cursive; font-size: 23px; font-weight: 600; color: var(--ink); height: var(--line);
+  line-height: var(--line); box-sizing: border-box; min-width: 0;
+}
+input.blank:focus { outline: none; border-bottom: 2px solid var(--ink); }
+button.stamp { background: transparent; cursor: pointer; }
+button.stamp:focus-visible, button.link:focus-visible, a:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+button.link { background: none; border: 0; padding: 0; cursor: pointer; }
+.head a { line-height: 0; }

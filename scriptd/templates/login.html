@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Sign in · script'd{% endblock %}
+{% block content %}
+<div class="centre">
+  <img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd" class="wordmark">
+  <p class="pencil">Set it. Write it. Marked in seconds.</p>
+</div>
+<form method="post" class="narrow" novalidate>
+  {{ csrf_field() }}
+  {% for message in get_flashed_messages() %}<p class="pencil" role="status">{{ message }}</p>{% endfor %}
+  <div class="field">
+    <label for="username">Username</label>
+    <input class="blank" id="username" name="username" value="{{ username }}" autocomplete="username"
+           autocapitalize="none" spellcheck="false" required {% if not username %}autofocus{% endif %}>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input class="blank" id="password" name="password" type="password" autocomplete="current-password" required
+           {% if username %}autofocus{% endif %}>
+  </div>
+  {% if error %}<p class="note-red" role="alert">{{ error }}</p>{% endif %}
+  <p><button type="submit" class="stamp">Sign in</button></p>
+</form>
+{% endblock %}
