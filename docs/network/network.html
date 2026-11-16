@@ -1,0 +1,1187 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>script'd network diagram</title><link href='https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Lora:wght@400;600&display=swap' rel='stylesheet'><style>
+:root { --paper:#FBFAF6; --ink:#1B2A4A; --ink-soft:#4A5A7A; --pencil:#8A8F99; --rule:#BFD1E6; --red:#C0392B; --desk:#E8E3D8; }
+html,body { margin:0; background:var(--desk); }
+body { padding:24px; }
+svg { display:block; background:var(--paper); box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px rgba(27,42,74,.12); }
+text { font-family:"Lora",Georgia,serif; fill:var(--ink); }
+.title { font-family:"Caveat",cursive; font-size:44px; font-weight:700; }
+.subtitle { font-size:15px; fill:var(--ink-soft); }
+.band { font-family:"Caveat",cursive; font-size:24px; font-weight:700; fill:var(--ink-soft); }
+.bandrule { stroke:var(--rule); stroke-width:1.5; }
+.box { fill:#fff; stroke:var(--ink); stroke-width:1.3; }
+.grid { stroke:var(--ink); stroke-width:.8; opacity:.55; }
+.node.crit .box { stroke:var(--red); stroke-width:2.6; fill:#FFF8F6; }
+.node.crit .grid { stroke:var(--red); opacity:.6; }
+.node.reserve .box { stroke-dasharray:6 3; fill:#F3F6FB; }
+.node.dropped .box { stroke-dasharray:3 3; stroke:var(--pencil); fill:#F2F1EC; }
+.node.dropped text { fill:var(--pencil); }
+.num { font-size:13px; text-anchor:middle; font-variant-numeric:tabular-nums; }
+.num.dur { font-weight:600; }
+.num.tf { font-weight:600; }
+.node.crit .num.tf { fill:var(--red); }
+.tid { font-size:15px; font-weight:600; }
+.node.crit .tid { fill:var(--red); }
+.wbs { font-size:10.5px; fill:var(--ink-soft); }
+.tname { font-size:12px; }
+.tname.big { font-family:"Caveat",cursive; font-size:28px; font-weight:700; text-anchor:middle; }
+.tsub { font-size:11px; text-anchor:middle; fill:var(--ink-soft); }
+.ff { font-size:10.5px; text-anchor:end; fill:var(--ink-soft); }
+.ms { font-size:10.5px; font-weight:600; text-anchor:middle; fill:#fff; }
+.mstag { fill:var(--ink); }
+.note { font-family:"Caveat",cursive; font-size:17px; text-anchor:middle; fill:var(--ink-soft); }
+.note.side { text-anchor:start; font-size:16px; }
+.connl.tiny { font-size:10px; }
+.lane { font-family:"Caveat",cursive; font-size:20px; font-weight:700; text-anchor:middle; fill:var(--ink-soft); }
+.lane.crit { fill:var(--red); }
+.subtitle.strong { fill:var(--ink); }
+.node.dropped .note { fill:var(--red); }
+.node.terminal rect { fill:var(--ink); stroke:none; }
+.node.terminal text { fill:#fff; }
+.link { fill:none; stroke:var(--ink-soft); stroke-width:1.2; opacity:.75; }
+.link.crit { stroke:var(--red); stroke-width:2.4; opacity:1; }
+.link.dropped { stroke-dasharray:3 3; }
+.conn { fill:#fff; stroke:var(--ink-soft); stroke-width:1.4; }
+.conn.crit { stroke:var(--red); stroke-width:2.2; }
+.connl { font-size:13px; font-weight:600; text-anchor:middle; }
+.connl.small { font-size:12px; }
+.lhead { font-family:"Caveat",cursive; font-size:24px; font-weight:700; }
+.ltext { font-size:13px; }
+.legendbox { fill:#fff; }
+@page { size:1604px 5302px; margin:0; } @media print { body { padding:0; } svg { box-shadow:none; } }</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="1604" height="5302" viewBox="0 0 1604 5302"><defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4A5A7A"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker></defs><text x="64" y="64" class="title">script'd — project network diagram</text>
+<text x="64" y="96" class="subtitle">Activity on node · logic and estimates from baseline v1.0 (PLAN.md section 4, frozen 14 Nov 2026) · T28 dropped by the recovery plan (D-13) · drawn 16 Nov 2026</text>
+<text x="64" y="120" class="subtitle">Critical path 53 h (effort baseline 97.5 h, because one person does every task):</text>
+<text x="64" y="144" class="subtitle strong">T01 → T03 → T04 → T06 → T07 → T08 → T10 → T11 → T14 → T16 → T17 → T18 → T21 → T22 →</text>
+<text x="64" y="166" class="subtitle strong">T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52</text>
+<text x="64" y="200" class="lhead">How to read a box</text>
+<g class="node">
+<rect x="64" y="214" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="238" y2="238" class="grid"/>
+<line x1="64" x2="260" y1="302" y2="302" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="214" y2="238" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="302" y2="326" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="214" y2="238" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="302" y2="326" class="grid"/>
+<text x="96.66666666666666" y="231" class="num">ES</text>
+<text x="161.99999999999997" y="231" class="num dur">Dur</text>
+<text x="227.33333333333331" y="231" class="num">EF</text>
+<text x="96.66666666666666" y="319" class="num">LS</text>
+<text x="161.99999999999997" y="319" class="num tf">TF</text>
+<text x="227.33333333333331" y="319" class="num">LF</text>
+<text x="72" y="258" class="tid">ID</text>
+<text x="108" y="258" class="wbs">WBS · owner</text>
+<text x="72" y="276" class="tname">Task (short name)</text>
+<text x="254" y="296" class="ff">FF</text>
+</g>
+<text x="290" y="228" class="ltext">ES / EF = earliest start / earliest finish</text>
+<text x="290" y="248" class="ltext">LS / LF = latest start / latest finish</text>
+<text x="290" y="268" class="ltext">Dur = estimate in hours (PLAN.md section 4)</text>
+<text x="290" y="288" class="ltext">TF = total float = LS − ES: slip allowed without moving the finish</text>
+<text x="290" y="308" class="ltext">FF = free float = earliest ES of successors − EF: slip that delays no other task</text>
+<text x="290" y="328" class="ltext">Values are effort hours from the start; finish-to-start links, no lags.</text>
+<g class="node crit"><rect x="850" y="214" width="34" height="18" rx="3" class="box"/></g><text x="896" y="228" class="ltext">Critical task (TF = 0) and critical link</text>
+<g class="node "><rect x="850" y="240" width="34" height="18" rx="3" class="box"/></g><text x="896" y="254" class="ltext">Task with float</text>
+<g class="node reserve"><rect x="850" y="266" width="34" height="18" rx="3" class="box"/></g><text x="896" y="280" class="ltext">Management reserve (T34–T35)</text>
+<g class="node dropped"><rect x="850" y="292" width="34" height="18" rx="3" class="box"/></g><text x="896" y="306" class="ltext">Dropped (D-13)</text>
+<circle cx="867" cy="327" r="11" class="conn"/><text x="867" y="331.5" class="connl">F</text><text x="896" y="332" class="ltext">Links to Finish</text>
+<line x1="64" x2="1540" y1="356" y2="356" class="bandrule"/><path d="M906.0,524.0 L906.0,544.0 L658.0,544.0 L658.0,574.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,524.0 L906.0,544.0 L410.0,544.0 L410.0,574.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,848.0 L906.0,868.0 L658.0,868.0 L658.0,898.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,1334.0 L906.0,1354.0 L658.0,1354.0 L658.0,1384.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,1496.0 L658.0,1526.0 L906.0,1526.0 L906.0,1546.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,1172.0 L906.0,1202.0 L1030.0,1202.0 L1030.0,1526.0 L1154.0,1526.0 L1154.0,1546.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,1172.0 L906.0,1202.0 L1154.0,1202.0 L1154.0,1222.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,1658.0 L1154.0,1678.0 L906.0,1678.0 L906.0,1708.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,1820.0 L906.0,1850.0 L1154.0,1850.0 L1154.0,2356.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,1658.0 L906.0,1678.0 L658.0,1678.0 L658.0,1708.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,2468.0 L1154.0,2518.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,2306.0 L906.0,2336.0 L1030.0,2336.0 L1030.0,2498.0 L1154.0,2498.0 L1154.0,2518.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,2630.0 L1154.0,2650.0 L906.0,2650.0 L906.0,2680.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,2792.0 L906.0,2822.0 L1154.0,2822.0 L1154.0,2842.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,2630.0 L906.0,2660.0 L1154.0,2660.0 L1154.0,2680.0" class="link dropped" marker-end="url(#an)"/>
+<path d="M410.0,686.0 L410.0,736.0" class="link" marker-end="url(#an)"/>
+<path d="M410.0,686.0 L410.0,706.0 L162.0,706.0 L162.0,736.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,848.0 L162.0,898.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,2792.0 L906.0,2822.0 L1402.0,2822.0 L1402.0,2842.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,1010.0 L162.0,1035.0 L38.0,1035.0 L38.0,2979.0 L162.0,2979.0 L162.0,3004.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,3116.0 L162.0,3166.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,3278.0 L162.0,3308.0 L906.0,3308.0 L906.0,3328.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,1010.0 L162.0,1060.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,3440.0 L906.0,3460.0 L658.0,3460.0 L658.0,4300.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,3440.0 L906.0,3470.0 L1154.0,3470.0 L1154.0,3652.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,4412.0 L658.0,4462.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,3764.0 L1154.0,3784.0 L906.0,3784.0 L906.0,3814.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,4250.0 L906.0,4270.0 L410.0,4270.0 L410.0,4462.0" class="link" marker-end="url(#an)"/>
+<path d="M410.0,4574.0 L410.0,4604.0 L906.0,4604.0 L906.0,4624.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,4574.0 L658.0,4604.0 L906.0,4604.0 L906.0,4624.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,4736.0 L906.0,4756.0 L658.0,4756.0 L658.0,4786.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,686.0 L658.0,690.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,1010.0 L658.0,1014.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,1334.0 L1154.0,1338.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,1820.0 L658.0,1824.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,2954.0 L1154.0,2958.0" class="link" marker-end="url(#an)"/>
+<path d="M1154.0,2792.0 L1154.0,2796.0" class="link" marker-end="url(#an)"/>
+<path d="M410.0,848.0 L410.0,852.0" class="link" marker-end="url(#an)"/>
+<path d="M1402.0,2954.0 L1402.0,2958.0" class="link" marker-end="url(#an)"/>
+<path d="M162.0,1172.0 L162.0,1176.0" class="link" marker-end="url(#an)"/>
+<path d="M658.0,4898.0 L658.0,4902.0" class="link" marker-end="url(#an)"/>
+<path d="M818.0,5099.0 L818.0,5166.0 L846.0,5166.0" class="link" marker-end="url(#an)"/>
+<path d="M906.0,524.0 L906.0,574.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,686.0 L906.0,736.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,848.0 L906.0,898.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1010.0 L906.0,1060.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1172.0 L906.0,1222.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1334.0 L906.0,1384.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1334.0 L906.0,1384.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1496.0 L906.0,1546.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1496.0 L906.0,1546.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1658.0 L906.0,1708.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1820.0 L906.0,1870.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,1982.0 L906.0,2032.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2144.0 L906.0,2194.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2306.0 L906.0,2356.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2468.0 L906.0,2518.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2630.0 L906.0,2680.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2792.0 L906.0,2842.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,2954.0 L906.0,3004.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3116.0 L906.0,3166.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3278.0 L906.0,3328.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3440.0 L906.0,3490.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3602.0 L906.0,3652.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3764.0 L906.0,3814.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,3926.0 L906.0,3976.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4088.0 L906.0,4138.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4250.0 L906.0,4300.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4412.0 L906.0,4462.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4574.0 L906.0,4624.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4736.0 L906.0,4786.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,4898.0 L906.0,4948.0" class="link crit" marker-end="url(#ac)"/>
+<path d="M906.0,5060.0 L906.0,5110.0" class="link crit" marker-end="url(#ac)"/>
+<circle cx="658.0" cy="698" r="8" class="conn"/><text x="658.0" y="701.5" class="connl tiny">F</text>
+<circle cx="658.0" cy="1022" r="8" class="conn"/><text x="658.0" y="1025.5" class="connl tiny">F</text>
+<circle cx="1154.0" cy="1346" r="8" class="conn"/><text x="1154.0" y="1349.5" class="connl tiny">F</text>
+<circle cx="658.0" cy="1832" r="8" class="conn"/><text x="658.0" y="1835.5" class="connl tiny">F</text>
+<circle cx="1154.0" cy="2966" r="8" class="conn"/><text x="1154.0" y="2969.5" class="connl tiny">F</text>
+<circle cx="1154.0" cy="2804" r="8" class="conn"/><text x="1154.0" y="2807.5" class="connl tiny">F</text>
+<circle cx="410.0" cy="860" r="8" class="conn"/><text x="410.0" y="863.5" class="connl tiny">F</text>
+<circle cx="1402.0" cy="2966" r="8" class="conn"/><text x="1402.0" y="2969.5" class="connl tiny">F</text>
+<circle cx="162.0" cy="1184" r="8" class="conn"/><text x="162.0" y="1187.5" class="connl tiny">F</text>
+<circle cx="658.0" cy="4910" r="8" class="conn"/><text x="658.0" y="4913.5" class="connl tiny">F</text>
+<circle cx="818" cy="5088" r="8" class="conn"/><text x="818" y="5091.5" class="connl tiny">F</text>
+<g class="node terminal"><rect x="846" y="428" width="120" height="80" rx="40"/><text x="906.0" y="470.0" class="tname big">Start</text><text x="906.0" y="492.0" class="tsub">Thu 12 Nov</text></g>
+<g class="node terminal"><rect x="846" y="5126" width="120" height="80" rx="40"/><text x="906.0" y="5168.0" class="tname big">Finish</text><text x="906.0" y="5190.0" class="tsub">53 h</text></g>
+<g class="node crit">
+<rect x="808" y="574" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="598" y2="598" class="grid"/>
+<line x1="808" x2="1004" y1="662" y2="662" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="574" y2="598" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="662" y2="686" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="574" y2="598" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="662" y2="686" class="grid"/>
+<text x="840.6666666666666" y="591" class="num">0</text>
+<text x="906.0" y="591" class="num dur">1</text>
+<text x="971.3333333333333" y="591" class="num">1</text>
+<text x="840.6666666666666" y="679" class="num">0</text>
+<text x="906.0" y="679" class="num tf">0</text>
+<text x="971.3333333333333" y="679" class="num">1</text>
+<text x="816" y="618" class="tid">T01</text>
+<text x="852" y="618" class="wbs">WBS 1.1 · PM</text>
+<text x="816" y="636" class="tname">Review &amp; print charter +</text>
+<text x="816" y="651" class="tname">scope</text>
+<text x="998" y="656" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="574" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="598" y2="598" class="grid"/>
+<line x1="560" x2="756" y1="662" y2="662" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="574" y2="598" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="662" y2="686" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="574" y2="598" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="662" y2="686" class="grid"/>
+<text x="592.6666666666666" y="591" class="num">0</text>
+<text x="658.0" y="591" class="num dur">1</text>
+<text x="723.3333333333333" y="591" class="num">1</text>
+<text x="592.6666666666666" y="679" class="num">52</text>
+<text x="658.0" y="679" class="num tf">52</text>
+<text x="723.3333333333333" y="679" class="num">53</text>
+<text x="568" y="618" class="tid">T02</text>
+<text x="604" y="618" class="wbs">WBS 1.4 · PM</text>
+<text x="568" y="636" class="tname">Repo + evidence folder</text>
+<text x="750" y="656" class="ff">FF 52</text>
+</g>
+<g class="node crit">
+<rect x="808" y="736" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="760" y2="760" class="grid"/>
+<line x1="808" x2="1004" y1="824" y2="824" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="736" y2="760" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="824" y2="848" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="736" y2="760" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="824" y2="848" class="grid"/>
+<text x="840.6666666666666" y="753" class="num">1</text>
+<text x="906.0" y="753" class="num dur">1</text>
+<text x="971.3333333333333" y="753" class="num">2</text>
+<text x="840.6666666666666" y="841" class="num">1</text>
+<text x="906.0" y="841" class="num tf">0</text>
+<text x="971.3333333333333" y="841" class="num">2</text>
+<text x="816" y="780" class="tid">T03</text>
+<text x="852" y="780" class="wbs">WBS 1.1 · PM</text>
+<rect x="970" y="767" width="28" height="17" rx="8" class="mstag"/><text x="984" y="780" class="ms">M0</text>
+<text x="816" y="798" class="tname">Lecturer approval meeting</text>
+<text x="998" y="818" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="898" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="922" y2="922" class="grid"/>
+<line x1="808" x2="1004" y1="986" y2="986" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="898" y2="922" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="986" y2="1010" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="898" y2="922" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="986" y2="1010" class="grid"/>
+<text x="840.6666666666666" y="915" class="num">2</text>
+<text x="906.0" y="915" class="num dur">1</text>
+<text x="971.3333333333333" y="915" class="num">3</text>
+<text x="840.6666666666666" y="1003" class="num">2</text>
+<text x="906.0" y="1003" class="num tf">0</text>
+<text x="971.3333333333333" y="1003" class="num">3</text>
+<text x="816" y="942" class="tid">T04</text>
+<text x="852" y="942" class="wbs">WBS 1.1 · PM</text>
+<text x="816" y="960" class="tname">Apply feedback; file</text>
+<text x="816" y="975" class="tname">approval</text>
+<text x="998" y="980" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="898" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="922" y2="922" class="grid"/>
+<line x1="560" x2="756" y1="986" y2="986" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="898" y2="922" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="986" y2="1010" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="898" y2="922" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="986" y2="1010" class="grid"/>
+<text x="592.6666666666666" y="915" class="num">2</text>
+<text x="658.0" y="915" class="num dur">1.5</text>
+<text x="723.3333333333333" y="915" class="num">3.5</text>
+<text x="592.6666666666666" y="1003" class="num">51.5</text>
+<text x="658.0" y="1003" class="num tf">49.5</text>
+<text x="723.3333333333333" y="1003" class="num">53</text>
+<text x="568" y="942" class="tid">T05</text>
+<text x="604" y="942" class="wbs">WBS 1.2 · PM</text>
+<text x="568" y="960" class="tname">Stakeholder register</text>
+<text x="750" y="980" class="ff">FF 49.5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1060" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1084" y2="1084" class="grid"/>
+<line x1="808" x2="1004" y1="1148" y2="1148" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1060" y2="1084" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1148" y2="1172" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1060" y2="1084" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1148" y2="1172" class="grid"/>
+<text x="840.6666666666666" y="1077" class="num">3</text>
+<text x="906.0" y="1077" class="num dur">2</text>
+<text x="971.3333333333333" y="1077" class="num">5</text>
+<text x="840.6666666666666" y="1165" class="num">3</text>
+<text x="906.0" y="1165" class="num tf">0</text>
+<text x="971.3333333333333" y="1165" class="num">5</text>
+<text x="816" y="1104" class="tid">T06</text>
+<text x="852" y="1104" class="wbs">WBS 2.1 · BA</text>
+<text x="816" y="1122" class="tname">Requirements: stories &amp;</text>
+<text x="816" y="1137" class="tname">criteria</text>
+<text x="998" y="1142" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1222" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1246" y2="1246" class="grid"/>
+<line x1="808" x2="1004" y1="1310" y2="1310" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1222" y2="1246" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1310" y2="1334" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1222" y2="1246" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1310" y2="1334" class="grid"/>
+<text x="840.6666666666666" y="1239" class="num">5</text>
+<text x="906.0" y="1239" class="num dur">1</text>
+<text x="971.3333333333333" y="1239" class="num">6</text>
+<text x="840.6666666666666" y="1327" class="num">5</text>
+<text x="906.0" y="1327" class="num tf">0</text>
+<text x="971.3333333333333" y="1327" class="num">6</text>
+<text x="816" y="1266" class="tid">T07</text>
+<text x="852" y="1266" class="wbs">WBS 1.3 · PM</text>
+<text x="816" y="1284" class="tname">Review WBS + dictionary</text>
+<text x="998" y="1304" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1384" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1408" y2="1408" class="grid"/>
+<line x1="808" x2="1004" y1="1472" y2="1472" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1384" y2="1408" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1472" y2="1496" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1384" y2="1408" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1472" y2="1496" class="grid"/>
+<text x="840.6666666666666" y="1401" class="num">6</text>
+<text x="906.0" y="1401" class="num dur">1</text>
+<text x="971.3333333333333" y="1401" class="num">7</text>
+<text x="840.6666666666666" y="1489" class="num">6</text>
+<text x="906.0" y="1489" class="num tf">0</text>
+<text x="971.3333333333333" y="1489" class="num">7</text>
+<text x="816" y="1428" class="tid">T08</text>
+<text x="852" y="1428" class="wbs">WBS 1.3 · PM</text>
+<text x="816" y="1446" class="tname">Review Gantt schedule</text>
+<text x="998" y="1466" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="1384" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="1408" y2="1408" class="grid"/>
+<line x1="560" x2="756" y1="1472" y2="1472" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="1384" y2="1408" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="1472" y2="1496" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="1384" y2="1408" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="1472" y2="1496" class="grid"/>
+<text x="592.6666666666666" y="1401" class="num">6</text>
+<text x="658.0" y="1401" class="num dur">0.5</text>
+<text x="723.3333333333333" y="1401" class="num">6.5</text>
+<text x="592.6666666666666" y="1489" class="num">6.5</text>
+<text x="658.0" y="1489" class="num tf">0.5</text>
+<text x="723.3333333333333" y="1489" class="num">7</text>
+<text x="568" y="1428" class="tid">T09</text>
+<text x="604" y="1428" class="wbs">WBS 1.3 · PM</text>
+<text x="568" y="1446" class="tname">Confirm budget</text>
+<text x="750" y="1466" class="ff">FF 0.5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1384" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1408" y2="1408" class="grid"/>
+<line x1="808" x2="1004" y1="1472" y2="1472" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1384" y2="1408" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1472" y2="1496" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1384" y2="1408" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1472" y2="1496" class="grid"/>
+<text x="840.6666666666666" y="1401" class="num">6</text>
+<text x="906.0" y="1401" class="num dur">1</text>
+<text x="971.3333333333333" y="1401" class="num">7</text>
+<text x="840.6666666666666" y="1489" class="num">6</text>
+<text x="906.0" y="1489" class="num tf">0</text>
+<text x="971.3333333333333" y="1489" class="num">7</text>
+<text x="816" y="1428" class="tid">T10</text>
+<text x="852" y="1428" class="wbs">WBS 1.3 · PM</text>
+<text x="816" y="1446" class="tname">Review risk, comms, quality</text>
+<text x="998" y="1466" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1546" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1570" y2="1570" class="grid"/>
+<line x1="808" x2="1004" y1="1634" y2="1634" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1546" y2="1570" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1634" y2="1658" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1546" y2="1570" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1634" y2="1658" class="grid"/>
+<text x="840.6666666666666" y="1563" class="num">7</text>
+<text x="906.0" y="1563" class="num dur">0.5</text>
+<text x="971.3333333333333" y="1563" class="num">7.5</text>
+<text x="840.6666666666666" y="1651" class="num">7</text>
+<text x="906.0" y="1651" class="num tf">0</text>
+<text x="971.3333333333333" y="1651" class="num">7.5</text>
+<text x="816" y="1590" class="tid">T11</text>
+<text x="852" y="1590" class="wbs">WBS 1.3 · PM</text>
+<rect x="970" y="1577" width="28" height="17" rx="8" class="mstag"/><text x="984" y="1590" class="ms">M1</text>
+<text x="816" y="1608" class="tname">Freeze baseline v1.0; send</text>
+<text x="998" y="1628" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="1056" y="1546" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="1570" y2="1570" class="grid"/>
+<line x1="1056" x2="1252" y1="1634" y2="1634" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="1546" y2="1570" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="1634" y2="1658" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="1546" y2="1570" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="1634" y2="1658" class="grid"/>
+<text x="1088.6666666666667" y="1563" class="num">5</text>
+<text x="1154.0" y="1563" class="num dur">2</text>
+<text x="1219.3333333333335" y="1563" class="num">7</text>
+<text x="1088.6666666666667" y="1651" class="num">5.5</text>
+<text x="1154.0" y="1651" class="num tf">0.5</text>
+<text x="1219.3333333333335" y="1651" class="num">7.5</text>
+<text x="1064" y="1590" class="tid">T12</text>
+<text x="1100" y="1590" class="wbs">WBS 2.1 · Dev</text>
+<text x="1064" y="1608" class="tname">Design: ERD + marking rules</text>
+<text x="1246" y="1628" class="ff">FF 0.5</text>
+</g>
+<g class="node">
+<rect x="1056" y="1222" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="1246" y2="1246" class="grid"/>
+<line x1="1056" x2="1252" y1="1310" y2="1310" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="1222" y2="1246" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="1310" y2="1334" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="1222" y2="1246" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="1310" y2="1334" class="grid"/>
+<text x="1088.6666666666667" y="1239" class="num">5</text>
+<text x="1154.0" y="1239" class="num dur">1</text>
+<text x="1219.3333333333335" y="1239" class="num">6</text>
+<text x="1088.6666666666667" y="1327" class="num">52</text>
+<text x="1154.0" y="1327" class="num tf">47</text>
+<text x="1219.3333333333335" y="1327" class="num">53</text>
+<text x="1064" y="1266" class="tid">T13</text>
+<text x="1100" y="1266" class="wbs">WBS 2.1 · BA</text>
+<text x="1064" y="1284" class="tname">Wireframes</text>
+<text x="1246" y="1304" class="ff">FF 47</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1708" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1732" y2="1732" class="grid"/>
+<line x1="808" x2="1004" y1="1796" y2="1796" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1708" y2="1732" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1796" y2="1820" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1708" y2="1732" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1796" y2="1820" class="grid"/>
+<text x="840.6666666666666" y="1725" class="num">7.5</text>
+<text x="906.0" y="1725" class="num dur">3</text>
+<text x="971.3333333333333" y="1725" class="num">10.5</text>
+<text x="840.6666666666666" y="1813" class="num">7.5</text>
+<text x="906.0" y="1813" class="num tf">0</text>
+<text x="971.3333333333333" y="1813" class="num">10.5</text>
+<text x="816" y="1752" class="tid">T14</text>
+<text x="852" y="1752" class="wbs">WBS 2.2 · Dev</text>
+<text x="816" y="1770" class="tname">Flask skeleton, models,</text>
+<text x="816" y="1785" class="tname">seed data</text>
+<text x="998" y="1790" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="1056" y="2356" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="2380" y2="2380" class="grid"/>
+<line x1="1056" x2="1252" y1="2444" y2="2444" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2356" y2="2380" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2444" y2="2468" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2356" y2="2380" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2444" y2="2468" class="grid"/>
+<text x="1088.6666666666667" y="2373" class="num">10.5</text>
+<text x="1154.0" y="2373" class="num dur">2.5</text>
+<text x="1219.3333333333335" y="2373" class="num">13</text>
+<text x="1088.6666666666667" y="2461" class="num">17.5</text>
+<text x="1154.0" y="2461" class="num tf">7</text>
+<text x="1219.3333333333335" y="2461" class="num">20</text>
+<text x="1064" y="2400" class="tid">T15</text>
+<text x="1100" y="2400" class="wbs">WBS 2.2 · Dev</text>
+<text x="1064" y="2418" class="tname">Login &amp; role-based access</text>
+<text x="1246" y="2438" class="ff">FF 5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="1870" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="1894" y2="1894" class="grid"/>
+<line x1="808" x2="1004" y1="1958" y2="1958" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1870" y2="1894" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="1958" y2="1982" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1870" y2="1894" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="1958" y2="1982" class="grid"/>
+<text x="840.6666666666666" y="1887" class="num">10.5</text>
+<text x="906.0" y="1887" class="num dur">2</text>
+<text x="971.3333333333333" y="1887" class="num">12.5</text>
+<text x="840.6666666666666" y="1975" class="num">10.5</text>
+<text x="906.0" y="1975" class="num tf">0</text>
+<text x="971.3333333333333" y="1975" class="num">12.5</text>
+<text x="816" y="1914" class="tid">T16</text>
+<text x="852" y="1914" class="wbs">WBS 2.3 · Dev</text>
+<text x="816" y="1932" class="tname">Course content (topics)</text>
+<text x="998" y="1952" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2032" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2056" y2="2056" class="grid"/>
+<line x1="808" x2="1004" y1="2120" y2="2120" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2032" y2="2056" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2120" y2="2144" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2032" y2="2056" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2120" y2="2144" class="grid"/>
+<text x="840.6666666666666" y="2049" class="num">12.5</text>
+<text x="906.0" y="2049" class="num dur">2.5</text>
+<text x="971.3333333333333" y="2049" class="num">15</text>
+<text x="840.6666666666666" y="2137" class="num">12.5</text>
+<text x="906.0" y="2137" class="num tf">0</text>
+<text x="971.3333333333333" y="2137" class="num">15</text>
+<text x="816" y="2076" class="tid">T17</text>
+<text x="852" y="2076" class="wbs">WBS 2.3 · Dev</text>
+<text x="816" y="2094" class="tname">Question bank by topic</text>
+<text x="998" y="2114" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2194" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2218" y2="2218" class="grid"/>
+<line x1="808" x2="1004" y1="2282" y2="2282" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2194" y2="2218" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2282" y2="2306" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2194" y2="2218" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2282" y2="2306" class="grid"/>
+<text x="840.6666666666666" y="2211" class="num">15</text>
+<text x="906.0" y="2211" class="num dur">3</text>
+<text x="971.3333333333333" y="2211" class="num">18</text>
+<text x="840.6666666666666" y="2299" class="num">15</text>
+<text x="906.0" y="2299" class="num tf">0</text>
+<text x="971.3333333333333" y="2299" class="num">18</text>
+<text x="816" y="2238" class="tid">T18</text>
+<text x="852" y="2238" class="wbs">WBS 2.4 · Dev</text>
+<text x="816" y="2256" class="tname">Assessment builder</text>
+<text x="998" y="2276" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="1708" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="1732" y2="1732" class="grid"/>
+<line x1="560" x2="756" y1="1796" y2="1796" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="1708" y2="1732" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="1796" y2="1820" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="1708" y2="1732" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="1796" y2="1820" class="grid"/>
+<text x="592.6666666666666" y="1725" class="num">7.5</text>
+<text x="658.0" y="1725" class="num dur">2</text>
+<text x="723.3333333333333" y="1725" class="num">9.5</text>
+<text x="592.6666666666666" y="1813" class="num">51</text>
+<text x="658.0" y="1813" class="num tf">43.5</text>
+<text x="723.3333333333333" y="1813" class="num">53</text>
+<text x="568" y="1752" class="tid">T19</text>
+<text x="604" y="1752" class="wbs">WBS 1.6 · PM</text>
+<text x="568" y="1770" class="tname">Report draft (a)–(d)</text>
+<text x="750" y="1790" class="ff">FF 43.5</text>
+</g>
+<g class="node">
+<rect x="1056" y="2518" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="2542" y2="2542" class="grid"/>
+<line x1="1056" x2="1252" y1="2606" y2="2606" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2518" y2="2542" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2606" y2="2630" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2518" y2="2542" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2606" y2="2630" class="grid"/>
+<text x="1088.6666666666667" y="2535" class="num">18</text>
+<text x="1154.0" y="2535" class="num dur">3</text>
+<text x="1219.3333333333335" y="2535" class="num">21</text>
+<text x="1088.6666666666667" y="2623" class="num">20</text>
+<text x="1154.0" y="2623" class="num tf">2</text>
+<text x="1219.3333333333335" y="2623" class="num">23</text>
+<text x="1064" y="2562" class="tid">T20</text>
+<text x="1100" y="2562" class="wbs">WBS 2.4 · Dev</text>
+<rect x="1218" y="2549" width="28" height="17" rx="8" class="mstag"/><text x="1232" y="2562" class="ms">M2</text>
+<text x="1064" y="2580" class="tname">Student view, answer,</text>
+<text x="1064" y="2595" class="tname">submit</text>
+<text x="1246" y="2600" class="ff">FF 2</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2356" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2380" y2="2380" class="grid"/>
+<line x1="808" x2="1004" y1="2444" y2="2444" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2356" y2="2380" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2444" y2="2468" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2356" y2="2380" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2444" y2="2468" class="grid"/>
+<text x="840.6666666666666" y="2373" class="num">18</text>
+<text x="906.0" y="2373" class="num dur">2</text>
+<text x="971.3333333333333" y="2373" class="num">20</text>
+<text x="840.6666666666666" y="2461" class="num">18</text>
+<text x="906.0" y="2461" class="num tf">0</text>
+<text x="971.3333333333333" y="2461" class="num">20</text>
+<text x="816" y="2400" class="tid">T21</text>
+<text x="852" y="2400" class="wbs">WBS 2.5 · Dev</text>
+<text x="816" y="2418" class="tname">Marking guide entry</text>
+<text x="998" y="2438" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2518" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2542" y2="2542" class="grid"/>
+<line x1="808" x2="1004" y1="2606" y2="2606" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2518" y2="2542" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2606" y2="2630" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2518" y2="2542" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2606" y2="2630" class="grid"/>
+<text x="840.6666666666666" y="2535" class="num">20</text>
+<text x="906.0" y="2535" class="num dur">3</text>
+<text x="971.3333333333333" y="2535" class="num">23</text>
+<text x="840.6666666666666" y="2623" class="num">20</text>
+<text x="906.0" y="2623" class="num tf">0</text>
+<text x="971.3333333333333" y="2623" class="num">23</text>
+<text x="816" y="2562" class="tid">T22</text>
+<text x="852" y="2562" class="wbs">WBS 2.5 · Dev</text>
+<text x="816" y="2580" class="tname">Auto-marking engine + tests</text>
+<text x="998" y="2600" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2680" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2704" y2="2704" class="grid"/>
+<line x1="808" x2="1004" y1="2768" y2="2768" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2680" y2="2704" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2768" y2="2792" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2680" y2="2704" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2768" y2="2792" class="grid"/>
+<text x="840.6666666666666" y="2697" class="num">23</text>
+<text x="906.0" y="2697" class="num dur">2.5</text>
+<text x="971.3333333333333" y="2697" class="num">25.5</text>
+<text x="840.6666666666666" y="2785" class="num">23</text>
+<text x="906.0" y="2785" class="num tf">0</text>
+<text x="971.3333333333333" y="2785" class="num">25.5</text>
+<text x="816" y="2724" class="tid">T23</text>
+<text x="852" y="2724" class="wbs">WBS 2.6 · Dev</text>
+<rect x="970" y="2711" width="28" height="17" rx="8" class="mstag"/><text x="984" y="2724" class="ms">M3</text>
+<text x="816" y="2742" class="tname">Results, override, CSV</text>
+<text x="998" y="2762" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="1056" y="2842" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="2866" y2="2866" class="grid"/>
+<line x1="1056" x2="1252" y1="2930" y2="2930" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2842" y2="2866" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2930" y2="2954" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2842" y2="2866" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2930" y2="2954" class="grid"/>
+<text x="1088.6666666666667" y="2859" class="num">25.5</text>
+<text x="1154.0" y="2859" class="num dur">2</text>
+<text x="1219.3333333333335" y="2859" class="num">27.5</text>
+<text x="1088.6666666666667" y="2947" class="num">51</text>
+<text x="1154.0" y="2947" class="num tf">25.5</text>
+<text x="1219.3333333333335" y="2947" class="num">53</text>
+<text x="1064" y="2886" class="tid">T24</text>
+<text x="1100" y="2886" class="wbs">WBS 2.6 · Dev</text>
+<text x="1064" y="2904" class="tname">Results dashboard</text>
+<text x="1246" y="2924" class="ff">FF 25.5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="2842" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="2866" y2="2866" class="grid"/>
+<line x1="808" x2="1004" y1="2930" y2="2930" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2842" y2="2866" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="2930" y2="2954" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2842" y2="2866" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="2930" y2="2954" class="grid"/>
+<text x="840.6666666666666" y="2859" class="num">25.5</text>
+<text x="906.0" y="2859" class="num dur">2.5</text>
+<text x="971.3333333333333" y="2859" class="num">28</text>
+<text x="840.6666666666666" y="2947" class="num">25.5</text>
+<text x="906.0" y="2947" class="num tf">0</text>
+<text x="971.3333333333333" y="2947" class="num">28</text>
+<text x="816" y="2886" class="tid">T25</text>
+<text x="852" y="2886" class="wbs">WBS 2.7 · QA</text>
+<text x="816" y="2904" class="tname">Accuracy test (30 scripts)</text>
+<text x="998" y="2924" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="312" y="574" width="196" height="112" rx="4" class="box"/>
+<line x1="312" x2="508" y1="598" y2="598" class="grid"/>
+<line x1="312" x2="508" y1="662" y2="662" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="574" y2="598" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="662" y2="686" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="574" y2="598" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="662" y2="686" class="grid"/>
+<text x="344.6666666666667" y="591" class="num">0</text>
+<text x="410.0" y="591" class="num dur">1.5</text>
+<text x="475.3333333333333" y="591" class="num">1.5</text>
+<text x="344.6666666666667" y="679" class="num">21.5</text>
+<text x="410.0" y="679" class="num tf">21.5</text>
+<text x="475.3333333333333" y="679" class="num">23</text>
+<text x="320" y="618" class="tid">T26</text>
+<text x="356" y="618" class="wbs">WBS 1.5 · PM</text>
+<rect x="474" y="605" width="28" height="17" rx="8" class="mstag"/><text x="488" y="618" class="ms">M4</text>
+<text x="320" y="636" class="tname">Progress update #1</text>
+<text x="502" y="656" class="ff">FF 0</text>
+<text x="320" y="653" class="note side">date-fixed: 19 Nov</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3004" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3028" y2="3028" class="grid"/>
+<line x1="808" x2="1004" y1="3092" y2="3092" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3004" y2="3028" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3092" y2="3116" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3004" y2="3028" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3092" y2="3116" class="grid"/>
+<text x="840.6666666666666" y="3021" class="num">28</text>
+<text x="906.0" y="3021" class="num dur">2</text>
+<text x="971.3333333333333" y="3021" class="num">30</text>
+<text x="840.6666666666666" y="3109" class="num">28</text>
+<text x="906.0" y="3109" class="num tf">0</text>
+<text x="971.3333333333333" y="3109" class="num">30</text>
+<text x="816" y="3048" class="tid">T27</text>
+<text x="852" y="3048" class="wbs">WBS 2.7 · Dev / QA</text>
+<text x="816" y="3066" class="tname">Fix accuracy defects;</text>
+<text x="816" y="3081" class="tname">re-run</text>
+<text x="998" y="3086" class="ff">FF 0</text>
+</g>
+<g class="node dropped">
+<rect x="1056" y="2680" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="2704" y2="2704" class="grid"/>
+<line x1="1056" x2="1252" y1="2768" y2="2768" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2680" y2="2704" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="2768" y2="2792" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2680" y2="2704" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="2768" y2="2792" class="grid"/>
+<text x="1088.6666666666667" y="2697" class="num">23</text>
+<text x="1154.0" y="2697" class="num dur">2.5</text>
+<text x="1219.3333333333335" y="2697" class="num">25.5</text>
+<text x="1088.6666666666667" y="2785" class="num">50.5</text>
+<text x="1154.0" y="2785" class="num tf">27.5</text>
+<text x="1219.3333333333335" y="2785" class="num">53</text>
+<text x="1064" y="2724" class="tid">T28</text>
+<text x="1100" y="2724" class="wbs">WBS 2.5 · Dev</text>
+<text x="1064" y="2742" class="tname">Keyword marking (optional)</text>
+<text x="1246" y="2762" class="ff">FF 27.5</text>
+<text x="1064" y="2759" class="note side">dropped 14 Nov (D-13)</text>
+</g>
+<g class="node">
+<rect x="312" y="736" width="196" height="112" rx="4" class="box"/>
+<line x1="312" x2="508" y1="760" y2="760" class="grid"/>
+<line x1="312" x2="508" y1="824" y2="824" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="736" y2="760" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="824" y2="848" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="736" y2="760" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="824" y2="848" class="grid"/>
+<text x="344.6666666666667" y="753" class="num">1.5</text>
+<text x="410.0" y="753" class="num dur">1.5</text>
+<text x="475.3333333333333" y="753" class="num">3</text>
+<text x="344.6666666666667" y="841" class="num">51.5</text>
+<text x="410.0" y="841" class="num tf">50</text>
+<text x="475.3333333333333" y="841" class="num">53</text>
+<text x="320" y="780" class="tid">T29</text>
+<text x="356" y="780" class="wbs">WBS 1.6 · PM</text>
+<text x="320" y="798" class="tname">Report draft (e) so far</text>
+<text x="502" y="818" class="ff">FF 50</text>
+</g>
+<g class="node">
+<rect x="64" y="736" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="760" y2="760" class="grid"/>
+<line x1="64" x2="260" y1="824" y2="824" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="736" y2="760" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="824" y2="848" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="736" y2="760" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="824" y2="848" class="grid"/>
+<text x="96.66666666666666" y="753" class="num">1.5</text>
+<text x="161.99999999999997" y="753" class="num dur">2</text>
+<text x="227.33333333333331" y="753" class="num">3.5</text>
+<text x="96.66666666666666" y="841" class="num">23</text>
+<text x="161.99999999999997" y="841" class="num tf">21.5</text>
+<text x="227.33333333333331" y="841" class="num">25</text>
+<text x="72" y="780" class="tid">T30</text>
+<text x="108" y="780" class="wbs">WBS 3.1 · PM</text>
+<text x="72" y="798" class="tname">Change review + impact</text>
+<text x="254" y="818" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="64" y="898" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="922" y2="922" class="grid"/>
+<line x1="64" x2="260" y1="986" y2="986" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="898" y2="922" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="986" y2="1010" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="898" y2="922" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="986" y2="1010" class="grid"/>
+<text x="96.66666666666666" y="915" class="num">3.5</text>
+<text x="161.99999999999997" y="915" class="num dur">1</text>
+<text x="227.33333333333331" y="915" class="num">4.5</text>
+<text x="96.66666666666666" y="1003" class="num">25</text>
+<text x="161.99999999999997" y="1003" class="num tf">21.5</text>
+<text x="227.33333333333331" y="1003" class="num">26</text>
+<text x="72" y="942" class="tid">T31</text>
+<text x="108" y="942" class="wbs">WBS 3.1 · PM</text>
+<rect x="226" y="929" width="28" height="17" rx="8" class="mstag"/><text x="240" y="942" class="ms">M5</text>
+<text x="72" y="960" class="tname">Change decision; v1.1 if</text>
+<text x="72" y="975" class="tname">approved</text>
+<text x="254" y="980" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3166" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3190" y2="3190" class="grid"/>
+<line x1="808" x2="1004" y1="3254" y2="3254" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3166" y2="3190" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3254" y2="3278" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3166" y2="3190" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3254" y2="3278" class="grid"/>
+<text x="840.6666666666666" y="3183" class="num">30</text>
+<text x="906.0" y="3183" class="num dur">2</text>
+<text x="971.3333333333333" y="3183" class="num">32</text>
+<text x="840.6666666666666" y="3271" class="num">30</text>
+<text x="906.0" y="3271" class="num tf">0</text>
+<text x="971.3333333333333" y="3271" class="num">32</text>
+<text x="816" y="3210" class="tid">T32</text>
+<text x="852" y="3210" class="wbs">WBS 2.7 · Dev / QA</text>
+<text x="816" y="3228" class="tname">Hardening + access tests</text>
+<text x="998" y="3248" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="1304" y="2842" width="196" height="112" rx="4" class="box"/>
+<line x1="1304" x2="1500" y1="2866" y2="2866" class="grid"/>
+<line x1="1304" x2="1500" y1="2930" y2="2930" class="grid"/>
+<line x1="1369.3333333333333" x2="1369.3333333333333" y1="2842" y2="2866" class="grid"/>
+<line x1="1369.3333333333333" x2="1369.3333333333333" y1="2930" y2="2954" class="grid"/>
+<line x1="1434.6666666666667" x2="1434.6666666666667" y1="2842" y2="2866" class="grid"/>
+<line x1="1434.6666666666667" x2="1434.6666666666667" y1="2930" y2="2954" class="grid"/>
+<text x="1336.6666666666667" y="2859" class="num">25.5</text>
+<text x="1402.0" y="2859" class="num dur">2</text>
+<text x="1467.3333333333335" y="2859" class="num">27.5</text>
+<text x="1336.6666666666667" y="2947" class="num">51</text>
+<text x="1402.0" y="2947" class="num tf">25.5</text>
+<text x="1467.3333333333335" y="2947" class="num">53</text>
+<text x="1312" y="2886" class="tid">T33</text>
+<text x="1348" y="2886" class="wbs">WBS 2.7 · Dev</text>
+<text x="1312" y="2904" class="tname">UI polish &amp; accessibility</text>
+<text x="1494" y="2924" class="ff">FF 25.5</text>
+</g>
+<g class="node reserve">
+<rect x="64" y="3004" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="3028" y2="3028" class="grid"/>
+<line x1="64" x2="260" y1="3092" y2="3092" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="3004" y2="3028" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="3092" y2="3116" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="3004" y2="3028" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="3092" y2="3116" class="grid"/>
+<text x="96.66666666666666" y="3021" class="num">4.5</text>
+<text x="161.99999999999997" y="3021" class="num dur">3</text>
+<text x="227.33333333333331" y="3021" class="num">7.5</text>
+<text x="96.66666666666666" y="3109" class="num">26</text>
+<text x="161.99999999999997" y="3109" class="num tf">21.5</text>
+<text x="227.33333333333331" y="3109" class="num">29</text>
+<text x="72" y="3048" class="tid">T34</text>
+<text x="108" y="3048" class="wbs">WBS 3.2 · Dev</text>
+<text x="72" y="3066" class="tname">Change window 1: build</text>
+<text x="254" y="3086" class="ff">FF 0</text>
+<text x="72" y="3083" class="note side">management reserve</text>
+</g>
+<g class="node reserve">
+<rect x="64" y="3166" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="3190" y2="3190" class="grid"/>
+<line x1="64" x2="260" y1="3254" y2="3254" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="3166" y2="3190" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="3254" y2="3278" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="3166" y2="3190" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="3254" y2="3278" class="grid"/>
+<text x="96.66666666666666" y="3183" class="num">7.5</text>
+<text x="161.99999999999997" y="3183" class="num dur">3</text>
+<text x="227.33333333333331" y="3183" class="num">10.5</text>
+<text x="96.66666666666666" y="3271" class="num">29</text>
+<text x="161.99999999999997" y="3271" class="num tf">21.5</text>
+<text x="227.33333333333331" y="3271" class="num">32</text>
+<text x="72" y="3210" class="tid">T35</text>
+<text x="108" y="3210" class="wbs">WBS 3.2 · QA</text>
+<text x="72" y="3228" class="tname">Change window 2: verify</text>
+<text x="254" y="3248" class="ff">FF 21.5</text>
+<text x="72" y="3245" class="note side">management reserve</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3328" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3352" y2="3352" class="grid"/>
+<line x1="808" x2="1004" y1="3416" y2="3416" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3328" y2="3352" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3416" y2="3440" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3328" y2="3352" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3416" y2="3440" class="grid"/>
+<text x="840.6666666666666" y="3345" class="num">32</text>
+<text x="906.0" y="3345" class="num dur">3</text>
+<text x="971.3333333333333" y="3345" class="num">35</text>
+<text x="840.6666666666666" y="3433" class="num">32</text>
+<text x="906.0" y="3433" class="num tf">0</text>
+<text x="971.3333333333333" y="3433" class="num">35</text>
+<text x="816" y="3372" class="tid">T36</text>
+<text x="852" y="3372" class="wbs">WBS 2.7 · QA / Dev</text>
+<text x="816" y="3390" class="tname">System test; fix critical</text>
+<text x="998" y="3410" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="64" y="1060" width="196" height="112" rx="4" class="box"/>
+<line x1="64" x2="260" y1="1084" y2="1084" class="grid"/>
+<line x1="64" x2="260" y1="1148" y2="1148" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="1060" y2="1084" class="grid"/>
+<line x1="129.33333333333331" x2="129.33333333333331" y1="1148" y2="1172" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="1060" y2="1084" class="grid"/>
+<line x1="194.66666666666666" x2="194.66666666666666" y1="1148" y2="1172" class="grid"/>
+<text x="96.66666666666666" y="1077" class="num">4.5</text>
+<text x="161.99999999999997" y="1077" class="num dur">2</text>
+<text x="227.33333333333331" y="1077" class="num">6.5</text>
+<text x="96.66666666666666" y="1165" class="num">51</text>
+<text x="161.99999999999997" y="1165" class="num tf">46.5</text>
+<text x="227.33333333333331" y="1165" class="num">53</text>
+<text x="72" y="1104" class="tid">T37</text>
+<text x="108" y="1104" class="wbs">WBS 3.1 · PM</text>
+<text x="72" y="1122" class="tname">Hypothetical change</text>
+<text x="72" y="1137" class="tname">analysis</text>
+<text x="254" y="1142" class="ff">FF 46.5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3490" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3514" y2="3514" class="grid"/>
+<line x1="808" x2="1004" y1="3578" y2="3578" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3490" y2="3514" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3578" y2="3602" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3490" y2="3514" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3578" y2="3602" class="grid"/>
+<text x="840.6666666666666" y="3507" class="num">35</text>
+<text x="906.0" y="3507" class="num dur">2</text>
+<text x="971.3333333333333" y="3507" class="num">37</text>
+<text x="840.6666666666666" y="3595" class="num">35</text>
+<text x="906.0" y="3595" class="num tf">0</text>
+<text x="971.3333333333333" y="3595" class="num">37</text>
+<text x="816" y="3534" class="tid">T38</text>
+<text x="852" y="3534" class="wbs">WBS 2.8 · BA / Dev</text>
+<text x="816" y="3552" class="tname">User guide + README</text>
+<text x="998" y="3572" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="4300" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="4324" y2="4324" class="grid"/>
+<line x1="560" x2="756" y1="4388" y2="4388" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4300" y2="4324" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4388" y2="4412" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4300" y2="4324" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4388" y2="4412" class="grid"/>
+<text x="592.6666666666666" y="4317" class="num">35</text>
+<text x="658.0" y="4317" class="num dur">1.5</text>
+<text x="723.3333333333333" y="4317" class="num">36.5</text>
+<text x="592.6666666666666" y="4405" class="num">42.5</text>
+<text x="658.0" y="4405" class="num tf">7.5</text>
+<text x="723.3333333333333" y="4405" class="num">44</text>
+<text x="568" y="4344" class="tid">T39</text>
+<text x="604" y="4344" class="wbs">WBS 1.5 · PM</text>
+<rect x="722" y="4331" width="28" height="17" rx="8" class="mstag"/><text x="736" y="4344" class="ms">M6</text>
+<text x="568" y="4362" class="tname">Progress update #2</text>
+<text x="750" y="4382" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3652" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3676" y2="3676" class="grid"/>
+<line x1="808" x2="1004" y1="3740" y2="3740" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3652" y2="3676" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3740" y2="3764" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3652" y2="3676" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3740" y2="3764" class="grid"/>
+<text x="840.6666666666666" y="3669" class="num">37</text>
+<text x="906.0" y="3669" class="num dur">1.5</text>
+<text x="971.3333333333333" y="3669" class="num">38.5</text>
+<text x="840.6666666666666" y="3757" class="num">37</text>
+<text x="906.0" y="3757" class="num tf">0</text>
+<text x="971.3333333333333" y="3757" class="num">38.5</text>
+<text x="816" y="3696" class="tid">T40</text>
+<text x="852" y="3696" class="wbs">WBS 2.7 · QA</text>
+<text x="816" y="3714" class="tname">UAT script, accounts,</text>
+<text x="816" y="3729" class="tname">sheets</text>
+<text x="998" y="3734" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="1056" y="3652" width="196" height="112" rx="4" class="box"/>
+<line x1="1056" x2="1252" y1="3676" y2="3676" class="grid"/>
+<line x1="1056" x2="1252" y1="3740" y2="3740" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="3652" y2="3676" class="grid"/>
+<line x1="1121.3333333333333" x2="1121.3333333333333" y1="3740" y2="3764" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="3652" y2="3676" class="grid"/>
+<line x1="1186.6666666666667" x2="1186.6666666666667" y1="3740" y2="3764" class="grid"/>
+<text x="1088.6666666666667" y="3669" class="num">35</text>
+<text x="1154.0" y="3669" class="num dur">2</text>
+<text x="1219.3333333333335" y="3669" class="num">37</text>
+<text x="1088.6666666666667" y="3757" class="num">36.5</text>
+<text x="1154.0" y="3757" class="num tf">1.5</text>
+<text x="1219.3333333333335" y="3757" class="num">38.5</text>
+<text x="1064" y="3696" class="tid">T41</text>
+<text x="1100" y="3696" class="wbs">WBS 2.7 · Dev / QA</text>
+<text x="1064" y="3714" class="tname">Final fixes; tag RC</text>
+<text x="1246" y="3734" class="ff">FF 1.5</text>
+</g>
+<g class="node">
+<rect x="560" y="4462" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="4486" y2="4486" class="grid"/>
+<line x1="560" x2="756" y1="4550" y2="4550" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4462" y2="4486" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4550" y2="4574" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4462" y2="4486" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4550" y2="4574" class="grid"/>
+<text x="592.6666666666666" y="4479" class="num">36.5</text>
+<text x="658.0" y="4479" class="num dur">2</text>
+<text x="723.3333333333333" y="4479" class="num">38.5</text>
+<text x="592.6666666666666" y="4567" class="num">44</text>
+<text x="658.0" y="4567" class="num tf">7.5</text>
+<text x="723.3333333333333" y="4567" class="num">46</text>
+<text x="568" y="4506" class="tid">T42</text>
+<text x="604" y="4506" class="wbs">WBS 1.6 · PM</text>
+<text x="568" y="4524" class="tname">Report draft (e) + (f)</text>
+<text x="750" y="4544" class="ff">FF 7.5</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3814" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="3838" y2="3838" class="grid"/>
+<line x1="808" x2="1004" y1="3902" y2="3902" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3814" y2="3838" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3902" y2="3926" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3814" y2="3838" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3902" y2="3926" class="grid"/>
+<text x="840.6666666666666" y="3831" class="num">38.5</text>
+<text x="906.0" y="3831" class="num dur">2</text>
+<text x="971.3333333333333" y="3831" class="num">40.5</text>
+<text x="840.6666666666666" y="3919" class="num">38.5</text>
+<text x="906.0" y="3919" class="num tf">0</text>
+<text x="971.3333333333333" y="3919" class="num">40.5</text>
+<text x="816" y="3858" class="tid">T43</text>
+<text x="852" y="3858" class="wbs">WBS 2.7 · QA</text>
+<text x="816" y="3876" class="tname">UAT with lecturer + testers</text>
+<text x="998" y="3896" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="3976" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4000" y2="4000" class="grid"/>
+<line x1="808" x2="1004" y1="4064" y2="4064" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="3976" y2="4000" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4064" y2="4088" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="3976" y2="4000" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4064" y2="4088" class="grid"/>
+<text x="840.6666666666666" y="3993" class="num">40.5</text>
+<text x="906.0" y="3993" class="num dur">2.5</text>
+<text x="971.3333333333333" y="3993" class="num">43</text>
+<text x="840.6666666666666" y="4081" class="num">40.5</text>
+<text x="906.0" y="4081" class="num tf">0</text>
+<text x="971.3333333333333" y="4081" class="num">43</text>
+<text x="816" y="4020" class="tid">T44</text>
+<text x="852" y="4020" class="wbs">WBS 2.7 · Dev / QA</text>
+<text x="816" y="4038" class="tname">Fix UAT defects; tag v1.0</text>
+<text x="998" y="4058" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4138" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4162" y2="4162" class="grid"/>
+<line x1="808" x2="1004" y1="4226" y2="4226" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4138" y2="4162" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4226" y2="4250" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4138" y2="4162" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4226" y2="4250" class="grid"/>
+<text x="840.6666666666666" y="4155" class="num">43</text>
+<text x="906.0" y="4155" class="num dur">1</text>
+<text x="971.3333333333333" y="4155" class="num">44</text>
+<text x="840.6666666666666" y="4243" class="num">43</text>
+<text x="906.0" y="4243" class="num tf">0</text>
+<text x="971.3333333333333" y="4243" class="num">44</text>
+<text x="816" y="4182" class="tid">T45</text>
+<text x="852" y="4182" class="wbs">WBS 1.5 · PM</text>
+<rect x="970" y="4169" width="28" height="17" rx="8" class="mstag"/><text x="984" y="4182" class="ms">M7</text>
+<text x="816" y="4200" class="tname">Acceptance sign-off +</text>
+<text x="816" y="4215" class="tname">handover</text>
+<text x="998" y="4220" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4300" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4324" y2="4324" class="grid"/>
+<line x1="808" x2="1004" y1="4388" y2="4388" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4300" y2="4324" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4388" y2="4412" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4300" y2="4324" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4388" y2="4412" class="grid"/>
+<text x="840.6666666666666" y="4317" class="num">44</text>
+<text x="906.0" y="4317" class="num dur">1</text>
+<text x="971.3333333333333" y="4317" class="num">45</text>
+<text x="840.6666666666666" y="4405" class="num">44</text>
+<text x="906.0" y="4405" class="num tf">0</text>
+<text x="971.3333333333333" y="4405" class="num">45</text>
+<text x="816" y="4344" class="tid">T46</text>
+<text x="852" y="4344" class="wbs">WBS 1.5 · PM</text>
+<text x="816" y="4362" class="tname">Planned vs actual spend</text>
+<text x="998" y="4382" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="312" y="4462" width="196" height="112" rx="4" class="box"/>
+<line x1="312" x2="508" y1="4486" y2="4486" class="grid"/>
+<line x1="312" x2="508" y1="4550" y2="4550" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="4462" y2="4486" class="grid"/>
+<line x1="377.3333333333333" x2="377.3333333333333" y1="4550" y2="4574" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="4462" y2="4486" class="grid"/>
+<line x1="442.66666666666663" x2="442.66666666666663" y1="4550" y2="4574" class="grid"/>
+<text x="344.6666666666667" y="4479" class="num">44</text>
+<text x="410.0" y="4479" class="num dur">1</text>
+<text x="475.3333333333333" y="4479" class="num">45</text>
+<text x="344.6666666666667" y="4567" class="num">45</text>
+<text x="410.0" y="4567" class="num tf">1</text>
+<text x="475.3333333333333" y="4567" class="num">46</text>
+<text x="320" y="4506" class="tid">T47</text>
+<text x="356" y="4506" class="wbs">WBS 1.5 · PM</text>
+<text x="320" y="4524" class="tname">Lessons-learned register</text>
+<text x="502" y="4544" class="ff">FF 1</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4462" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4486" y2="4486" class="grid"/>
+<line x1="808" x2="1004" y1="4550" y2="4550" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4462" y2="4486" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4550" y2="4574" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4462" y2="4486" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4550" y2="4574" class="grid"/>
+<text x="840.6666666666666" y="4479" class="num">45</text>
+<text x="906.0" y="4479" class="num dur">1</text>
+<text x="971.3333333333333" y="4479" class="num">46</text>
+<text x="840.6666666666666" y="4567" class="num">45</text>
+<text x="906.0" y="4567" class="num tf">0</text>
+<text x="971.3333333333333" y="4567" class="num">46</text>
+<text x="816" y="4506" class="tid">T48</text>
+<text x="852" y="4506" class="wbs">WBS 1.5 · PM</text>
+<text x="816" y="4524" class="tname">Archive index + evidence</text>
+<text x="816" y="4539" class="tname">check</text>
+<text x="998" y="4544" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4624" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4648" y2="4648" class="grid"/>
+<line x1="808" x2="1004" y1="4712" y2="4712" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4624" y2="4648" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4712" y2="4736" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4624" y2="4648" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4712" y2="4736" class="grid"/>
+<text x="840.6666666666666" y="4641" class="num">46</text>
+<text x="906.0" y="4641" class="num dur">4</text>
+<text x="971.3333333333333" y="4641" class="num">50</text>
+<text x="840.6666666666666" y="4729" class="num">46</text>
+<text x="906.0" y="4729" class="num tf">0</text>
+<text x="971.3333333333333" y="4729" class="num">50</text>
+<text x="816" y="4668" class="tid">T49</text>
+<text x="852" y="4668" class="wbs">WBS 1.6 · PM</text>
+<text x="816" y="4686" class="tname">Assemble final report</text>
+<text x="998" y="4706" class="ff">FF 0</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4786" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4810" y2="4810" class="grid"/>
+<line x1="808" x2="1004" y1="4874" y2="4874" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4786" y2="4810" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4874" y2="4898" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4786" y2="4810" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4874" y2="4898" class="grid"/>
+<text x="840.6666666666666" y="4803" class="num">50</text>
+<text x="906.0" y="4803" class="num dur">2</text>
+<text x="971.3333333333333" y="4803" class="num">52</text>
+<text x="840.6666666666666" y="4891" class="num">50</text>
+<text x="906.0" y="4891" class="num tf">0</text>
+<text x="971.3333333333333" y="4891" class="num">52</text>
+<text x="816" y="4830" class="tid">T50</text>
+<text x="852" y="4830" class="wbs">WBS 1.6 · PM</text>
+<text x="816" y="4848" class="tname">Proofread; export PDF &amp;</text>
+<text x="816" y="4863" class="tname">files</text>
+<text x="998" y="4868" class="ff">FF 0</text>
+</g>
+<g class="node">
+<rect x="560" y="4786" width="196" height="112" rx="4" class="box"/>
+<line x1="560" x2="756" y1="4810" y2="4810" class="grid"/>
+<line x1="560" x2="756" y1="4874" y2="4874" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4786" y2="4810" class="grid"/>
+<line x1="625.3333333333334" x2="625.3333333333334" y1="4874" y2="4898" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4786" y2="4810" class="grid"/>
+<line x1="690.6666666666666" x2="690.6666666666666" y1="4874" y2="4898" class="grid"/>
+<text x="592.6666666666666" y="4803" class="num">50</text>
+<text x="658.0" y="4803" class="num dur">2</text>
+<text x="723.3333333333333" y="4803" class="num">52</text>
+<text x="592.6666666666666" y="4891" class="num">51</text>
+<text x="658.0" y="4891" class="num tf">1</text>
+<text x="723.3333333333333" y="4891" class="num">53</text>
+<text x="568" y="4830" class="tid">T51</text>
+<text x="604" y="4830" class="wbs">WBS 1.6 · PM</text>
+<text x="568" y="4848" class="tname">Defence preparation</text>
+<text x="750" y="4868" class="ff">FF 1</text>
+</g>
+<g class="node crit">
+<rect x="808" y="4948" width="196" height="112" rx="4" class="box"/>
+<line x1="808" x2="1004" y1="4972" y2="4972" class="grid"/>
+<line x1="808" x2="1004" y1="5036" y2="5036" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="4948" y2="4972" class="grid"/>
+<line x1="873.3333333333334" x2="873.3333333333334" y1="5036" y2="5060" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="4948" y2="4972" class="grid"/>
+<line x1="938.6666666666666" x2="938.6666666666666" y1="5036" y2="5060" class="grid"/>
+<text x="840.6666666666666" y="4965" class="num">52</text>
+<text x="906.0" y="4965" class="num dur">1</text>
+<text x="971.3333333333333" y="4965" class="num">53</text>
+<text x="840.6666666666666" y="5053" class="num">52</text>
+<text x="906.0" y="5053" class="num tf">0</text>
+<text x="971.3333333333333" y="5053" class="num">53</text>
+<text x="816" y="4992" class="tid">T52</text>
+<text x="852" y="4992" class="wbs">WBS 1.6 · PM</text>
+<rect x="970" y="4979" width="28" height="17" rx="8" class="mstag"/><text x="984" y="4992" class="ms">M8</text>
+<text x="816" y="5010" class="tname">Submit; close logs</text>
+<text x="998" y="5030" class="ff">FF 0</text>
+</g>
+<text x="906.0" y="394" class="lane crit">critical path</text>
+<text x="658.0" y="394" class="lane">← project-management work</text>
+<text x="1154.0" y="394" class="lane">product work →</text></svg></body></html>
