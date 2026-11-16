@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="centre">
+  <img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd" class="wordmark">
+  <p class="pencil">Set it. Write it. Marked in seconds.</p>
+</div>
+<h2>The skeleton is running</h2>
+<p>The database holds {{ counts.students }} students, {{ counts.topics }} topics,
+  {{ counts.questions }} questions and {{ counts.assessments }} assessments, all synthetic.</p>
+<p class="pencil">Sign-in arrives with T15.</p>
+{% endblock %}
