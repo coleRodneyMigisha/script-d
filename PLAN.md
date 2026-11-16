@@ -387,6 +387,12 @@ The student reviews the register at the start of every working day and formally 
 | 14 Nov | R06 | **Triggered**: one full day lost to other commitments (13 Nov), at the "> 1 day → escalate" limit | 12 → 16 (P 3→4) | Covered by I-02; lecturer informed in baseline email |
 | 14 Nov | R08 | **Triggered**: no push since 12 Nov 11:30 | 10 (unchanged) | Committed and pushed 14 Nov |
 | 14 Nov | R13 | **New**: working calendar changed to Mon–Sat (D-14); end date 27 Nov depends on lecturer approving CR-01 | 12 (P 3, I 4) | Decision requested in baseline email; fallback plan in section 4.3 |
+| 16 Nov | R02 | Still triggered, recovering: recovery-plan day 1 done in full (T14, T15, T16); SPI 0.68 → 0.76 (PV 31.5 h, EV 24 h), still below 0.80. The lecturer already knows about the slip (baseline email, 14 Nov) | 20 (unchanged) | Keep to the recovery plan; back on baseline dates by 23 Nov (I-02) |
+| 16 Nov | R06 | No day lost; 3.5 h worked, and every planned task done | 16 (unchanged) | None |
+| 16 Nov | R07 | Response in place early: sign-in and role checks guard every route (T15), with tests that walk every page. Ownership checks (US-02 AC2) and hiding guides (AC3) come with T20 and T23 | 10 (unchanged) | Keep P 2 until those checks pass |
+| 16 Nov | R08 | **Triggered**: no push since 14 Nov 20:53; 4 commits local only | 10 (unchanged) | Pushed 16 Nov |
+| 16 Nov | R09 | **Triggered**: network diagram built without a log entry first | 9 (unchanged) | Logged the same day as CR-02 for the lecturer's decision; nothing more built for it |
+| 16 Nov | R13 | No reply to CR-01 yet; trigger date is Tue 17 Nov | 12 (unchanged) | Follow up with the lecturer on 17 Nov; fallback plan (section 4.3) ready |
 
 ---
 
@@ -458,6 +464,7 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 | CR ID | Date raised | Raised by | Description | Impact (scope / schedule / cost / risk / quality) | Decision | Decided by / date | Baseline | Implemented | Verified | Closed |
 |---|---|---|---|---|---|---|---|---|---|---|
 | CR-01 | 14 Nov | Student (PM) | Mon–Sat working calendar (Sabbath); end date 25 → 27 Nov (14 working days), before the 2 Dec submission deadline | Scope none; schedule +2 calendar days; cost 0 h / UGX 0; risk R13; quality none | *Pending* | Lecturer (requested by email 14 Nov 19:16) | v1.0 assumes approval; v1.1 if rejected | | | |
+| CR-02 | 16 Nov | Student (PM) | Network diagram (activity on node, CPM values) of the baseline for the report; built before it was logged (R09) | Scope: one PM artefact, product none; schedule none; cost 0.5 h / UGX 0; risk R09; quality: CPM check, 12 CP flags in section 4 differ from computed float | *Pending* | Lecturer (progress update #1, 19 Nov) | - | 16 Nov | | |
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
