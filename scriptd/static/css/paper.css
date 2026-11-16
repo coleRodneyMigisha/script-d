@@ -125,3 +125,18 @@ button.stamp { background: transparent; cursor: pointer; }
 button.stamp:focus-visible, button.link:focus-visible, a:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
 button.link { background: none; border: 0; padding: 0; cursor: pointer; }
 .head a { line-height: 0; }
+
+/* topics page (T16) */
+form.inline { display: inline; }
+button.link.small { font-size: 18px; }
+button.link.red { color: var(--red-pen); text-decoration-color: var(--red-pen); }
+.topic .link { margin-left: 8px; }
+select.blank {
+  appearance: none; -webkit-appearance: none; border: 0; border-bottom: 1.5px dotted var(--ink-soft); border-radius: 0;
+  background: transparent; padding: 0 2px; height: var(--line); line-height: var(--line); cursor: pointer; text-align: center;
+  font-family: "Caveat", cursive; font-size: 23px; font-weight: 600; color: var(--ink);
+}
+select.blank:focus { outline: none; border-bottom: 2px solid var(--ink); }
+.cols > .wide { flex: 3; }
+.cols .field label { min-width: 80px; }
+.topic .actions { white-space: nowrap; }

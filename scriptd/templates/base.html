@@ -20,7 +20,8 @@
     </header>
     <nav class="tabs" aria-label="Pages">
       {% for endpoint, label in tabs %}
-      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
+      {% set url = url_for(endpoint) %}
+      <a href="{{ url }}"{% if request.path == url or (not loop.first and request.path.startswith(url)) %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
     {% endif %}
