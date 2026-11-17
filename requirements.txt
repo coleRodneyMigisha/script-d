@@ -4,4 +4,5 @@ flask-sqlalchemy==3.1.1
 sqlalchemy==2.1.8
 flask-login==0.6.3
 werkzeug==3.1.9
+openpyxl==3.1.5   # tools/trello_board.py reads the schedule workbook
 pytest==8.4.2
