@@ -465,6 +465,7 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 |---|---|---|---|---|---|---|---|---|---|---|
 | CR-01 | 14 Nov | Student (PM) | Mon–Sat working calendar (Sabbath); end date 25 → 27 Nov (14 working days), before the 2 Dec submission deadline | Scope none; schedule +2 calendar days; cost 0 h / UGX 0; risk R13; quality none | *Pending* | Lecturer (requested by email 14 Nov 19:16) | v1.0 assumes approval; v1.1 if rejected | | | |
 | CR-02 | 16 Nov | Student (PM) | Network diagram (activity on node, CPM values) of the baseline for the report; built before it was logged (R09) | Scope: one PM artefact, product none; schedule none; cost 0.5 h / UGX 0; risk R09; quality: CPM check, 12 CP flags in section 4 differ from computed float | *Pending* | Lecturer (progress update #1, 19 Nov) | - | 16 Nov | | |
+| CR-03 | 17 Nov | Student (PM) | Course units: lecturer picks the unit they set for; many-to-many lecturers and units; student dashboard by unit, with the lecturer's name on each assessment; built before it was logged (R09) | Scope: new unit entity and screens (reverses A-04, DM-2); schedule none; cost est. 3 h / UGX 0 (outside BAC); risk R09; quality: tests rewritten | *Pending* | Lecturer (progress update #1, 19 Nov) | - | 17 Nov | | |
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
