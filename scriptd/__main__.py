@@ -4,7 +4,7 @@ Creates the tables, seeds the synthetic data if the database is empty, then serv
 """
 from . import create_app
 from .extensions import db
-from .seed import LECTURER, STUDENT_PASSWORD, has_data, seed
+from .seed import LECTURER, LECTURER_2, STUDENT_PASSWORD, has_data, seed
 
 
 def main() -> None:
@@ -13,7 +13,7 @@ def main() -> None:
         db.create_all()
         if not has_data():
             seed()
-            print(f"Seeded demo data. Lecturer: {LECTURER[0]} / {LECTURER[2]}; "
+            print(f"Seeded demo data. Lecturers: {LECTURER[0]}, {LECTURER_2[0]} / {LECTURER[2]}; "
                   f"students: student01-student20 / {STUDENT_PASSWORD}")
     app.run(host="127.0.0.1", port=5000)
 
