@@ -13,3 +13,4 @@ Rules
 
 Folders
 - `2026-11-11/`: pre-period planning drafts (prepared the day before the 14-day period; disclosed in the report)
+- `2026-11-16/`: the lecturer's written go-ahead on the charter (email of 16 Nov 08:10), recorded 17 Nov; the original PDF stays out of git
