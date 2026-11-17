@@ -373,7 +373,7 @@ The student reviews the register at the start of every working day and formally 
 | R10 | Personal data appears in evidence or test data → confidentiality breach | 2 | 4 | 8 | Medium | **Avoid**: synthetic data; testers named by role; redact screenshots | Real names/IDs found in check (T48) | Student (PM) |
 | R11 | Too few UAT testers → weak validation | 3 | 2 | 6 | Low | **Mitigate**: invite 3 by 21 Nov; lecturer counts as tester | < 2 confirmed by 23 Nov | Student (QA) |
 | R12 | Printing price or printer access differs from plan | 2 | 1 | 2 | Low | **Accept**: 15% contingency; print only what needs signing | Price > 500 UGX/page | Student (PM) |
-| R13 | Lecturer does not accept 14 working days ending 27 Nov (CR-01) → period must end 25 Nov → 2 working days lost, ~8.7 h/day needed | 3 | 4 | 12 | Medium | **Mitigate**: ask for a written decision in the baseline email (14 Nov); fallback plan ready (section 4.3: finish by 25 Nov, cut T24/T33 first if SPI < 0.9) | CR-01 rejected, or no reply by Tue 17 Nov | Student (PM) |
+| R13 | Lecturer does not accept 14 working days ending 27 Nov (CR-01) → period must end 25 Nov → 2 working days lost, ~8.7 h/day needed | 1 | 4 | 4 | Low | **Mitigate**: ask for a written decision in the baseline email (14 Nov); fallback plan ready (section 4.3: finish by 25 Nov, cut T24/T33 first if SPI < 0.9) | CR-01 rejected, or no reply by Tue 17 Nov | Student (PM) |
 
 **Risk-review log**
 
@@ -393,6 +393,13 @@ The student reviews the register at the start of every working day and formally 
 | 16 Nov | R08 | **Triggered**: no push since 14 Nov 20:53; 4 commits local only | 10 (unchanged) | Pushed 16 Nov |
 | 16 Nov | R09 | **Triggered**: network diagram built without a log entry first | 9 (unchanged) | Logged the same day as CR-02 for the lecturer's decision; nothing more built for it |
 | 16 Nov | R13 | No reply to CR-01 yet; trigger date is Tue 17 Nov | 12 (unchanged) | Follow up with the lecturer on 17 Nov; fallback plan (section 4.3) ready |
+| 17 Nov | R02 | Still triggered: recovery-plan day 2 done (T17, T18); SPI 0.76 → 0.74 (PV 40 h, EV 29.5 h), below 0.80 and the 0.9 trigger | 20 (unchanged) | Keep to the recovery plan; T20–T22 on 18 Nov (M2 forecast) |
+| 17 Nov | R06 | **Triggered**: more than 4 h lost to other coursework (2 h worked against 8.5 h planned); the work itself is going faster than planned (CPI 2.19) | 16 (unchanged) | Watch the load on 18 Nov; the lecturer already knows about the slip |
+| 17 Nov | R13 | **Occurrence resolved**: the PM reads the lecturer's email of 16 Nov 08:10 as approving CR-01 (D-16) and counts it confirmed; the trigger "no reply by 17 Nov" no longer applies | 12 → 4 (P 3→1, I 4) | CR-01 approved; v1.0 stands; fallback plan not needed. Confirm in progress update #1 (19 Nov) |
+| 17 Nov | R09 | **Triggered again**: course units (CR-03) built before the lecturer's decision; CR-04 and CR-05 were logged without building | 9 (unchanged) | CR-03 to CR-05 logged on the day; raise them in progress update #1 |
+| 17 Nov | R08 | Cleared: pushed 17 Nov | 10 (unchanged) | None |
+| 17 Nov | R03 | Report not started (T19 was planned for 16 Nov) | 15 (unchanged) | Start drafting on 18 Nov (1 h, added to the planner); T19 recovery date stays 21 Nov |
+| 17 Nov | R05, R07 | No change. R05: he answers by email. R07: scoping by course unit is tested; ownership checks come with T20 and T23 | 12 and 10 (unchanged) | Keep R07 at P 2 until those checks pass |
 
 ---
 
