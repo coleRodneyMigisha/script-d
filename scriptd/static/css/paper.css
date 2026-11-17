@@ -167,3 +167,14 @@ span.small, span.note-red, button.link, a.link { line-height: 1; }  /* inline on
   .field label { min-width: 90px; }
   h1 { font-size: 34px; }
 }
+
+/* question bank (T17) */
+.filter { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; height: var(--line); margin-bottom: var(--line); }
+.filter select.blank { min-width: 120px; max-width: 220px; }
+label.choice { display: inline-block; cursor: pointer; }
+.field label.choice { min-width: 0; }
+input[type="radio"] { accent-color: var(--ink); margin-right: 4px; }
+[data-for][hidden] { display: none; }
+.field.tight { margin-bottom: 0; }
+td.nowrap { white-space: nowrap; }
+p.gap { margin: 0; height: var(--line); }

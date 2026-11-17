@@ -42,6 +42,7 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     db.init_app(app)
     from . import auth, models  # noqa: F401  (models: register the tables with the metadata)
+    from . import questions  # noqa: F401  (adds its routes to the lecturer blueprint)
     from .views import TABS, lecturer, main, student
     auth.init_app(app)
     for blueprint in (main, lecturer, student):

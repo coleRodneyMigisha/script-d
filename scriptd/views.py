@@ -18,7 +18,8 @@ lecturer.before_request(role_required("lecturer"))
 student.before_request(role_required("student"))
 
 TABS = {
-    "lecturer": [("lecturer.home", "Home"), ("lecturer.topics", "Topics")],
+    "lecturer": [("lecturer.home", "Home"), ("lecturer.topics", "Topics"),
+                 ("lecturer.questions", "Questions")],
     "student": [("student.home", "Home")],
 }
 
