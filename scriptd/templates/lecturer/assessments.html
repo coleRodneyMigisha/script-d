@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Assessments · script'd{% endblock %}
+{% block content %}
+<h1>Assessments</h1>
+{% for kind, message in get_flashed_messages(with_categories=true) %}
+<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
+{% endfor %}
+<p><a class="link" href="{{ url_for('lecturer.new_assessment') }}">+ new assessment</a></p>
+<table>
+  <tr><th>Title</th><th>Type</th><th>Opens</th><th>Deadline</th><th>Marks</th><th>Status</th></tr>
+  {% for a in rows %}
+  <tr><td class="hand"><a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a></td>
+    <td class="nowrap">{{ type_labels[a.type] }}</td>
+    <td class="nowrap">{{ a.opens_at|eat }}</td><td class="nowrap">{{ a.deadline|eat }}</td>
+    <td>{{ a.total_marks }}</td><td>{{ a.status }}</td></tr>
+  {% else %}
+  <tr><td class="pencil" colspan="6">No assessments yet.</td></tr>
+  {% endfor %}
+</table>
+<p class="small">Times are East Africa Time.</p>
+{% endblock %}

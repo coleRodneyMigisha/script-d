@@ -11,7 +11,7 @@ from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from .extensions import db
-from .models import (Assessment, AssessmentQuestion, GuideEntry, MarkingGuide, Option, Question, Topic, User,
+from .models import (Assessment, AssessmentQuestion, MarkingGuide, Option, Question, Topic, User, build_guide,
                      utcnow)
 
 LECTURER = ("lecturer01", "Demo Lecturer", "lecturer-demo")
@@ -75,16 +75,6 @@ def eat_to_utc(day: date, at: time) -> datetime:
 
 def has_data() -> bool:
     return db.session.query(User.id).first() is not None
-
-
-def build_guide(assessment: Assessment) -> MarkingGuide:
-    """Copy each question's answer, tolerance and marks into the assessment's guide (DM-4, integrity rule 2)."""
-    guide = MarkingGuide(version=1, updated_at=utcnow())
-    assessment.guide = guide  # set from the assessment side: SQLAlchemy 2 does not cascade through backrefs
-    for q in assessment.questions:
-        guide.entries.append(GuideEntry(question=q, correct_answer=q.guide_answer(), tolerance=q.tolerance,
-                                        marks=q.marks))
-    return guide
 
 
 def seed(today: date | None = None) -> dict[str, int]:

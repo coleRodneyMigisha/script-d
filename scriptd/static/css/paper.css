@@ -20,7 +20,7 @@
   --sticky: #FFF3A6;
   --line: 28px;
   --margin-x: 80px;  /* red margin line, from the sheet's left edge */
-  --tab-w: 86px;     /* index tabs on the right edge */
+  --tab-w: 104px;    /* index tabs on the right edge */
   --wire: #8F96A3;
   --coil-every: 2;   /* one spiral coil per this many ruled lines */
   --sink: 0px;  /* nudges text down; 0 keeps each line of text between two rules, clear of both */
@@ -178,3 +178,8 @@ input[type="radio"] { accent-color: var(--ink); margin-right: 4px; }
 .field.tight { margin-bottom: 0; }
 td.nowrap { white-space: nowrap; }
 p.gap { margin: 0; height: var(--line); }
+
+/* assessment builder (T18) */
+input.blank.when { flex: 0 1 230px; }
+input[type="checkbox"] { accent-color: var(--ink); margin-right: 4px; }
+td a { color: inherit; text-decoration-color: var(--ink-soft); }

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% set locked = assessment and assessment.status == 'published' %}
+{% block title %}{{ 'New assessment' if not assessment else assessment.title }} · script'd{% endblock %}
+{% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% block content %}
+{% if locked %}
+<h1>{{ assessment.title }}</h1>
+<p class="pencil">Published. The topics and questions are locked.</p>
+<p>{{ type_labels[assessment.type] }} · opens {{ assessment.opens_at|eat }} · deadline {{ assessment.deadline|eat }} (East Africa Time)</p>
+<p class="small">Topics: {% for t in assessment.topics %}W{{ t.week }} {{ t.title }}{{ '; ' if not loop.last }}{% endfor %}</p>
+<table>
+  <tr><th>Question</th><th>Type</th><th>Marks</th></tr>
+  {% for q in assessment.questions %}
+  <tr><td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
+  {% endfor %}
+</table>
+<p class="right"><b>Total: {{ assessment.total_marks }} marks</b></p>
+<p><a class="link" href="{{ url_for('lecturer.assessments') }}">back to assessments</a></p>
+{% else %}
+<h1>{{ 'Edit draft' if assessment else 'New assessment' }}</h1>
+<form method="post" novalidate id="builder"
+      action="{{ url_for('lecturer.update_assessment', assessment_id=assessment.id) if assessment else url_for('lecturer.create_assessment') }}">
+  {{ csrf_field() }}
+  <div class="field"><label>Type</label>
+    <div>{% for key, label in type_labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div></div>
+  {{ err('type') }}
+  <div class="field"><label for="title">Title</label>
+    <input class="blank" id="title" name="title" value="{{ values.title }}" maxlength="{{ title_max + 50 }}"{% if errors.title %} aria-invalid="true" aria-describedby="title-error"{% endif %}></div>
+  {{ err('title') }}
+  <div class="field"><label for="opens">Opens</label>
+    <input class="blank when" id="opens" name="opens" type="datetime-local" value="{{ values.opens }}"{% if errors.opens %} aria-invalid="true" aria-describedby="opens-error"{% endif %}>
+    <label for="deadline">Deadline</label>
+    <input class="blank when" id="deadline" name="deadline" type="datetime-local" value="{{ values.deadline }}"{% if errors.deadline %} aria-invalid="true" aria-describedby="deadline-error"{% endif %}></div>
+  {{ err('opens') }}{{ err('deadline') }}
+  <p class="small">Times are East Africa Time.</p>
+
+  <h2>1. Choose topics</h2>
+  <p class="hand">{% for t in topics %}<label class="choice"><input type="checkbox" name="topics" value="{{ t.id }}"{% if t.id|string in values.topics %} checked{% endif %}> W{{ t.week }} {{ t.title }}</label> {% endfor %}</p>
+  {{ err('topics') }}
+  <p><button type="submit" class="link" name="action" value="show" id="show">show the questions for these topics</button></p>
+
+  <h2>2. Pick questions from those topics</h2>
+  <table>
+    <tr><th></th><th>Question</th><th>Type</th><th>Marks</th></tr>
+    {% for q in offered %}
+    <tr><td><input type="checkbox" name="questions" value="{{ q.id }}" data-marks="{{ q.marks }}" aria-label="Include: {{ q.body }}"{% if q.id|string in values.questions %} checked{% endif %}></td>
+      <td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
+    {% else %}
+    <tr><td></td><td class="pencil" colspan="3">Choose a topic, then show its questions.</td></tr>
+    {% endfor %}
+  </table>
+  {{ err('questions') }}
+  <p class="right"><b>Total: <span id="total">{{ offered|selectattr('id', 'in', values.questions|map('int')|list)|sum(attribute='marks') }}</span> marks</b></p>
+  <p><button type="submit" class="stamp" name="action" value="save">Save draft</button>
+    <button type="submit" class="stamp red" name="action" value="publish"
+            onclick="return confirm('Publish? The questions are locked and the marking guide is created.')">Publish</button>
+    <span class="small">Publishing locks the questions and creates the marking guide.</span></p>
+</form>
+<script>
+  // Progressive extras: the total follows the ticks, and choosing a topic lists its questions at once.
+  (function () {
+    var form = document.getElementById("builder");
+    function total() {
+      var sum = 0;
+      form.querySelectorAll('input[name="questions"]:checked').forEach(function (b) { sum += +b.dataset.marks; });
+      document.getElementById("total").textContent = sum;
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "topics") { document.getElementById("show").click(); } else { total(); }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

@@ -303,3 +303,13 @@ class Answer(db.Model):
     def final_marks(self) -> int | None:
         """R-5: the override when set, otherwise the automatic mark."""
         return self.override_marks if self.override_marks is not None else self.auto_marks
+
+
+def build_guide(assessment: Assessment) -> MarkingGuide:
+    """Copy each question's answer, tolerance and marks into the assessment's guide (DM-4, integrity rule 2)."""
+    guide = MarkingGuide(version=1, updated_at=utcnow())
+    assessment.guide = guide  # set from the assessment side: SQLAlchemy 2 does not cascade through backrefs
+    for q in assessment.questions:
+        guide.entries.append(GuideEntry(question=q, correct_answer=q.guide_answer(), tolerance=q.tolerance,
+                                        marks=q.marks))
+    return guide
