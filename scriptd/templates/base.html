@@ -24,6 +24,9 @@
       <a href="{{ url }}"{% if request.path == url or (not loop.first and request.path.startswith(url)) %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </nav>
+    {% if unit %}
+    <p class="small unit-line">Setting for <b>{{ unit.code }} · {{ unit.name }}</b>{% if units|length > 1 %} · <a class="link small" href="{{ url_for('lecturer.home') }}">change</a>{% endif %}</p>
+    {% endif %}
     {% endif %}
     {% block content %}{% endblock %}
   </main>

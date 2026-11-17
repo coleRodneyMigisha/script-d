@@ -5,18 +5,19 @@ import pytest
 
 from scriptd.models import Question, Topic
 
-from .test_auth import LECTURER, STUDENT, login, token
+from .test_auth import LECTURER, STUDENT, choose_unit, login, token
 
 
 @pytest.fixture
 def lecturer(client, seeded):
     login(client, *LECTURER)
+    choose_unit(client)
     return client
 
 
 @pytest.fixture
 def week3(db, seeded):
-    return db.session.query(Topic).filter_by(week=3).one().id
+    return db.session.query(Topic).filter_by(course_unit_id=1, week=3).one().id
 
 
 def post(client, **data):
@@ -39,7 +40,7 @@ def test_bank_lists_every_seeded_question(lecturer):
 
 def test_filter_by_topic_and_type(lecturer, db):
     """US-04 AC4."""
-    week3 = db.session.query(Topic).filter_by(week=3).one().id
+    week3 = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one().id
     html = lecturer.get(f"/lecturer/questions?topic={week3}").get_data(as_text=True)
     assert html.count('<td class="hand">') == 4
     html = lecturer.get(f"/lecturer/questions?topic={week3}&type=numeric").get_data(as_text=True)
@@ -107,13 +108,13 @@ def test_invalid_questions_are_refused_with_a_message(lecturer, db, week3, data,
     r = post(lecturer, topic=week3, **data)
     assert r.status_code == 400
     assert f'id="{field}-error"' in r.get_data(as_text=True)
-    assert db.session.query(Question).count() == 17
+    assert db.session.query(Question).count() == 21
 
 
 def test_missing_or_unknown_topic_is_refused(lecturer, db):
     r = post(lecturer, type="true_false", body="Q?", marks="1", tf="true", topic="9999")
     assert r.status_code == 400 and 'id="topic-error"' in r.get_data(as_text=True)
-    assert db.session.query(Question).count() == 17
+    assert db.session.query(Question).count() == 21
 
 
 def test_form_keeps_what_was_typed_after_an_error(lecturer, week3):

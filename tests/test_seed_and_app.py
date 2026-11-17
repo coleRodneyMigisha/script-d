@@ -10,7 +10,7 @@ from .conftest import SEED_DAY
 
 
 def test_seed_counts(seeded):
-    assert seeded == {"users": 21, "topics": 6, "questions": 17, "assessments": 3, "guides": 2}
+    assert seeded == {"users": 22, "units": 2, "topics": 9, "questions": 21, "assessments": 4, "guides": 3}
 
 
 def test_seed_refuses_a_database_with_data(db, seeded):
@@ -19,10 +19,10 @@ def test_seed_refuses_a_database_with_data(db, seeded):
         seed(SEED_DAY)
 
 
-def test_one_lecturer_and_twenty_students_with_working_passwords(db, seeded):
+def test_two_lecturers_and_twenty_students_with_working_passwords(db, seeded):
     lecturers = db.session.query(User).filter_by(role="lecturer").all()
     students = db.session.query(User).filter_by(role="student").all()
-    assert len(lecturers) == 1 and len(students) == 20
+    assert len(lecturers) == 2 and len(students) == 20
     assert lecturers[0].check_password("lecturer-demo")
     assert students[0].check_password("student-demo")
 
@@ -70,7 +70,7 @@ def test_guide_mcq_answer_points_at_the_correct_option(db, seeded):
 
 
 def test_seed_dates_are_utc_from_east_africa_time(db, seeded):
-    quiz = db.session.query(Assessment).filter_by(type="test").one()
+    quiz = db.session.query(Assessment).filter_by(course_unit_id=1, type="test").one()
     # deadline: 2 days after the seed day, 17:00 EAT = 14:00 UTC
     assert quiz.deadline == datetime(2026, 11, 18, 14, 0)
     assert quiz.is_open(datetime(2026, 11, 16, 12, 0))
@@ -100,7 +100,7 @@ def test_stylesheet_and_fonts_are_served_locally(client):
 def test_seed_command_with_reset(app):
     runner = app.test_cli_runner()
     first = runner.invoke(args=["seed"])
-    assert "Seeded: 21 users" in first.output
+    assert "Seeded: 22 users" in first.output
     again = runner.invoke(args=["seed"])
     assert again.exit_code != 0 and "already has data" in again.output
     reset = runner.invoke(args=["seed", "--reset"])

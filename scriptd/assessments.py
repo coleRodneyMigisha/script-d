@@ -5,12 +5,13 @@ marking guide (DM-4); students see an assessment only once it is published.
 """
 from datetime import datetime, timedelta
 
-from flask import abort, flash, redirect, render_template, request, url_for
+from flask import abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
 from .questions import TYPE_LABELS as QUESTION_TYPE_NAMES
 from .models import ASSESSMENT_TYPES, Assessment, AssessmentQuestion, Question, Topic, build_guide, utcnow
+from .scoping import in_unit
 from .views import lecturer
 
 EAT = timedelta(hours=3)  # DM-8: stored in UTC, typed and shown in East Africa Time
@@ -83,7 +84,7 @@ def offered_questions(topic_ids: list[int]) -> list[Question]:
 
 
 def builder_page(assessment=None, values=None, errors=None, status=200):
-    topics = db.session.query(Topic).order_by(Topic.week, Topic.id).all()
+    topics = db.session.query(Topic).filter_by(course_unit_id=g.unit.id).order_by(Topic.week, Topic.id).all()
     if values is None:
         values = ({"type": assessment.type, "title": assessment.title, "opens": eat_input(assessment.opens_at),
                    "deadline": eat_input(assessment.deadline), "topics": [str(t.id) for t in assessment.topics],
@@ -98,7 +99,7 @@ def builder_page(assessment=None, values=None, errors=None, status=200):
 
 @lecturer.get("/assessments")
 def assessments():
-    rows = db.session.query(Assessment).order_by(Assessment.opens_at.desc(), Assessment.id.desc()).all()
+    rows = db.session.query(Assessment).filter_by(course_unit_id=g.unit.id).order_by(Assessment.opens_at.desc(), Assessment.id.desc()).all()
     return render_template("lecturer/assessments.html", rows=rows, type_labels=TYPE_LABELS)
 
 
@@ -109,17 +110,18 @@ def new_assessment():
 
 @lecturer.get("/assessments/<int:assessment_id>")
 def view_assessment(assessment_id):
-    assessment = db.session.get(Assessment, assessment_id) or abort(404)
-    return builder_page(assessment)
+    return builder_page(in_unit(Assessment, assessment_id))
 
 
 def handle_builder(assessment: Assessment | None):
     """One handler for a new and an existing draft: 'show' re-lists the questions, 'save' stores a draft, 'publish'
     stores it, checks it is ready, locks it and creates the marking guide."""
+    if assessment is not None and assessment.created_by != current_user.id:
+        abort(403)  # a unit's lecturers share its questions, but each changes only their own assessments
     if assessment is not None and assessment.status == "published":
         abort(400, "This assessment is published, so its topics and questions are locked.")
     action = request.form.get("action", "save")
-    topic_ids = {t.id for t in db.session.query(Topic.id)}
+    topic_ids = {t.id for t in db.session.query(Topic.id).filter_by(course_unit_id=g.unit.id)}
     values, errors = read_form(request.form, topic_ids)
     if action == "show":
         return builder_page(assessment, values)  # re-list the questions for the topics chosen; nothing is saved
@@ -138,7 +140,7 @@ def handle_builder(assessment: Assessment | None):
         return builder_page(assessment, values, errors, status=400)
 
     if assessment is None:
-        assessment = Assessment(created_by=current_user.id, status="draft")
+        assessment = Assessment(course_unit_id=g.unit.id, created_by=current_user.id, status="draft")
         db.session.add(assessment)
     assessment.type, assessment.title = values["type"], values["title"]
     assessment.opens_at, assessment.deadline = parse_eat(values["opens"]), parse_eat(values["deadline"])
@@ -166,4 +168,4 @@ def create_assessment():
 
 @lecturer.post("/assessments/<int:assessment_id>")
 def update_assessment(assessment_id):
-    return handle_builder(db.session.get(Assessment, assessment_id) or abort(404))
+    return handle_builder(in_unit(Assessment, assessment_id))

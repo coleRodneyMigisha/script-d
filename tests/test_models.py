@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 from sqlalchemy.exc import IntegrityError
 
-from scriptd.models import (Answer, Assessment, Option, Question, Submission, Topic, User)
+from scriptd.models import (Answer, Assessment, CourseUnit, Option, Question, Submission, Topic, User)
 
 
 def make_user(db, username="u1", role="student"):
@@ -14,6 +14,13 @@ def make_user(db, username="u1", role="student"):
     db.session.add(u)
     db.session.flush()
     return u
+
+
+def make_unit(db, code="U1"):
+    unit = CourseUnit(code=code, name="Unit")
+    db.session.add(unit)
+    db.session.flush()
+    return unit
 
 
 def test_password_is_hashed(db):
@@ -34,20 +41,20 @@ def test_username_is_unique(db):
 
 @pytest.mark.parametrize("week", [0, 16])
 def test_topic_week_between_1_and_15(db, week):
-    db.session.add(Topic(week=week, title="x"))
+    db.session.add(Topic(course_unit_id=make_unit(db).id, week=week, title="x"))
     with pytest.raises(IntegrityError):
         db.session.commit()
 
 
 def test_topic_title_required(db):
-    db.session.add(Topic(week=1, title="   "))
+    db.session.add(Topic(course_unit_id=make_unit(db).id, week=1, title="   "))
     with pytest.raises(IntegrityError):
         db.session.commit()
 
 
 def test_topic_used_by_a_question_cannot_be_deleted(db, seeded):
     """Integrity rule 5 / US-03 AC3."""
-    topic = db.session.query(Topic).filter_by(week=3).one()
+    topic = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one()
     db.session.delete(topic)
     with pytest.raises(IntegrityError):
         db.session.commit()
@@ -55,7 +62,7 @@ def test_topic_used_by_a_question_cannot_be_deleted(db, seeded):
 
 def test_question_marks_at_least_one(db):
     lec = make_user(db, "lec", "lecturer")
-    t = Topic(week=1, title="t")
+    t = Topic(course_unit_id=make_unit(db).id, week=1, title="t")
     db.session.add(Question(topic=t, author=lec, type="true_false", body="?", marks=0, correct_answer="true"))
     with pytest.raises(IntegrityError):
         db.session.commit()
@@ -63,7 +70,7 @@ def test_question_marks_at_least_one(db):
 
 def test_tolerance_only_on_numeric_questions(db):
     lec = make_user(db, "lec", "lecturer")
-    t = Topic(week=1, title="t")
+    t = Topic(course_unit_id=make_unit(db).id, week=1, title="t")
     db.session.add(Question(topic=t, author=lec, type="exact_text", body="?", marks=1, correct_answer="a",
                             tolerance=Decimal("0.1")))
     with pytest.raises(IntegrityError):
@@ -72,7 +79,7 @@ def test_tolerance_only_on_numeric_questions(db):
 
 def test_tolerance_is_stored_exactly(db):
     lec = make_user(db, "lec", "lecturer")
-    q = Question(topic=Topic(week=1, title="t"), author=lec, type="numeric", body="?", marks=1,
+    q = Question(topic=Topic(course_unit_id=make_unit(db).id, week=1, title="t"), author=lec, type="numeric", body="?", marks=1,
                  correct_answer="9.81", tolerance=Decimal("0.01"))
     db.session.add(q)
     db.session.commit()
@@ -82,7 +89,7 @@ def test_tolerance_is_stored_exactly(db):
 
 def test_mcq_guide_answer_is_the_correct_option_id(db):
     lec = make_user(db, "lec", "lecturer")
-    q = Question(topic=Topic(week=1, title="t"), author=lec, type="mcq", body="?", marks=1,
+    q = Question(topic=Topic(course_unit_id=make_unit(db).id, week=1, title="t"), author=lec, type="mcq", body="?", marks=1,
                  options=[Option(position=1, text="a"), Option(position=2, text="b", is_correct=True)])
     db.session.add(q)
     db.session.flush()
@@ -91,7 +98,7 @@ def test_mcq_guide_answer_is_the_correct_option_id(db):
 
 def test_option_position_between_1_and_6(db):
     lec = make_user(db, "lec", "lecturer")
-    db.session.add(Question(topic=Topic(week=1, title="t"), author=lec, type="mcq", body="?", marks=1,
+    db.session.add(Question(topic=Topic(course_unit_id=make_unit(db).id, week=1, title="t"), author=lec, type="mcq", body="?", marks=1,
                             options=[Option(position=7, text="a", is_correct=True)]))
     with pytest.raises(IntegrityError):
         db.session.commit()
@@ -100,7 +107,7 @@ def test_option_position_between_1_and_6(db):
 def test_deadline_must_be_after_opening(db):
     lec = make_user(db, "lec", "lecturer")
     now = datetime(2026, 11, 16, 9)
-    db.session.add(Assessment(author=lec, type="test", title="t", opens_at=now, deadline=now))
+    db.session.add(Assessment(course_unit_id=make_unit(db).id, author=lec, type="test", title="t", opens_at=now, deadline=now))
     with pytest.raises(IntegrityError):
         db.session.commit()
 
@@ -115,7 +122,7 @@ def test_deadline_is_inclusive(db):
 
 def test_one_submission_per_student_per_assessment(db, seeded):
     """DM-6 / US-06 AC4."""
-    a = db.session.query(Assessment).filter_by(type="test").one()
+    a = db.session.query(Assessment).filter_by(course_unit_id=1, type="test").one()
     s = db.session.query(User).filter_by(username="student01").one()
     db.session.add(Submission(assessment=a, student=s))
     db.session.commit()
@@ -126,7 +133,7 @@ def test_one_submission_per_student_per_assessment(db, seeded):
 
 def test_override_needs_a_reason(db, seeded):
     """Integrity rule 4."""
-    a = db.session.query(Assessment).filter_by(type="test").one()
+    a = db.session.query(Assessment).filter_by(course_unit_id=1, type="test").one()
     s = db.session.query(User).filter_by(username="student02").one()
     q = a.questions[0]
     sub = Submission(assessment=a, student=s, answers=[Answer(question=q, response="x", auto_marks=0, override_marks=1)])
@@ -137,7 +144,7 @@ def test_override_needs_a_reason(db, seeded):
 
 def test_final_marks_prefer_override_and_total_recomputes(db, seeded):
     """R-5, R-6, DM-7, DM-9."""
-    a = db.session.query(Assessment).filter_by(type="test").one()
+    a = db.session.query(Assessment).filter_by(course_unit_id=1, type="test").one()
     s = db.session.query(User).filter_by(username="student03").one()
     q1, q2 = a.questions[:2]
     sub = Submission(assessment=a, student=s, answers=[

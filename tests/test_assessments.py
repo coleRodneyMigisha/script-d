@@ -5,7 +5,7 @@ import pytest
 
 from scriptd.models import Assessment, GuideEntry, MarkingGuide, Question, Topic, utcnow
 
-from .test_auth import LECTURER, STUDENT, login, token
+from .test_auth import LECTURER, STUDENT, choose_unit, login, token
 
 NEW = "/lecturer/assessments/new"
 OPENS, DEADLINE = "2030-03-04T08:00", "2030-03-06T17:00"  # EAT, far in the future so publishing is allowed
@@ -14,11 +14,12 @@ OPENS, DEADLINE = "2030-03-04T08:00", "2030-03-06T17:00"  # EAT, far in the futu
 @pytest.fixture
 def lecturer(client, seeded):
     login(client, *LECTURER)
+    choose_unit(client)
     return client
 
 
 def topic_id(db, week):
-    return db.session.query(Topic).filter_by(week=week).one().id
+    return db.session.query(Topic).filter_by(course_unit_id=1, week=week).one().id
 
 
 def qids(db, *bodies):
@@ -49,7 +50,7 @@ def test_builder_offers_only_questions_from_the_chosen_topics(lecturer, db):
     html = send(lecturer, action="show", topics=[str(w3)]).get_data(as_text=True)
     assert "Which clause filters rows?" in html and "Name the command that removes a table." in html
     assert "In an ER diagram" not in html and "SQL keywords are case-sensitive" not in html
-    assert db.session.query(Assessment).count() == 3  # 'show' saves nothing
+    assert db.session.query(Assessment).count() == 4  # 'show' saves nothing
 
 
 def test_save_draft_stores_utc_and_computes_total_marks(lecturer, db):
@@ -132,14 +133,14 @@ def test_invalid_drafts_are_refused(lecturer, db, data, field):
     base.update(data)
     r = send(lecturer, **base)
     assert r.status_code == 400 and f'id="{field}-error"' in r.get_data(as_text=True)
-    assert db.session.query(Assessment).count() == 3
+    assert db.session.query(Assessment).count() == 4
 
 
 def test_questions_from_other_topics_are_refused(lecturer, db):
     other = qids(db, "In an ER diagram")  # week 2
     r = send(lecturer, action="save", topics=[str(topic_id(db, 3))], questions=[str(other[0])])
     assert r.status_code == 400 and 'id="questions-error"' in r.get_data(as_text=True)
-    assert db.session.query(Assessment).count() == 3
+    assert db.session.query(Assessment).count() == 4
 
 
 def test_publish_needs_a_question_and_a_future_deadline(lecturer, db):
@@ -150,7 +151,7 @@ def test_publish_needs_a_question_and_a_future_deadline(lecturer, db):
     r = send(lecturer, action="publish", topics=[w3], questions=[str(qids(db, "Which clause filters rows?")[0])],
              opens=(utcnow() - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M"), deadline=past)
     assert r.status_code == 400 and 'id="deadline-error"' in r.get_data(as_text=True)
-    assert db.session.query(Assessment).count() == 3 and db.session.query(MarkingGuide).count() == 2
+    assert db.session.query(Assessment).count() == 4 and db.session.query(MarkingGuide).count() == 3
 
 
 def test_form_keeps_what_was_typed_after_an_error(lecturer, db):

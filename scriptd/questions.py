@@ -1,7 +1,7 @@
 """T17: question bank tagged by topic (US-04). Four question types; every check runs on the server (US-14 AC1)."""
 from decimal import Decimal, InvalidOperation
 
-from flask import flash, redirect, render_template, request, url_for
+from flask import flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
@@ -105,8 +105,8 @@ EMPTY = {"type": "mcq", "body": "", "topic": "", "marks": "1", "options": [""] *
 
 
 def questions_page(values=None, errors=None, status=200):
-    topics = db.session.query(Topic).order_by(Topic.week, Topic.id).all()
-    query = db.session.query(Question).join(Topic).order_by(Topic.week, Question.id)
+    topics = db.session.query(Topic).filter_by(course_unit_id=g.unit.id).order_by(Topic.week, Topic.id).all()
+    query = db.session.query(Question).join(Topic).filter(Topic.course_unit_id == g.unit.id).order_by(Topic.week, Question.id)
     topic_filter, type_filter = request.args.get("topic", ""), request.args.get("type", "")
     if topic_filter.isdigit():
         query = query.filter(Question.topic_id == int(topic_filter))
@@ -124,7 +124,7 @@ def questions():
 
 @lecturer.post("/questions")
 def add_question():
-    topic_ids = {t.id for t in db.session.query(Topic.id)}
+    topic_ids = {t.id for t in db.session.query(Topic.id).filter_by(course_unit_id=g.unit.id)}
     values, errors = read_question_form(request.form, topic_ids)
     if errors:
         return questions_page(values, errors, status=400)

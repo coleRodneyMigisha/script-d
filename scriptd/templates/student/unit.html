@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ unit.code }} · script'd{% endblock %}
+{% block content %}
+<h1>{{ unit.code }} · {{ unit.name }}</h1>
+<p><a class="link small" href="{{ url_for('student.home') }}">back to your course units</a></p>
+{% for a, status in rows %}
+<p class="assessment"><span class="hand">{{ a.title }}</span> <span class="small">({{ a.type }}, {{ a.total_marks }} marks)</span><br>
+  <span class="small">Set by {{ a.author.display_name }} · opens {{ a.opens_at|eat }} · deadline {{ a.deadline|eat }} · <b>{{ status }}</b></span></p>
+{% else %}
+<p class="pencil">No tests or assignments have been published for this unit yet.</p>
+{% endfor %}
+<p class="small">Times are East Africa Time.</p>
+{% endblock %}

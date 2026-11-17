@@ -2,7 +2,23 @@
 {% block title %}Home · script'd{% endblock %}
 {% block content %}
 <h1>Welcome, {{ current_user.display_name }}</h1>
-<p>You are signed in as a lecturer.</p>
-<p><a class="link" href="{{ url_for('lecturer.topics') }}">record this week's topics</a></p>
-<p><a class="link" href="{{ url_for('lecturer.questions') }}">question bank</a> · <a class="link" href="{{ url_for('lecturer.assessments') }}">assessments</a></p>
+{% for kind, message in get_flashed_messages(with_categories=true) %}
+<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
+{% endfor %}
+<h2>Which course unit are you setting for?</h2>
+{% for u in units %}
+<form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="unit-choice">
+  {{ csrf_field() }}<input type="hidden" name="unit_id" value="{{ u.id }}">
+  <span class="hand">{{ u.code }} · {{ u.name }}</span>
+  {% if unit and unit.id == u.id %}<span class="note-red small">chosen</span>
+  {% else %}<button type="submit" class="link small">set for this unit</button>{% endif %}
+</form>
+{% else %}
+<p class="pencil">You are not teaching any course unit yet.</p>
+{% endfor %}
+{% if unit %}
+<p><a class="link" href="{{ url_for('lecturer.topics') }}">topics</a> ·
+   <a class="link" href="{{ url_for('lecturer.questions') }}">question bank</a> ·
+   <a class="link" href="{{ url_for('lecturer.assessments') }}">assessments</a></p>
+{% endif %}
 {% endblock %}

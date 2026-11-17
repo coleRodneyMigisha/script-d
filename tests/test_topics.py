@@ -5,12 +5,13 @@ import pytest
 
 from scriptd.models import Question, Topic
 
-from .test_auth import LECTURER, STUDENT, login, token
+from .test_auth import LECTURER, STUDENT, choose_unit, login, token
 
 
 @pytest.fixture
 def lecturer(client, seeded):
     login(client, *LECTURER)
+    choose_unit(client)
     return client
 
 
@@ -28,7 +29,7 @@ def test_topics_listed_by_week(lecturer):
 
 def test_usage_count_shown(lecturer, db):
     html = lecturer.get("/lecturer/topics").get_data(as_text=True)
-    week3 = db.session.query(Topic).filter_by(week=3).one()
+    week3 = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one()
     n = db.session.query(Question).filter_by(topic_id=week3.id).count()
     assert f"(used by {n} questions)" in html
 
@@ -37,7 +38,7 @@ def test_add_topic(lecturer, db):
     """US-03 AC1."""
     r = post(lecturer, "/lecturer/topics", week="7", title="  Indexes   and query plans ")
     assert r.status_code == 302
-    t = db.session.query(Topic).filter_by(week=7).one()
+    t = db.session.query(Topic).filter_by(course_unit_id=1, week=7).one()
     assert t.title == "Indexes and query plans"
     assert "Added to week 7" in lecturer.get("/lecturer/topics").get_data(as_text=True)
 
@@ -64,7 +65,7 @@ def test_title_of_exactly_100_characters_is_accepted(lecturer, db):
 
 
 def test_edit_topic(lecturer, db):
-    t = db.session.query(Topic).filter_by(week=6).one()
+    t = db.session.query(Topic).filter_by(course_unit_id=1, week=6).one()
     page = lecturer.get(f"/lecturer/topics?edit={t.id}").get_data(as_text=True)
     assert "Edit topic" in page and t.title in page
     r = post(lecturer, f"/lecturer/topics/{t.id}", week="9", title="Transactions, locking and recovery")
@@ -75,7 +76,7 @@ def test_edit_topic(lecturer, db):
 
 
 def test_edit_with_errors_keeps_the_edit_form(lecturer, db):
-    t = db.session.query(Topic).filter_by(week=6).one()
+    t = db.session.query(Topic).filter_by(course_unit_id=1, week=6).one()
     r = post(lecturer, f"/lecturer/topics/{t.id}", week="99", title="x")
     assert r.status_code == 400 and "Edit topic" in r.get_data(as_text=True)
 
@@ -90,7 +91,7 @@ def test_delete_unused_topic(lecturer, db):
 
 def test_delete_topic_in_use_is_refused_with_a_reason(lecturer, db):
     """US-03 AC3."""
-    t = db.session.query(Topic).filter_by(week=3).one()
+    t = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one()
     r = post(lecturer, f"/lecturer/topics/{t.id}/delete")
     assert r.status_code == 302
     html = lecturer.get("/lecturer/topics").get_data(as_text=True)

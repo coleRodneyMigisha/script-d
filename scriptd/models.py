@@ -1,4 +1,4 @@
-"""Database models: the entity-relationship diagram in docs/design.md section 1.
+"""Database models: the entity-relationship diagram in docs/design.md section 1, plus course units (CR-03).
 
 Design decisions DM-1 to DM-9 and integrity rules are cited where the code enforces them. Rules that need more than
 one row (for example "exactly one correct MCQ option") are checked by the forms in T17-T22, not here.
@@ -72,6 +72,37 @@ class User(UserMixin, db.Model):
         return f"<User {self.username} ({self.role})>"
 
 
+# ---------------------------------------------------------------- course units (CR-03)
+lecturer_unit = sa.Table(
+    "lecturer_unit",
+    db.metadata,
+    sa.Column("user_id", sa.ForeignKey("user.id", ondelete="CASCADE"), primary_key=True),
+    sa.Column("course_unit_id", sa.ForeignKey("course_unit.id", ondelete="CASCADE"), primary_key=True),
+)
+enrolment = sa.Table(
+    "enrolment",
+    db.metadata,
+    sa.Column("user_id", sa.ForeignKey("user.id", ondelete="CASCADE"), primary_key=True),
+    sa.Column("course_unit_id", sa.ForeignKey("course_unit.id", ondelete="CASCADE"), primary_key=True),
+)
+
+
+class CourseUnit(db.Model):
+    """A course unit. A lecturer may teach several and a unit may have several lecturers (CR-03)."""
+
+    __tablename__ = "course_unit"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(sa.String(20), unique=True)
+    name: Mapped[str] = mapped_column(sa.String(100))
+
+    lecturers: Mapped[list[User]] = relationship(secondary=lecturer_unit, order_by="User.display_name")
+    students: Mapped[list[User]] = relationship(secondary=enrolment, order_by="User.display_name")
+
+    def __repr__(self):
+        return f"<CourseUnit {self.code}>"
+
+
 # ---------------------------------------------------------------- course content and question bank
 assessment_topic = sa.Table(
     "assessment_topic",
@@ -91,8 +122,11 @@ class Topic(db.Model):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    course_unit_id: Mapped[int] = mapped_column(sa.ForeignKey("course_unit.id", ondelete="RESTRICT"))
     week: Mapped[int]
     title: Mapped[str] = mapped_column(sa.String(100))
+
+    course_unit: Mapped[CourseUnit] = relationship()
 
     questions: Mapped[list["Question"]] = relationship(back_populates="topic", passive_deletes="all")
 
@@ -166,6 +200,7 @@ class Assessment(db.Model):
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    course_unit_id: Mapped[int] = mapped_column(sa.ForeignKey("course_unit.id", ondelete="RESTRICT"))
     created_by: Mapped[int] = mapped_column(sa.ForeignKey("user.id"))
     type: Mapped[str] = mapped_column(sa.String(10))
     title: Mapped[str] = mapped_column(sa.String(150))
@@ -174,6 +209,7 @@ class Assessment(db.Model):
     status: Mapped[str] = mapped_column(sa.String(10), default="draft")
     results_released: Mapped[bool] = mapped_column(default=False)
 
+    course_unit: Mapped[CourseUnit] = relationship()
     author: Mapped[User] = relationship()
     topics: Mapped[list[Topic]] = relationship(secondary=assessment_topic, order_by="Topic.week")
     items: Mapped[list["AssessmentQuestion"]] = relationship(

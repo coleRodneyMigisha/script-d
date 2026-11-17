@@ -1,15 +1,17 @@
 """Pages. Each role has its own blueprint; auth.role_required guards the whole blueprint (US-02).
 
 Lecturer pages live under /lecturer/ and student pages under /student/. T16 onwards add their pages to these
-blueprints and to the TABS lists, which drive the index tabs on the sheet.
+blueprints and to the TABS lists, which drive the index tabs on the sheet. The lecturer's home and unit choice are in
+units.py; every other lecturer page works on the unit chosen there (g.unit, CR-03).
 """
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import func
 
 from .auth import home_url, role_required
 from .extensions import db
 from .models import Question, Topic, assessment_topic
+from .scoping import in_unit
 
 main = Blueprint("main", __name__)
 lecturer = Blueprint("lecturer", __name__, url_prefix="/lecturer")
@@ -28,16 +30,6 @@ TABS = {
 @main.get("/")
 def index():
     return redirect(home_url(current_user))
-
-
-@lecturer.get("/")
-def home():
-    return render_template("lecturer/home.html")
-
-
-@student.get("/", endpoint="home")
-def student_home():
-    return render_template("student/home.html")
 
 
 # ---------------------------------------------------------------- T16: course content, topics per week (US-03)
@@ -61,7 +53,7 @@ def read_topic_form(form) -> tuple[dict, dict]:
 def topics_page(form_values=None, errors=None, editing=None, status=200):
     usage = dict(db.session.query(Question.topic_id, func.count(Question.id)).group_by(Question.topic_id).all())
     by_week = {}
-    for t in db.session.query(Topic).order_by(Topic.week, Topic.id):
+    for t in db.session.query(Topic).filter_by(course_unit_id=g.unit.id).order_by(Topic.week, Topic.id):
         by_week.setdefault(t.week, []).append(t)
     if form_values is None:
         form_values = {"week": str(editing.week), "title": editing.title} if editing else {"week": "", "title": ""}
@@ -73,7 +65,7 @@ def topics_page(form_values=None, errors=None, editing=None, status=200):
 def topics():
     editing = None
     if request.args.get("edit", "").isdigit():
-        editing = db.session.get(Topic, int(request.args["edit"])) or abort(404)
+        editing = in_unit(Topic, int(request.args["edit"]))
     return topics_page(editing=editing)
 
 
@@ -82,7 +74,7 @@ def add_topic():
     values, errors = read_topic_form(request.form)
     if errors:
         return topics_page(values, errors, status=400)
-    db.session.add(Topic(week=int(values["week"]), title=values["title"]))
+    db.session.add(Topic(course_unit_id=g.unit.id, week=int(values["week"]), title=values["title"]))
     db.session.commit()
     flash(f"Added to week {values['week']}: {values['title']}")
     return redirect(url_for("lecturer.topics"))
@@ -90,7 +82,7 @@ def add_topic():
 
 @lecturer.post("/topics/<int:topic_id>")
 def edit_topic(topic_id):
-    topic = db.session.get(Topic, topic_id) or abort(404)
+    topic = in_unit(Topic, topic_id)
     values, errors = read_topic_form(request.form)
     if errors:
         return topics_page(values, errors, editing=topic, status=400)
@@ -103,7 +95,7 @@ def edit_topic(topic_id):
 @lecturer.post("/topics/<int:topic_id>/delete")
 def delete_topic(topic_id):
     """US-03 AC3: refuse to delete a topic that a question (or an assessment) uses, and say why."""
-    topic = db.session.get(Topic, topic_id) or abort(404)
+    topic = in_unit(Topic, topic_id)
     n_questions = db.session.query(Question).filter_by(topic_id=topic.id).count()
     n_assessments = db.session.query(assessment_topic).filter_by(topic_id=topic.id).count()
     if n_questions or n_assessments:

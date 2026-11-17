@@ -183,3 +183,9 @@ p.gap { margin: 0; height: var(--line); }
 input.blank.when { flex: 0 1 230px; }
 input[type="checkbox"] { accent-color: var(--ink); margin-right: 4px; }
 td a { color: inherit; text-decoration-color: var(--ink-soft); }
+
+/* course units (CR-03): each block is a whole number of lines */
+.unit-line { margin: 0; }
+.unit-choice { margin: 0 0 var(--line); }
+.unit-choice .link, .unit-choice .note-red { margin-left: 12px; }
+p.assessment { margin-bottom: var(--line); }

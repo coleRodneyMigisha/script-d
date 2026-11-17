@@ -42,7 +42,7 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     db.init_app(app)
     from . import auth, models  # noqa: F401  (models: register the tables with the metadata)
-    from . import assessments, questions  # noqa: F401  (add their routes to the lecturer blueprint)
+    from . import assessments, questions, units  # noqa: F401  (add their routes to the lecturer and student blueprints)
     from .views import TABS, lecturer, main, student
     auth.init_app(app)
     assessments.init_app(app)
@@ -52,8 +52,10 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.context_processor
     def tabs():
+        from flask import g
         from flask_login import current_user
-        return {"tabs": TABS.get(getattr(current_user, "role", None), [])}
+        return {"tabs": TABS.get(getattr(current_user, "role", None), []), "unit": g.get("unit"),
+                "units": g.get("units", [])}
 
     _register_commands(app)
     return app

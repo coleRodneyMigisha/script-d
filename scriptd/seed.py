@@ -1,7 +1,9 @@
 """Synthetic seed data (NFR-02: no real student data, risk R10).
 
-One course (A-04), "Introduction to Databases", the course the wireframes show: 1 lecturer, 20 students, 6 weekly
-topics, 17 questions covering all four types, and the three assessments on the lecturer home wireframe.
+Two course units (CR-03). "Introduction to Databases" is the course the wireframes show: 6 weekly topics, 17
+questions covering all four types, and the three assessments on the lecturer home wireframe. It has two lecturers
+(one of them also teaches "Web Application Development", a small second unit) and all 20 students; the first 10
+students also take the second unit.
 
 Content is fixed; only the assessment dates move, relative to the day the seed runs, so the demo always has one
 open test, one open assignment and one draft exam. Submissions are not seeded: they need the marking engine (T22),
@@ -11,10 +13,14 @@ from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from .extensions import db
-from .models import (Assessment, AssessmentQuestion, MarkingGuide, Option, Question, Topic, User, build_guide,
-                     utcnow)
+from .models import (Assessment, AssessmentQuestion, CourseUnit, MarkingGuide, Option, Question, Topic, User,
+                     build_guide, utcnow)
 
 LECTURER = ("lecturer01", "Demo Lecturer", "lecturer-demo")
+LECTURER_2 = ("lecturer02", "Second Lecturer", "lecturer-demo")
+DB_UNIT = ("CSC2101", "Introduction to Databases")
+WEB_UNIT = ("CSC2205", "Web Application Development")
+WEB_STUDENTS = 10  # student01-10 also take the second unit
 STUDENT_COUNT = 20
 STUDENT_PASSWORD = "student-demo"
 EAT = timedelta(hours=3)  # East Africa Time, UTC+3 (DM-8)
@@ -57,15 +63,30 @@ QUESTIONS = [
      "A transaction updates 3 rows and then rolls back. How many rows stay changed?", ("0", "0")),
 ]
 
-# (type, title, status, topic weeks, question keys, opens (day offset, EAT time), deadline (day offset, EAT time))
+# (type, title, status, topic weeks, question keys, opens (day offset, EAT time), deadline (day offset, EAT time), author)
+# author: 1 = lecturer01, 2 = lecturer02 (the databases unit has both)
 ASSESSMENTS = [
     ("test", "Week 3 quiz: SQL basics", "published", [1, 3],
-     ["w3-where", "w1-tf-case", "w3-drop", "w3-rows", "w1-relation"], (-1, time(8, 0)), (2, time(17, 0))),
+     ["w3-where", "w1-tf-case", "w3-drop", "w3-rows", "w1-relation"], (-1, time(8, 0)), (2, time(17, 0)), 1),
     ("assignment", "Assignment 1: ER design", "published", [2],
-     ["w2-diamond", "w2-weak", "w2-fk"], (-1, time(8, 0)), (4, time(23, 59))),
+     ["w2-diamond", "w2-weak", "w2-fk"], (-1, time(8, 0)), (4, time(23, 59)), 2),
     ("exam", "Mid-semester exam", "draft", [1, 2, 3, 4, 5],
      ["w1-dbms", "w2-fk", "w3-order", "w4-left", "w4-avg", "w4-having", "w5-3nf", "w5-1nf"],
-     (7, time(9, 0)), (7, time(11, 0))),
+     (7, time(9, 0)), (7, time(11, 0)), 1),
+]
+
+# The second unit: (key, week, type, marks, body, answer) like QUESTIONS, and its own topics and assessment.
+WEB_TOPICS = {1: "How the web works", 2: "HTML and CSS", 3: "Forms and HTTP methods"}
+WEB_QUESTIONS = [
+    ("web1-http", 1, "mcq", 1, "Which protocol carries web pages?",
+     [("HTTP", True), ("SMTP", False), ("FTP", False)]),
+    ("web2-css", 2, "exact_text", 2, "Which language styles a web page?", "CSS"),
+    ("web3-post", 3, "true_false", 1, "A form that changes data should use the POST method.", "true"),
+    ("web3-codes", 3, "numeric", 2, "What status code means page not found?", ("404", "0")),
+]
+WEB_ASSESSMENTS = [
+    ("test", "Web basics check", "published", [1, 2, 3], ["web1-http", "web2-css", "web3-post", "web3-codes"],
+     (-1, time(8, 0)), (3, time(17, 0)), 1),
 ]
 
 
@@ -77,26 +98,13 @@ def has_data() -> bool:
     return db.session.query(User.id).first() is not None
 
 
-def seed(today: date | None = None) -> dict[str, int]:
-    """Fill an empty database. Returns row counts. Raises if users already exist."""
-    if has_data():
-        raise RuntimeError("database already has data; reset it first")
-    today = today or (utcnow() + EAT).date()
-
-    lecturer = User(username=LECTURER[0], display_name=LECTURER[1], role="lecturer")
-    lecturer.set_password(LECTURER[2])
-    db.session.add(lecturer)
-    for n in range(1, STUDENT_COUNT + 1):
-        s = User(username=f"student{n:02d}", display_name=f"Student {n:02d}", role="student")
-        s.set_password(STUDENT_PASSWORD)
-        db.session.add(s)
-
-    topics = {week: Topic(week=week, title=title) for week, title in TOPICS.items()}
+def add_unit_content(unit, lecturers, today, topic_titles, question_rows, assessment_rows) -> tuple[int, int, int]:
+    """Topics, questions and assessments of one unit. `lecturers` maps the author numbers to users."""
+    topics = {week: Topic(course_unit=unit, week=week, title=title) for week, title in topic_titles.items()}
     db.session.add_all(topics.values())
-
     questions = {}
-    for key, week, qtype, marks, body, answer in QUESTIONS:
-        q = Question(topic=topics[week], author=lecturer, type=qtype, body=body, marks=marks)
+    for key, week, qtype, marks, body, answer in question_rows:
+        q = Question(topic=topics[week], author=lecturers[1], type=qtype, body=body, marks=marks)
         if qtype == "mcq":
             q.options = [Option(position=i, text=text, is_correct=ok) for i, (text, ok) in enumerate(answer, 1)]
         elif qtype == "numeric":
@@ -107,8 +115,8 @@ def seed(today: date | None = None) -> dict[str, int]:
     db.session.add_all(questions.values())
     db.session.flush()  # option ids exist from here on; MCQ guide entries need them
 
-    for atype, title, status, weeks, keys, opens, deadline in ASSESSMENTS:
-        a = Assessment(author=lecturer, type=atype, title=title, status=status,
+    for atype, title, status, weeks, keys, opens, deadline, author in assessment_rows:
+        a = Assessment(course_unit=unit, author=lecturers[author], type=atype, title=title, status=status,
                        opens_at=eat_to_utc(today + timedelta(days=opens[0]), opens[1]),
                        deadline=eat_to_utc(today + timedelta(days=deadline[0]), deadline[1]),
                        topics=[topics[w] for w in weeks])
@@ -117,12 +125,40 @@ def seed(today: date | None = None) -> dict[str, int]:
         if status == "published":
             db.session.flush()
             build_guide(a)
+    return len(topics), len(questions), len(assessment_rows)
+
+
+def seed(today: date | None = None) -> dict[str, int]:
+    """Fill an empty database. Returns row counts. Raises if users already exist."""
+    if has_data():
+        raise RuntimeError("database already has data; reset it first")
+    today = today or (utcnow() + EAT).date()
+
+    lecturers = {}
+    for number, (username, name, password) in ((1, LECTURER), (2, LECTURER_2)):
+        lecturers[number] = User(username=username, display_name=name, role="lecturer")
+        lecturers[number].set_password(password)
+    students = []
+    for n in range(1, STUDENT_COUNT + 1):
+        s = User(username=f"student{n:02d}", display_name=f"Student {n:02d}", role="student")
+        s.set_password(STUDENT_PASSWORD)
+        students.append(s)
+    db.session.add_all([*lecturers.values(), *students])
+
+    # CR-03: lecturer01 teaches both units, lecturer02 only databases; every student takes databases
+    databases = CourseUnit(code=DB_UNIT[0], name=DB_UNIT[1], lecturers=[lecturers[1], lecturers[2]], students=students)
+    web = CourseUnit(code=WEB_UNIT[0], name=WEB_UNIT[1], lecturers=[lecturers[1]], students=students[:WEB_STUDENTS])
+    db.session.add_all([databases, web])
+
+    t1, q1, a1 = add_unit_content(databases, lecturers, today, TOPICS, QUESTIONS, ASSESSMENTS)
+    t2, q2, a2 = add_unit_content(web, lecturers, today, WEB_TOPICS, WEB_QUESTIONS, WEB_ASSESSMENTS)
 
     db.session.commit()
     return {
         "users": db.session.query(User).count(),
-        "topics": len(topics),
-        "questions": len(questions),
-        "assessments": len(ASSESSMENTS),
+        "units": 2,
+        "topics": t1 + t2,
+        "questions": q1 + q2,
+        "assessments": a1 + a2,
         "guides": db.session.query(MarkingGuide).count(),
     }

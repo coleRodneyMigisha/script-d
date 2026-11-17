@@ -19,6 +19,14 @@ def login(client, username, password, next_url=None):
     return client.post(url, data={"username": username, "password": password, "_csrf": token(client)})
 
 
+def choose_unit(client, code="CSC2101", home="/lecturer/"):
+    """CR-03: a lecturer who teaches several units chooses the one they are setting for."""
+    from scriptd.extensions import db
+    from scriptd.models import CourseUnit
+    unit = db.session.query(CourseUnit).filter_by(code=code).one()
+    return client.post("/lecturer/unit", data={"unit_id": unit.id, "_csrf": token(client, home)})
+
+
 def logout(client, home="/student/"):
     return client.post("/logout", data={"_csrf": token(client, home)})
 

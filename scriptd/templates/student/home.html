@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Home · script'd{% endblock %}
 {% block content %}
-<h1>Your assessments</h1>
-<p>You are signed in as a student.</p>
-<p class="pencil">Your open assessments will be listed here from T20.</p>
+<h1>Your course units</h1>
+{% for u in units %}
+<p><a class="hand" href="{{ url_for('student.unit_page', unit_id=u.id) }}">{{ u.code }} · {{ u.name }}</a><br>
+  <span class="small">{{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }} · taught by {% for l in u.lecturers %}{{ l.display_name }}{{ ', ' if not loop.last }}{% endfor %}</span></p>
+{% else %}
+<p class="pencil">You are not enrolled in any course unit yet.</p>
+{% endfor %}
 {% endblock %}
