@@ -140,7 +140,7 @@ def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(clie
     quiz = html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
     assert "Set by Demo Lecturer" in quiz
     assignment = html.split("Assignment 1: ER design")[1].split("</p>")[0]
-    assert "Set by Second Lecturer" in assignment and "<b>open</b>" in assignment
+    assert "Set by Second Lecturer" in assignment and "<b>not started</b>" in assignment
 
 
 def test_unit_page_status_follows_submissions_and_the_clock(client, seeded, db):

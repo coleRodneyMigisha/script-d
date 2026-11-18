@@ -23,3 +23,5 @@ instance/
 # LibreOffice / Office lock files
 .~lock.*#
 ~$*
+
+spm_guides/

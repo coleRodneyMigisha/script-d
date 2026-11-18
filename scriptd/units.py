@@ -5,10 +5,12 @@ lecturer page except the home page works on the chosen unit (g.unit); the choice
 against the units the lecturer teaches on every request.
 """
 from flask import abort, flash, g, redirect, render_template, request, session, url_for
+from sqlalchemy.exc import IntegrityError
 from flask_login import current_user
 
 from .extensions import db
-from .models import Assessment, CourseUnit, Submission, User, utcnow
+from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
+from .questions import parse_decimal
 from .views import lecturer, student
 
 SESSION_KEY = "unit_id"
@@ -57,12 +59,12 @@ def choose_unit():
 
 # ---------------------------------------------------------------- student side
 def status_of(assessment: Assessment, submitted_ids: set[int], now) -> str:
-    """US-06 AC1: submitted, open, not yet open or closed."""
+    """US-06 AC1: submitted, not started, not yet open or closed."""
     if assessment.id in submitted_ids:
         return "submitted"
     if now < assessment.opens_at:
         return "not yet open"
-    return "open" if now <= assessment.deadline else "closed"
+    return "not started" if now <= assessment.deadline else "closed"
 
 
 def my_unit(unit_id: int) -> CourseUnit:
@@ -90,3 +92,127 @@ def unit_page(unit_id):
     submitted = {s.assessment_id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
     return render_template("student/unit.html", unit=unit,
                            rows=[(a, status_of(a, submitted, now)) for a in rows])
+
+
+@student.get("/assessments/<int:assessment_id>")
+def assessment_page(assessment_id):
+    assessment = db.session.get(Assessment, assessment_id)
+
+    if assessment is None or assessment.status != "published":
+        abort(404)
+
+    #A student must be enrolled in the assessment's course unit.
+    my_unit(assessment.course_unit_id)
+
+    now = utcnow()
+    already_submitted = any(
+        submission.student_id == current_user.id
+        for submission in assessment.submissions
+    )
+
+    return render_template(
+        "student/assessment.html",
+        assessment=assessment,
+        already_submitted=already_submitted,
+        is_open=assessment.is_open(now)
+    )
+
+
+@student.post("/assessments/<int:assessment_id>/submit")
+def submit_assessment(assessment_id):
+    assessment = db.session.get(Assessment, assessment_id)
+
+    if assessment is None or assessment.status != "published":
+        abort(404)
+
+    # This also returns 404 if the student is not enrolled in this unit.
+    my_unit(assessment.course_unit_id)
+
+    now = utcnow()
+    if not assessment.is_open(now):
+        abort(400, description="This assessment is closed and cannot be submitted.")
+
+    existing = db.session.query(Submission).filter_by(
+        assessment_id=assessment.id,
+        student_id=current_user.id,
+    ).one_or_none()
+
+    if existing is not None:
+        abort(400, description="You have already submitted this assessment.")
+
+    expected_fields = {f"q_{question.id}" for question in assessment.questions}
+    submitted_fields = {
+        key for key in request.form
+        if key.startswith("q_")
+    }
+
+    unexpected = submitted_fields - expected_fields
+    if unexpected:
+        abort(400, description="The submission contains an unknown question.")
+
+    answers = []
+
+    for question in assessment.questions:
+        field = f"q_{question.id}"
+        response = request.form.get(field, "").strip()
+
+        if len(response) > 1000:
+            abort(
+                400,
+                description=f"Answer {question.id} is too long. "
+                            "Answers must be at most 1000 characters.",
+            )
+
+        if question.type == "mcq" and response:
+            valid_option_ids = {str(option.id) for option in question.options}
+            if response not in valid_option_ids:
+                abort(400, description=f"Answer {question.id} is not a valid option.")
+
+        elif question.type == "true_false" and response:
+            if response not in {"true", "false"}:
+                abort(400, description=f"Answer {question.id} must be true or false.")
+
+        elif question.type == "numeric" and response:
+            if parse_decimal(response) is None:
+                abort(400, description=f"Answer {question.id} must be a plain number.")
+
+        answers.append(
+            Answer(
+                question_id=question.id,
+                response=response,
+                auto_marks=None,
+                guide_version=None,
+            )
+        )
+
+    submission = Submission(
+        assessment_id=assessment.id,
+        student_id=current_user.id,
+        submitted_at=now,
+        answers=answers,
+    )
+    db.session.add(submission)
+
+    try:
+        db.session.flush()
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(400, description="You have already submitted this assessment.")
+
+    return redirect(
+        url_for("student.submission_confirmation", submission_id=submission.id)
+    )
+
+
+@student.get("/submissions/<int:submission_id>")
+def submission_confirmation(submission_id):
+    submission = db.session.get(Submission, submission_id)
+
+    if submission is None or submission.student_id != current_user.id:
+        abort(404)
+
+    return render_template(
+        "student/submission_confirmation.html",
+        submission=submission
+    )

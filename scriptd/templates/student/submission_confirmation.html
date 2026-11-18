@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Submission received · script'd{% endblock %}
+
+{% block content %}
+<h1>Submission received</h1>
+
+<p>
+  Your answers for
+  <span class="hand">{{ submission.assessment.title }}</span>
+  have been submitted.
+</p>
+
+<p>
+  Submitted at {{ submission.submitted_at|eat }}.
+</p>
+
+<p class="pencil">
+  Your answers are now read-only.
+</p>
+
+<p>
+  <a class="link"
+     href="{{ url_for('student.unit_page', unit_id=submission.assessment.course_unit_id) }}">
+    back to the course unit
+  </a>
+</p>
+{% endblock %}
