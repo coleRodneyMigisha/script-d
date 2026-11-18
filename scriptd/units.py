@@ -12,6 +12,7 @@ from .extensions import db
 from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
 from .questions import parse_decimal
 from .views import lecturer, student
+from .marking import mark_answer
 
 SESSION_KEY = "unit_id"
 NO_UNIT_NEEDED = {"lecturer.home", "lecturer.choose_unit"}
@@ -176,12 +177,20 @@ def submit_assessment(assessment_id):
             if parse_decimal(response) is None:
                 abort(400, description=f"Answer {question.id} must be a plain number.")
 
+        guide = assessment.guide
+        if guide is None:
+            abort(400, description="This assessment has no marking guide.")
+
+        entry = guide.entry_for(question.id)
+        if entry is None:
+            abort(400, description="This assessment has an incomplete marking guide.")
+
         answers.append(
             Answer(
                 question_id=question.id,
                 response=response,
-                auto_marks=None,
-                guide_version=None,
+                auto_marks=mark_answer(question.type, response, entry),
+                guide_version=guide.version,
             )
         )
 
@@ -191,6 +200,7 @@ def submit_assessment(assessment_id):
         submitted_at=now,
         answers=answers,
     )
+    submission.recompute_total()
     db.session.add(submission)
 
     try:

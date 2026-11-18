@@ -7,7 +7,7 @@ from click import option
 from markupsafe import escape
 from openpyxl.styles.builtins import title
 
-from scriptd.models import Answer, Assessment, CourseUnit, Submission, utcnow, Question
+from scriptd.models import Answer, Assessment, CourseUnit, Submission, User, utcnow, Question
 from datetime import timedelta
 
 from .test_auth import STUDENT, login, logout, token
@@ -312,3 +312,46 @@ def test_overlong_text_answer_is_rejected(client, seeded, db):
 
     assert response.status_code == 400
     assert db.session.query(Submission).count() == 0
+
+
+def test_submission_is_marked_immediately_and_total_is_recomputed(
+    client, seeded, db
+):
+    login(client, *STUDENT)
+
+    assessment = db.session.query(Assessment).filter_by(
+        title="Week 3 quiz: SQL basics"
+    ).one()
+
+    data = valid_answers(assessment)
+    data["_csrf"] = token(client, f"/student/assessments/{assessment.id}")
+
+    response = client.post(
+        f"/student/assessments/{assessment.id}/submit",
+        data=data,
+    )
+
+    assert response.status_code == 302
+
+    student = db.session.query(User).filter_by(username="student01").one()
+
+    submission = db.session.query(Submission).filter_by(
+        assessment_id=assessment.id,
+        student_id=student.id,
+    ).one()
+
+    assert submission.assessment.guide is not None
+
+    guide_version = submission.assessment.guide.version
+    assert guide_version == 1
+
+    assert len(submission.answers) == len(assessment.questions)
+
+    for answer in submission.answers:
+        assert answer.auto_marks in (0, answer.question.marks)
+        assert answer.guide_version == guide_version
+        assert answer.override_marks is None
+
+    assert submission.total_marks == sum(
+        answer.auto_marks for answer in submission.answers
+    )

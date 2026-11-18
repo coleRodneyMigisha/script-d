@@ -9,8 +9,18 @@ from flask import abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
-from .questions import TYPE_LABELS as QUESTION_TYPE_NAMES
-from .models import ASSESSMENT_TYPES, Assessment, AssessmentQuestion, Question, Topic, build_guide, utcnow
+from .questions import TYPE_LABELS as QUESTION_TYPE_NAMES, parse_decimal
+from .models import (
+    ASSESSMENT_TYPES,
+    Assessment,
+    AssessmentQuestion,
+    GuideEntry,
+    Question,
+    Topic,
+    build_guide,
+    utcnow, Answer, Submission,
+)
+from .marking import mark_answer
 from .scoping import in_unit
 from .views import lecturer
 
@@ -83,6 +93,55 @@ def offered_questions(topic_ids: list[int]) -> list[Question]:
             .order_by(Topic.week, Question.id).all())
 
 
+def incomplete_guide_questions(questions: list[Question]) -> list[Question]:
+    """
+        Return questions whose answers cannot form complete guide entries.
+    """
+    incomplete = []
+
+    for question in questions:
+        if question.type == "mcq":
+            # guide_answer() returns None exactly option is correct.
+            if question.guide_answer() is None:
+                incomplete.append(question)
+
+        elif question.type == "numeric":
+            # Numeric answers must be valid plain numbers.
+            if parse_decimal((question.correct_answer or "")) is None:
+                incomplete.append(question)
+
+        elif question.type in ("true_false", "exact_text"):
+            if not question.correct_answer or not question.correct_answer.strip():
+                incomplete.append(question)
+
+    return incomplete
+
+
+def remark_assessment(assessment):
+    """
+        Re-mark every answer using the assessment's current guide.
+        Manual overrides are preserved. The automatic mark and guide version are always refreshed.
+    """
+    if assessment.guide is None:
+        return None
+
+    for submission in assessment.submissions:
+        for answer in submission.answers:
+            entry = assessment.guide.entry_for(answer.question_id)
+
+            if entry is None:
+                continue
+
+            answer.auto_marks = mark_answer(
+                answer.question.type,
+                answer.response,
+                entry
+            )
+            answer.guide_version = assessment.guide.version
+
+        submission.recompute_total()
+
+
 def builder_page(assessment=None, values=None, errors=None, status=200):
     topics = db.session.query(Topic).filter_by(course_unit_id=g.unit.id).order_by(Topic.week, Topic.id).all()
     if values is None:
@@ -95,6 +154,15 @@ def builder_page(assessment=None, values=None, errors=None, status=200):
     return render_template("lecturer/builder.html", assessment=assessment, values=values, errors=errors or {},
                            topics=topics, offered=offered, type_labels=TYPE_LABELS, type_names=QUESTION_TYPE_NAMES,
                            title_max=TITLE_MAX), status
+
+
+def guide_page(assessment, errors=None, status=200):
+    return render_template(
+        "lecturer/guide.html",
+        assessment=assessment,
+        guide=assessment.guide,
+        errors=errors or {},
+    ), status
 
 
 @lecturer.get("/assessments")
@@ -132,9 +200,20 @@ def handle_builder(assessment: Assessment | None):
     elif action == "publish":
         if not chosen:
             errors["questions"] = "Pick at least one question before publishing."
-        elif any(allowed[i].guide_answer() is None for i in chosen):
-            errors["questions"] = "A chosen question has no single correct answer. Fix it in the question bank."
-        elif "deadline" not in errors and parse_eat(values["deadline"]) <= utcnow():
+        else:
+            selected_questions = [allowed[i] for i in chosen]
+            incomplete = incomplete_guide_questions(selected_questions)
+
+            if incomplete:
+                names = "; ".join(
+                    f"“{question.body}” has no complete correct answer"
+                    for question in incomplete
+                )
+                errors["questions"] = (
+                    f"Complete the marking guide before publishing: {names}."
+                )
+
+        if "deadline" not in errors and parse_eat(values["deadline"]) <= utcnow():
             errors["deadline"] = "The deadline has already passed."
     if errors:
         return builder_page(assessment, values, errors, status=400)
@@ -169,3 +248,94 @@ def create_assessment():
 @lecturer.post("/assessments/<int:assessment_id>")
 def update_assessment(assessment_id):
     return handle_builder(in_unit(Assessment, assessment_id))
+
+
+@lecturer.get("/assessments/<int:assessment_id>/guide")
+def view_guide(assessment_id):
+    assessment = in_unit(Assessment, assessment_id)
+
+    if assessment.guide is None:
+        abort(404)
+
+    return guide_page(assessment)
+
+
+@lecturer.post("/assessments/<int:assessment_id>/guide/<int:entry_id>")
+def correct_guide_entry(assessment_id, entry_id):
+    assessment = in_unit(Assessment, assessment_id)
+
+    entry = db.session.get(GuideEntry, entry_id)
+    if entry is None or entry.guide.assessment_id != assessment.id:
+        abort(404)
+
+    question = entry.question
+    correct_answer = request.form.get("correct_answer", "").strip()
+    tolerance_text = request.form.get("tolerance", "").strip()
+    marks_text = request.form.get("marks", "").strip()
+
+    errors = {}
+
+    if not marks_text.isdigit() or int(marks_text) < 1:
+        errors["marks"] = "Marks must be a whole number of at least 1."
+    else:
+        marks = int(marks_text)
+
+    if question.type == "mcq":
+        valid_options = {str(option.id) for option in question.options}
+        if correct_answer not in valid_options:
+            errors["correct_answer"] = (
+                "Choose an option belonging to this question."
+            )
+
+    elif question.type == "true_false":
+        if correct_answer not in {"true", "false"}:
+            errors["correct_answer"] = "Choose true or false."
+
+    elif question.type == "exact_text":
+        if not correct_answer:
+            errors["correct_answer"] = "Write the correct answer."
+        elif len(correct_answer) > 255:
+            errors["correct_answer"] = (
+                "Keep the answer to 255 characters."
+            )
+
+    elif question.type == "numeric":
+        if parse_decimal(correct_answer) is None:
+            errors["correct_answer"] = (
+                "The answer must be a plain number."
+            )
+
+    if question.type == "numeric":
+        if tolerance_text:
+            tolerance = parse_decimal(tolerance_text)
+            if tolerance is None or tolerance < 0:
+                errors["tolerance"] = (
+                    "Tolerance must be a non-negative number."
+                )
+        else:
+            tolerance = parse_decimal("0")
+    else:
+        if tolerance_text:
+            errors["tolerance"] = (
+                "Tolerance is only allowed for numeric questions."
+            )
+        tolerance = None
+
+    if errors:
+        return guide_page(
+            assessment,
+            errors={entry.id: "; ".join(errors.values())},
+            status=400,
+        )
+
+    entry.correct_answer = correct_answer
+    entry.tolerance = tolerance
+    entry.marks = marks
+    entry.guide.version += 1
+    entry.guide.updated_at = utcnow()
+
+    db.session.commit()
+
+    return redirect(
+        url_for("lecturer.view_guide", assessment_id=assessment.id)
+    )
