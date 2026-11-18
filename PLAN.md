@@ -362,16 +362,16 @@ The student reviews the register at the start of every working day and formally 
 | ID | Risk (cause → event → effect) | P | I | Score | Priority | Response (strategy: action) | Trigger | Owner |
 |---|---|---|---|---|---|---|---|---|
 | R01 | Answer variations → engine mis-marks → wrong results, O3 fails | 4 | 5 | 20 | **High** | **Mitigate**: objective types only in Must scope; normalise case/spaces; numeric tolerance; 30-submission accuracy test; lecturer override | Any mismatch in accuracy test | Student (QA) |
-| R02 | 14 working days, one person → tasks overrun → milestones slip | 5 | 4 | 20 | **High** | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
+| R02 | 14 working days, one person → tasks overrun → milestones slip | 1 | 4 | 4 | Low | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
 | R03 | Report & evidence underestimated → weak PM marks | 3 | 5 | 15 | **High** | **Mitigate**: draft report sections as work happens (T19, T29, T42); evidence saved daily | Report < 50% drafted by 24 Nov | Student (PM) |
 | R04 | Lecturer requests a scope change mid-project (e.g. paper tests) → extra work | 3 | 4 | 12 | Medium | **Accept (active)**: change control; 6 h + UGX 6,000 reserve; trade off Could/Should items | Change request received | Student (PM); lecturer decides |
 | R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email or WhatsApp approval (lecturer replies there); UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
-| R06 | Illness or other coursework → lost days | 4 | 4 | 16 | **High** | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
-| R07 | Student can see guide or others' answers → integrity breach | 2 | 5 | 10 | Medium | **Avoid**: role checks on every route; access-control tests (T32) | Any access test fails | Student (Dev) |
+| R06 | Illness or other coursework → lost days | 3 | 4 | 12 | Medium | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
+| R07 | Student can see guide or others' answers → integrity breach | 2 | 5 | 10 | Medium | **Avoid**: role checks on every route; access-control tests (T32); from 18 Nov the Dev gets each day's task guide at the start of the day and works through it personally, to learn how the access checks work inside | Any access test fails | Student (Dev) |
 | R08 | Laptop failure, no backup → work lost | 2 | 5 | 10 | Medium | **Mitigate**: push to private remote daily; evidence folder synced | No push in 24 h | Student (Dev) |
 | R09 | Scope creep / gold-plating → delay | 3 | 3 | 9 | Medium | **Avoid**: out-of-scope list; every new idea goes to the change log | Work started without a log entry | Student (PM) |
 | R10 | Personal data appears in evidence or test data → confidentiality breach | 2 | 4 | 8 | Medium | **Avoid**: synthetic data; testers named by role; redact screenshots | Real names/IDs found in check (T48) | Student (PM) |
-| R11 | Too few UAT testers → weak validation | 3 | 2 | 6 | Low | **Mitigate**: invite 3 by 21 Nov; lecturer counts as tester | < 2 confirmed by 23 Nov | Student (QA) |
+| R11 | Too few UAT testers → weak validation | 1 | 2 | 2 | Low | **Mitigate**: invite 3 by 21 Nov; lecturer counts as tester | < 2 confirmed by 23 Nov | Student (QA) |
 | R12 | Printing price or printer access differs from plan | 2 | 1 | 2 | Low | **Accept**: 15% contingency; print only what needs signing | Price > 500 UGX/page | Student (PM) |
 | R13 | Lecturer does not accept 14 working days ending 27 Nov (CR-01) → period must end 25 Nov → 2 working days lost, ~8.7 h/day needed | 1 | 4 | 4 | Low | **Mitigate**: ask for a written decision in the baseline email (14 Nov); fallback plan ready (section 4.3: finish by 25 Nov, cut T24/T33 first if SPI < 0.9) | CR-01 rejected, or no reply by Tue 17 Nov | Student (PM) |
 
@@ -400,6 +400,10 @@ The student reviews the register at the start of every working day and formally 
 | 17 Nov | R08 | Cleared: pushed 17 Nov | 10 (unchanged) | None |
 | 17 Nov | R03 | Report not started (T19 was planned for 16 Nov) | 15 (unchanged) | Start drafting on 18 Nov (1 h, added to the planner); T19 recovery date stays 21 Nov |
 | 17 Nov | R05, R07 | No change. R05: he answers by email. R07: scoping by course unit is tested; ownership checks come with T20 and T23 | 12 and 10 (unchanged) | Keep R07 at P 2 until those checks pass |
+| 18 Nov | R02 | PM's review: probability set to 1 and priority to Low. T20, T21 and T22 were all done on their recovery date (M2). SPI 0.74 → 0.79 (PV 47.5 h, EV 37.5 h), still below the 0.9 trigger, so the response stays active | 20 → 4 (P 5→1) | Keep the recovery plan; back on baseline dates by 23 Nov (I-02) |
+| 18 Nov | R06 | PM's review: probability lowered. No day lost; 5.17 h worked and the day's three tasks done | 16 → 12 (P 4→3) | Keep the reserve and weekend capacity; escalation rule stays |
+| 18 Nov | R11 | PM's review: the three testers are confirmed (12 Nov), so the register now shows the 12 Nov change | 6 → 2 (P 3→1) | None |
+| 18 Nov | R07 | Ownership checks (T20) and guide confidentiality (T21) are built and tested. New response: the Dev gets each day's task guide at the start of the day and works through it, to learn the inner workings of the access checks | 10 (unchanged) | Keep P 2 until the access-control tests (T23, T32) pass |
 
 ---
 
