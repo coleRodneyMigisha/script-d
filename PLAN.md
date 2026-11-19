@@ -325,7 +325,7 @@ as baseline v1.1.
 | M1 | Baseline v1.0 frozen | Fri 13 Nov | WBS, schedule, budget, risks, comms, quality complete; sent to lecturer | **Actual Sat 14 Nov**, sent 19:16 (I-02) |
 | M2 | Online assessment flow works | Tue 17 Nov | Lecturer builds an assessment; student submits before deadline | Forecast Wed 18 Nov (D-13) |
 | M3 | Auto-marking end to end | Wed 18 Nov | Guide → automatic marks → results, override, CSV | Forecast Thu 19 Nov (D-13) |
-| M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | Forecast Thu 19 Nov |
+| M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | **Actual Thu 19 Nov**, sent 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | Forecast Sat 21 Nov (D-13) |
 | M6 | Progress update #2 sent | Tue 24 Nov | As M4, plus system-test result | Forecast Tue 24 Nov |
 | M7 | UAT passed & deliverables accepted | Wed 25 Nov | UAT scripts pass; lecturer signs acceptance; handover record done | Forecast Wed 25 Nov |
@@ -367,7 +367,7 @@ The student reviews the register at the start of every working day and formally 
 | R04 | Lecturer requests a scope change mid-project (e.g. paper tests) → extra work | 3 | 4 | 12 | Medium | **Accept (active)**: change control; 6 h + UGX 6,000 reserve; trade off Could/Should items | Change request received | Student (PM); lecturer decides |
 | R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email or WhatsApp approval (lecturer replies there); UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
 | R06 | Illness or other coursework → lost days | 3 | 4 | 12 | Medium | **Mitigate**: reserve; weekend capacity; **escalate** to lecturer if > 1 day lost | > 4 h lost in a day | Student (PM) |
-| R07 | Student can see guide or others' answers → integrity breach | 2 | 5 | 10 | Medium | **Avoid**: role checks on every route; access-control tests (T32); from 18 Nov the Dev gets each day's task guide at the start of the day and works through it personally, to learn how the access checks work inside | Any access test fails | Student (Dev) |
+| R07 | Student can see guide or others' answers → integrity breach | 2 | 2 | 4 | Medium | **Avoid**: role checks on every route; access-control tests (T32); from 18 Nov the Dev gets each day's task guide at the start of the day and works through it personally, to learn how the access checks work inside | Any access test fails | Student (Dev) |
 | R08 | Laptop failure, no backup → work lost | 2 | 5 | 10 | Medium | **Mitigate**: push to private remote daily; evidence folder synced | No push in 24 h | Student (Dev) |
 | R09 | Scope creep / gold-plating → delay | 3 | 3 | 9 | Medium | **Avoid**: out-of-scope list; every new idea goes to the change log | Work started without a log entry | Student (PM) |
 | R10 | Personal data appears in evidence or test data → confidentiality breach | 2 | 4 | 8 | Medium | **Avoid**: synthetic data; testers named by role; redact screenshots | Real names/IDs found in check (T48) | Student (PM) |
