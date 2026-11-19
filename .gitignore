@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+spm_venv/
 .pytest_cache/
 .coverage
 htmlcov/

@@ -362,7 +362,7 @@ The student reviews the register at the start of every working day and formally 
 | ID | Risk (cause → event → effect) | P | I | Score | Priority | Response (strategy: action) | Trigger | Owner |
 |---|---|---|---|---|---|---|---|---|
 | R01 | Answer variations → engine mis-marks → wrong results, O3 fails | 4 | 5 | 20 | **High** | **Mitigate**: objective types only in Must scope; normalise case/spaces; numeric tolerance; 30-submission accuracy test; lecturer override | Any mismatch in accuracy test | Student (QA) |
-| R02 | 14 working days, one person → tasks overrun → milestones slip | 1 | 4 | 4 | Low | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
+| R02 | 14 working days, one person → tasks overrun → milestones slip | 3 | 4 | 12 | Medium | **Mitigate**: critical path first; daily EVM; 6 h reserve; drop Could, then Should items first | SPI < 0.9 | Student (PM) |
 | R03 | Report & evidence underestimated → weak PM marks | 3 | 5 | 15 | **High** | **Mitigate**: draft report sections as work happens (T19, T29, T42); evidence saved daily | Report < 50% drafted by 24 Nov | Student (PM) |
 | R04 | Lecturer requests a scope change mid-project (e.g. paper tests) → extra work | 3 | 4 | 12 | Medium | **Accept (active)**: change control; 6 h + UGX 6,000 reserve; trade off Could/Should items | Change request received | Student (PM); lecturer decides |
 | R05 | Lecturer unavailable for approval/UAT → milestones blocked | 3 | 4 | 12 | Medium | **Mitigate**: book slots now; accept email or WhatsApp approval (lecturer replies there); UAT by screen-share if needed | No reply 24 h before a milestone | Student (PM) |
@@ -404,6 +404,7 @@ The student reviews the register at the start of every working day and formally 
 | 18 Nov | R06 | PM's review: probability lowered. No day lost; 5.17 h worked and the day's three tasks done | 16 → 12 (P 4→3) | Keep the reserve and weekend capacity; escalation rule stays |
 | 18 Nov | R11 | PM's review: the three testers are confirmed (12 Nov), so the register now shows the 12 Nov change | 6 → 2 (P 3→1) | None |
 | 18 Nov | R07 | Ownership checks (T20) and guide confidentiality (T21) are built and tested. New response: the Dev gets each day's task guide at the start of the day and works through it, to learn the inner workings of the access checks | 10 (unchanged) | Keep P 2 until the access-control tests (T23, T32) pass |
+| 19 Nov | R02 | Probability raised: the 18 Nov rescore to P 1 is reversed. SPI 0.79 at the close of 18 Nov (PV 47.5 h, EV 37.5 h) is still below the 0.9 trigger and the 0.80 escalation line, and the Progress sheet reads RED. T19 (report) is not started. If all four of today's tasks are finished, SPI would be about 0.82, still under 0.9 | 4 → 12 (P 1→3) | Recovering in progress update #1 today (escalation to the lecturer); keep the recovery plan; back on baseline dates by Mon 23 Nov (I-02); rescore at tonight's close with the day's actuals |
 
 ---
 
