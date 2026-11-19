@@ -90,7 +90,10 @@ def unit_page(unit_id):
     now = utcnow()
     rows = (db.session.query(Assessment).filter_by(course_unit_id=unit.id, status="published")
             .order_by(Assessment.deadline, Assessment.id).all())
-    submitted = {s.assessment_id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
+    mine = {s.assessment_id: s.id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
+    submitted = set(mine)  # status_of still takes a set of assessment ids
+    return render_template("student/unit.html", unit=unit, mine=mine,
+                           rows=[(a, status_of(a, submitted, now)) for a in rows])
     return render_template("student/unit.html", unit=unit,
                            rows=[(a, status_of(a, submitted, now)) for a in rows])
 

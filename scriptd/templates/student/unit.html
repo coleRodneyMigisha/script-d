@@ -5,7 +5,9 @@
 <p><a class="link small" href="{{ url_for('student.home') }}">back to your course units</a></p>
 {% for a, status in rows %}
 <p class="assessment"><a class="hand" href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="small">({{ a.type }}, {{ a.total_marks }} marks)</span><br>
-  <span class="small">Set by {{ a.author.display_name }} · opens {{ a.opens_at|eat }} · deadline {{ a.deadline|eat }} · <b>{{ status }}</b></span></p>
+  <span class="small">Set by {{ a.author.display_name }} · opens {{ a.opens_at|eat }} · deadline {{ a.deadline|eat }} · <b>{{ status }}</b>
+  {% if a.id in mine %} · <a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">view my result</a>{% endif %}
+  </span></p>
 {% else %}
 <p class="pencil">No tests or assignments have been published for this unit yet.</p>
 {% endfor %}

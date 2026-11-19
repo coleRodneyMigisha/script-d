@@ -264,3 +264,12 @@ def test_assessments_list_links_to_the_results_page(lec, db):
     a = quiz(db)
     html = lec.get("/lecturer/assessments").get_data(as_text=True)
     assert f"/lecturer/assessments/{a.id}/results" in html
+
+
+def test_unit_page_links_a_submitted_assessment_to_its_result(lec, db):
+    a = quiz(db)
+    sub = add_submission(db, "student01", right=5)
+    logout(lec, "/lecturer/")
+    login(lec, *STUDENT)
+    html = lec.get(f"/student/units/{a.course_unit_id}").get_data(as_text=True)
+    assert f"/student/submissions/{sub.id}/result" in html
