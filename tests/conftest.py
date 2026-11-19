@@ -30,7 +30,8 @@ def db(app):
 
 @pytest.fixture
 def seeded(db):
-    return seed(SEED_DAY)
+    # Relative to today (seed () defaults to today in EAT), so the open assessments stay open whenever the suit runs.
+    return seed()
 
 
 @pytest.fixture

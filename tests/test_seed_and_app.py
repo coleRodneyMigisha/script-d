@@ -69,7 +69,8 @@ def test_guide_mcq_answer_points_at_the_correct_option(db, seeded):
             assert option.is_correct
 
 
-def test_seed_dates_are_utc_from_east_africa_time(db, seeded):
+def test_seed_dates_are_utc_from_east_africa_time(db):
+    seed(SEED_DAY)
     quiz = db.session.query(Assessment).filter_by(course_unit_id=1, type="test").one()
     # deadline: 2 days after the seed day, 17:00 EAT = 14:00 UTC
     assert quiz.deadline == datetime(2026, 11, 18, 14, 0)
