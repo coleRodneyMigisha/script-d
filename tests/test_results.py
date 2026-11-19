@@ -258,3 +258,9 @@ def test_lecturer_cannot_reach_results_of_another_unit(lec, db):
     for url in posts:
         assert lec.post(url, data={"_csrf": t, "marks": "1", "reason": "x"}).status_code == 404, url
     assert_nothing_changed(db, a, sub)
+
+
+def test_assessments_list_links_to_the_results_page(lec, db):
+    a = quiz(db)
+    html = lec.get("/lecturer/assessments").get_data(as_text=True)
+    assert f"/lecturer/assessments/{a.id}/results" in html

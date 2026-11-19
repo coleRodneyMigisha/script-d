@@ -7,14 +7,17 @@
 {% endfor %}
 <p><a class="link" href="{{ url_for('lecturer.new_assessment') }}">+ new assessment</a></p>
 <table>
-  <tr><th>Title</th><th>Set by</th><th>Type</th><th>Opens</th><th>Deadline</th><th>Marks</th><th>Status</th></tr>
+  <tr><th>Title</th><th>Set by</th><th>Type</th><th>Opens</th><th>Deadline</th><th>Marks</th><th>Status</th><th></th></tr>
   {% for a in rows %}
-  <tr><td class="hand"><a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a></td>
+  <tr>
+    <td class="hand"><a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a></td>
     <td class="nowrap">{{ a.author.display_name }}</td><td class="nowrap">{{ type_labels[a.type] }}</td>
     <td class="nowrap">{{ a.opens_at|eat }}</td><td class="nowrap">{{ a.deadline|eat }}</td>
-    <td>{{ a.total_marks }}</td><td>{{ a.status }}</td></tr>
+    <td>{{ a.total_marks }}</td><td>{{ a.status }}</td>
+    <td><a class="link" href="{{ url_for('lecturer.results', assessment_id=a.id) }}">results</a></td>
+  </tr>
   {% else %}
-  <tr><td class="pencil" colspan="7">No assessments yet.</td></tr>
+  <tr><td class="pencil" colspan="8">No assessments yet.</td></tr>
   {% endfor %}
 </table>
 <p class="small">Times are East Africa Time.</p>
