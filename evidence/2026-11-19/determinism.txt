@@ -1,0 +1,8 @@
+submissions stored: 30, answers stored: 300
+marking function, run 1 vs run 2: identical (300 answers)
+marking function vs stored auto_marks: identical
+remark_assessment vs stored auto_marks: identical
+totals before vs after remark_assessment: identical
+invalid numeric responses, run 1 vs run 2: identical (10 responses)
+invalid numeric responses refused by the submit route with 400: 10 of 10
+submissions stored after the refusals: 30
