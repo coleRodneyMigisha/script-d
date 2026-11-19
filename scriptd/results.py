@@ -1,5 +1,8 @@
 """T23: results for the lecturer (US-09), override (US-10), CSV export (US-11) and release (US-12)."""
-from flask import abort, g, redirect, render_template, request, url_for
+import csv
+import io
+
+from flask import Response, abort, g, redirect, render_template, request, url_for
 
 from .extensions import db
 from .models import Answer, Assessment, Submission, User, utcnow
@@ -90,3 +93,38 @@ def override_answer(answer_id):
     submission.recompute_total()  # DM-9: the only place a total changes
     db.session.commit()
     return redirect(url_for("lecturer.script", submission_id=submission.id))
+
+
+@lecturer.post("/assessments/<int:assessment_id>/release")
+def release(assessment_id):
+    """US-12: release results for the whole assessment. One way, so no un-release route."""
+    assessment = in_unit(Assessment, assessment_id)
+    assessment.results_released = True
+    db.session.commit()
+    return redirect(url_for("lecturer.results", assessment_id=assessment.id))
+
+
+def safe_cell(value):
+    """Stop spreadsheet formula injection: a leading = + - @ gets an apostrophe in front."""
+    text = str(value)
+    return "'" + text if text.startswith(("=", "+", "-", "@")) else text
+
+
+@lecturer.get("/assessments/<int:assessment_id>/results.csv")
+def results_csv(assessment_id):
+    assessment = in_unit(Assessment, assessment_id)
+    submissions = (db.session.query(Submission)
+                   .join(User, Submission.student_id == User.id)
+                   .filter(Submission.assessment_id == assessment.id)
+                   .order_by(User.username).all())
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, quoting=csv.QUOTE_ALL)
+    writer.writerow(['username', "score", "total", "percentage", "submitted_at"])
+    for s in submissions:
+        writer.writerow([safe_cell(s.student.username),
+                         s.total_marks,  # final marks: recompute_total() already uses overrides (R-5)
+                         assessment.total_marks,
+                         f"{percentage(s.total_marks, assessment.total_marks):.1f}",
+                         s.submitted_at.isoformat(timespec="minutes")])
+    return Response(buffer.getvalue(), content_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="results-{assessment.id}.csv"'})

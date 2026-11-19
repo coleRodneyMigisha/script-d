@@ -2,6 +2,18 @@
 {% block title %}Results · script'd{% endblock %}
 {% block content %}
 <h1>Results: {{ assessment.title }}</h1>
+<p>
+  <a class="stamp" href="{{ url_for('lecturer.results_csv', assessment_id=assessment.id) }}">Export CSV</a>
+  {% if assessment.results_released %}
+  <span class="note-red small">Released to students</span>
+  {% else %}
+  <form method="post" action="{{ url_for('lecturer.release', assessment_id=assessment.id) }}">
+    {{ csrf_field() }}
+    <button type="submit" class="stamp red"
+            onclick="return confirm('Release results? Students will see their marks and the correct answers. This cannot be undone.')">Release to students</button>
+  </form>
+  {% endif %}
+</p>
 <table>
   <tr><th>Student</th><th>Submitted</th><th>Score</th><th>%</th><th></th></tr>
   {% for row in rows %}
