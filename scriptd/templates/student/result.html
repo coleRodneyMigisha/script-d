@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My result · script'd{% endblock %}
+{% block content %}
+{% set a = submission.assessment %}
+<h1>{{ a.title }}</h1>
+{% if not released %}
+<p class="pencil">Submitted, awaiting results</p>
+<p class="small">Submitted at {{ submission.submitted_at|eat }}.</p>
+{% else %}
+<p class="hand">{{ submission.total_marks }} / {{ a.total_marks }} · {{ "%.1f"|format(percent) }}%</p>
+{% for row in rows %}
+{% set ans = row.answer %}
+<section>
+  <h2>{{ loop.index }}. {{ row.question.body }}</h2>
+  <p>Your answer: <span class="hand">{{ row.response if row.response else '(no answer)' }}</span>
+    {% if ans.final_marks == row.question.marks %}✓{% else %}✗{% endif %}
+    · {{ ans.final_marks }}/{{ row.question.marks }}</p>
+  {% if ans.final_marks != row.question.marks %}
+  <p>Correct answer: <span class="hand">{{ row.correct }}</span></p>
+  {% endif %}
+</section>
+{% endfor %}
+<p class="small">Marked automatically against the marking guide.</p>
+{% endif %}
+<p><a class="link" href="{{ url_for('student.unit_page', unit_id=a.course_unit_id) }}">back to the course unit</a></p>
+{% endblock %}

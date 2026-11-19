@@ -8,7 +8,7 @@ from markupsafe import escape
 from scriptd.assessments import remark_assessment
 from scriptd.models import Answer, Assessment, Submission, User
 
-from .test_auth import LECTURER, STUDENT, choose_unit, login, token
+from .test_auth import LECTURER, STUDENT, choose_unit, login, logout, token
 
 QUIZ = "Week 3 quiz: SQL basics"
 
@@ -161,29 +161,38 @@ def test_percentage_helper_guards_a_zero_total():
 
 
 # ---------------------------------------------------------------- US-12 release
-def test_student_sees_a_waiting_message_until_results_are_released(app, lec, db):
+def test_student_sees_a_waiting_message_until_results_are_released(lec, db):
     a = quiz(db)
-    sub = add_submission(db, "student01", right=5)
-    student = app.test_client()
-    login(student, *STUDENT)
+    sub = add_submission(db, "student01", right=0)  # every answer wrong, so every correct answer is shown after release
     url = f"/student/submissions/{sub.id}/result"
 
-    before = student.get(url).get_data(as_text=True)
+    logout(lec, "/lecturer/")
+    login(lec, *STUDENT)
+    before = lec.get(url).get_data(as_text=True)
     assert "Submitted, awaiting results" in before
     assert "DROP TABLE" not in before  # no correct answers before release
 
+    logout(lec, "/student/")
+    login(lec, *LECTURER)
+    choose_unit(lec)
     r = lec.post(f"/lecturer/assessments/{a.id}/release", data={"_csrf": token(lec, "/lecturer/assessments")})
     assert r.status_code == 302
     db.session.refresh(a)
     assert a.results_released is True
 
-    after = student.get(url).get_data(as_text=True)
+    logout(lec, "/lecturer/")
+    login(lec, *STUDENT)
+    after = lec.get(url).get_data(as_text=True)
     assert "Submitted, awaiting results" not in after
-    assert str(sub.total_marks) in after and "DROP TABLE" in after  # score and correct answer
+    assert f"0 / {a.total_marks}" in after and "DROP TABLE" in after  # score and correct answer
 
 
-def test_student_cannot_read_another_students_result(app, lec, db):
+def test_student_cannot_read_another_students_result(lec, db):
     sub = add_submission(db, "student01", right=5)
-    other = app.test_client()
-    login(other, "student02", "student-demo")
-    assert other.get(f"/student/submissions/{sub.id}/result").status_code == 404
+    url = f"/student/submissions/{sub.id}/result"
+    logout(lec, "/lecturer/")
+    login(lec, "student02", "student-demo")
+    assert lec.get(url).status_code == 404
+    logout(lec, "/student/")
+    login(lec, *STUDENT)
+    assert lec.get(url).status_code == 200  # the owner can, so the 404 above is not just a missing route

@@ -3,11 +3,12 @@ import csv
 import io
 
 from flask import Response, abort, g, redirect, render_template, request, url_for
+from flask_login import current_user
 
 from .extensions import db
 from .models import Answer, Assessment, Submission, User, utcnow
 from .scoping import in_unit
-from .views import lecturer
+from .views import lecturer, student
 
 
 def percentage(score: int, total: int) -> float:
@@ -128,3 +129,17 @@ def results_csv(assessment_id):
                          s.submitted_at.isoformat(timespec="minutes")])
     return Response(buffer.getvalue(), content_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="results-{assessment.id}.csv"'})
+
+
+@student.get("/submissions/<int:submission_id>/result")
+def my_result(submission_id):
+    submission = db.session.get(Submission, submission_id)
+    if submission is None or submission.student_id != current_user.id:
+        abort(404)  # another student's result looks the same as a missing one
+    assessment = submission.assessment
+    if not assessment.results_released:
+        # Rows are not even built before release, so no correct answer can reach the template.
+        return render_template("student/result.html", submission=submission, released=False)
+    return render_template("student/result.html", submission=submission, released=True,
+                           rows=script_rows(submission),
+                           percent=percentage(submission.total_marks, assessment.total_marks))
