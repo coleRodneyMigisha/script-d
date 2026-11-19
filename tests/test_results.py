@@ -196,3 +196,65 @@ def test_student_cannot_read_another_students_result(lec, db):
     logout(lec, "/student/")
     login(lec, *STUDENT)
     assert lec.get(url).status_code == 200  # the owner can, so the 404 above is not just a missing route
+
+
+# ---------------------------------------------------------------- Step 7: access control for the parameterised and POST routes
+def protected_urls(a, sub):
+    answer = sub.answers[0].id
+    gets = [f"/lecturer/assessments/{a.id}/results",
+            f"/lecturer/assessments/{a.id}/results.csv",
+            f"/lecturer/submissions/{sub.id}"]
+    posts = [f"/lecturer/assessments/{a.id}/release",
+             f"/lecturer/answers/{answer}/override"]
+    return gets, posts
+
+
+def assert_nothing_changed(db, a, sub):
+    db.session.expire_all()
+    assert a.results_released is False
+    assert sub.answers[0].override_marks is None
+
+
+def test_anonymous_is_sent_to_login_from_every_results_route(client, seeded, db):
+    a = quiz(db)
+    sub = add_submission(db, "student01", right=5)
+    gets, posts = protected_urls(a, sub)
+    for url in gets:
+        r = client.get(url)
+        assert r.status_code == 302 and r.headers["Location"].startswith("/login"), url
+    t = token(client)
+    for url in posts:
+        r = client.post(url, data={"_csrf": t, "marks": "1", "reason": "x"})
+        assert r.status_code == 302 and r.headers["Location"].startswith("/login"), url
+    assert_nothing_changed(db, a, sub)
+
+
+def test_student_is_refused_every_results_route_and_nothing_changes(client, seeded, db):
+    a = quiz(db)
+    sub = add_submission(db, "student01", right=5)
+    gets, posts = protected_urls(a, sub)
+    login(client, *STUDENT)
+    for url in gets:
+        assert client.get(url).status_code == 403, url
+    t = token(client, "/student/")
+    for url in posts:
+        assert client.post(url, data={"_csrf": t, "marks": "1", "reason": "x"}).status_code == 403, url
+    assert_nothing_changed(db, a, sub)
+
+
+def test_lecturer_is_refused_the_student_result_page(lec, db):
+    sub = add_submission(db, "student01", right=5)
+    assert lec.get(f"/student/submissions/{sub.id}/result").status_code == 403
+
+
+def test_lecturer_cannot_reach_results_of_another_unit(lec, db):
+    a = quiz(db)  # databases unit, CSC2101
+    sub = add_submission(db, "student01", right=5)
+    choose_unit(lec, "CSC2205")  # lecturer01 now works in the web unit
+    gets, posts = protected_urls(a, sub)
+    for url in gets:
+        assert lec.get(url).status_code == 404, url
+    t = token(lec, "/lecturer/")
+    for url in posts:
+        assert lec.post(url, data={"_csrf": t, "marks": "1", "reason": "x"}).status_code == 404, url
+    assert_nothing_changed(db, a, sub)
