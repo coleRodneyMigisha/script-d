@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Marked script · script'd{% endblock %}
+{% block content %}
+{% set a = submission.assessment %}
+<h1>{{ submission.student.username }} · {{ a.title }}</h1>
+<p class="hand">{{ submission.total_marks }} / {{ a.total_marks }} · {{ "%.1f"|format(percent) }}%</p>
+<p><a class="link" href="{{ url_for('lecturer.results', assessment_id=a.id) }}">back to results</a></p>
+{% for row in rows %}
+{% set ans = row.answer %}
+<section>
+  <h2>{{ loop.index }}. {{ row.question.body }}</h2>
+  <p class="small">{{ row.question.marks }} mark{{ '' if row.question.marks == 1 else 's' }}</p>
+  <p>Answer: <span class="hand">{{ row.response if row.response else '(no answer)' }}</span>
+    {% if ans.auto_marks == row.question.marks %}✓{% else %}✗{% endif %}</p>
+  <p>Correct answer: <span class="hand">{{ row.correct }}</span></p>
+  <p>Automatic mark: {{ ans.auto_marks }}
+    {% if ans.override_marks is not none %}<span class="note-red small">(override)</span>
+    Final mark: {{ ans.override_marks }} · {{ ans.override_reason }}
+    {% else %}· Final mark: {{ ans.final_marks }}{% endif %}</p>
+  {% if errors.get(ans.id) %}<p class="note-red small" role="alert">{{ errors[ans.id] }}</p>{% endif %}
+  <form method="post" action="{{ url_for('lecturer.override_answer', answer_id=ans.id) }}" novalidate>
+    {{ csrf_field() }}
+    <div class="field">
+      <label for="marks-{{ ans.id }}">New mark (0–{{ row.question.marks }})</label>
+      <input id="marks-{{ ans.id }}" name="marks" type="number" min="0" max="{{ row.question.marks }}"
+             value="{{ form.get(ans.id, {}).get('marks', '') }}">
+    </div>
+    <div class="field">
+      <label for="reason-{{ ans.id }}">Reason (required)</label>
+      <input id="reason-{{ ans.id }}" name="reason" maxlength="255"
+             value="{{ form.get(ans.id, {}).get('reason', '') }}">
+    </div>
+    <button type="submit" class="stamp red">Override</button>
+  </form>
+</section>
+{% endfor %}
+<p class="small">The automatic mark is kept and shown beside the override.</p>
+{% endblock %}
