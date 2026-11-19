@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Results · script'd{% endblock %}
+{% block content %}
+<h1>Results: {{ assessment.title }}</h1>
+<table>
+  <tr><th>Student</th><th>Submitted</th><th>Score</th><th>%</th></tr>
+  {% for row in rows %}
+  {% set s = row.submission %}
+  <tr><td class="hand">{{ s.student.username }}</td>
+    <td class="nowrap">{{ s.submitted_at|eat }}</td>
+    <td>{{ s.total_marks }} / {{ assessment.total_marks }}{% if row.overridden %} <span class="note-red small">(override)</span>{% endif %}</td>
+    <td>{{ "%.1f"|format(row.percent) }}</td></tr>
+  {% else %}
+  <tr><td class="pencil" colspan="4">Nobody has submitted yet.</td></tr>
+  {% endfor %}
+</table>
+<p class="small">Times are East Africa Time.</p>
+{% endblock %}

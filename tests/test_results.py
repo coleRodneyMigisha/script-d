@@ -1,0 +1,189 @@
+"""T23: results, override, CSV export and release (US-09 to US-12)."""
+import csv
+import io
+
+import pytest
+from markupsafe import escape
+
+from scriptd.assessments import remark_assessment
+from scriptd.models import Answer, Assessment, Submission, User
+
+from .test_auth import LECTURER, STUDENT, choose_unit, login, token
+
+QUIZ = "Week 3 quiz: SQL basics"
+
+
+@pytest.fixture
+def lec(client, seeded):
+    login(client, *LECTURER)
+    choose_unit(client)
+    return client
+
+
+def quiz(db):
+    return db.session.query(Assessment).filter_by(title=QUIZ).one()
+
+
+def add_submission(db, username, right):
+    """A marked submission built straight in the database. The first `right` answers get full marks."""
+    a = quiz(db)
+    student = db.session.query(User).filter_by(username=username).one()
+    sub = Submission(assessment=a, student=student, answers=[
+        Answer(question=q, response="my answer", auto_marks=q.marks if i < right else 0)
+        for i, q in enumerate(a.questions)])
+    sub.recompute_total()
+    db.session.add(sub)
+    db.session.commit()
+    return sub
+
+
+def override(client, answer, marks, reason):
+    return client.post(f"/lecturer/answers/{answer.id}/override",
+                       data={"marks": marks, "reason": reason, "_csrf": token(client, "/lecturer/assessments")})
+
+
+def csv_rows(client, a):
+    r = client.get(f"/lecturer/assessments/{a.id}/results.csv")
+    assert r.status_code == 200
+    kind = r.headers["Content-Type"].lower()
+    assert kind.startswith("text/csv") and "utf-8" in kind
+    body = r.get_data(as_text=True)
+    return body, list(csv.DictReader(io.StringIO(body)))
+
+
+# ---------------------------------------------------------------- US-09 view results
+def test_results_table_lists_every_student_who_submitted(lec, db):
+    a = quiz(db)
+    add_submission(db, "student01", right=5)  # everything right
+    add_submission(db, "student02", right=1)  # first answer only
+    html = lec.get(f"/lecturer/assessments/{a.id}/results").get_data(as_text=True)
+    assert "student01" in html and "student02" in html
+    assert "student03" not in html  # did not submit
+    assert str(a.total_marks) in html
+    assert "100.0" in html
+    assert f"{100 * a.questions[0].marks / a.total_marks:.1f}" in html
+
+
+def test_script_page_shows_question_answer_correct_answer_and_marks(lec, db):
+    sub = add_submission(db, "student02", right=1)
+    html = lec.get(f"/lecturer/submissions/{sub.id}").get_data(as_text=True)
+    for answer in sub.answers:
+        assert str(escape(answer.question.body)) in html
+    assert "my answer" in html
+    assert "WHERE" in html and "DROP TABLE" in html and "Tuples" in html  # correct answers, from the guide
+
+
+# ---------------------------------------------------------------- US-10 override
+def test_override_accepts_zero_to_the_question_maximum(lec, db):
+    sub = add_submission(db, "student02", right=0)
+    answer = sub.answers[0]
+    top = answer.question.marks
+    assert override(lec, answer, top, "Accepted an equivalent answer").status_code == 302
+    db.session.refresh(answer)
+    db.session.refresh(sub)
+    assert answer.override_marks == top and answer.override_reason == "Accepted an equivalent answer"
+    assert answer.auto_marks == 0 and sub.total_marks == top
+    assert override(lec, answer, 0, "Changed my mind").status_code == 302  # zero is allowed
+    db.session.refresh(answer)
+    db.session.refresh(sub)
+    assert answer.override_marks == 0 and sub.total_marks == 0
+
+
+@pytest.mark.parametrize("marks, reason", [("-1", "ok"), ("99", "ok"), ("1", ""), ("1", "   "), ("abc", "ok"), ("", "ok")])
+def test_override_rejects_bad_input_and_changes_nothing(lec, db, marks, reason):
+    sub = add_submission(db, "student02", right=0)
+    answer = sub.answers[0]
+    assert override(lec, answer, marks, reason).status_code == 400
+    db.session.refresh(answer)
+    db.session.refresh(sub)
+    assert answer.override_marks is None and answer.override_reason is None
+    assert sub.total_marks == 0
+
+
+def test_overridden_answers_are_flagged_and_the_auto_mark_is_kept(lec, db):
+    a = quiz(db)
+    sub = add_submission(db, "student02", right=0)
+    override(lec, sub.answers[0], 1, "Partly right")
+    script = lec.get(f"/lecturer/submissions/{sub.id}").get_data(as_text=True)
+    assert "(override)" in script and "Partly right" in script
+    assert "Automatic mark: 0" in script
+    table = lec.get(f"/lecturer/assessments/{a.id}/results").get_data(as_text=True)
+    assert "(override)" in table
+
+
+def test_remark_keeps_the_override_and_the_total_recalculates(lec, db):
+    a = quiz(db)
+    sub = add_submission(db, "student02", right=1)  # first answer auto-marked full
+    answer = sub.answers[1]
+    override(lec, answer, 1, "Accepted")
+    db.session.expire_all()  # the override was saved by the request's own session; reload before re-marking
+    remark_assessment(a)  # "my answer" is wrong everywhere, so every auto mark becomes 0
+    db.session.commit()
+    db.session.refresh(answer)
+    db.session.refresh(sub)
+    assert answer.override_marks == 1 and answer.auto_marks == 0
+    assert sub.answers[0].auto_marks == 0
+    assert sub.total_marks == 1
+
+
+# ---------------------------------------------------------------- US-11 CSV
+def test_csv_has_one_row_per_student_using_final_marks(lec, db):
+    a = quiz(db)
+    add_submission(db, "student01", right=5)
+    s2 = add_submission(db, "student02", right=0)
+    top = s2.answers[0].question.marks
+    override(lec, s2.answers[0], top, "Accepted")
+    body, rows = csv_rows(lec, a)
+    assert list(rows[0].keys()) == ["username", "score", "total", "percentage", "submitted_at"]
+    by_name = {r["username"]: r for r in rows}
+    assert set(by_name) == {"student01", "student02"}
+    assert by_name["student01"]["score"] == str(a.total_marks) and by_name["student01"]["percentage"] == "100.0"
+    assert by_name["student02"]["score"] == str(top)  # the override, not the automatic 0
+    assert by_name["student02"]["total"] == str(a.total_marks)
+    assert by_name["student02"]["percentage"] == f"{100 * top / a.total_marks:.1f}"
+    assert by_name["student02"]["submitted_at"]
+    assert body.splitlines()[1].startswith('"')  # every field quoted
+
+
+def test_csv_neutralises_spreadsheet_formulas(lec, db):
+    a = quiz(db)
+    sub = add_submission(db, "student01", right=1)
+    sub.student.username = "=1+1"
+    db.session.commit()
+    _, rows = csv_rows(lec, a)
+    cell = rows[0]["username"]
+    assert not cell.startswith(("=", "+", "-", "@")) and "=1+1" in cell
+
+
+def test_percentage_helper_guards_a_zero_total():
+    from scriptd.results import percentage
+    assert percentage(9, 9) == 100.0 and percentage(2, 9) == 22.2 and percentage(0, 0) == 0.0
+
+
+# ---------------------------------------------------------------- US-12 release
+def test_student_sees_a_waiting_message_until_results_are_released(app, lec, db):
+    a = quiz(db)
+    sub = add_submission(db, "student01", right=5)
+    student = app.test_client()
+    login(student, *STUDENT)
+    url = f"/student/submissions/{sub.id}/result"
+
+    before = student.get(url).get_data(as_text=True)
+    assert "Submitted, awaiting results" in before
+    assert "DROP TABLE" not in before  # no correct answers before release
+
+    r = lec.post(f"/lecturer/assessments/{a.id}/release", data={"_csrf": token(lec, "/lecturer/assessments")})
+    assert r.status_code == 302
+    db.session.refresh(a)
+    assert a.results_released is True
+
+    after = student.get(url).get_data(as_text=True)
+    assert "Submitted, awaiting results" not in after
+    assert str(sub.total_marks) in after and "DROP TABLE" in after  # score and correct answer
+
+
+def test_student_cannot_read_another_students_result(app, lec, db):
+    sub = add_submission(db, "student01", right=5)
+    other = app.test_client()
+    login(other, "student02", "student-demo")
+    assert other.get(f"/student/submissions/{sub.id}/result").status_code == 404
