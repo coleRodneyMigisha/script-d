@@ -1,0 +1,62 @@
+Thu Nov 19 04:06:36 PM EAT 2026
+........................................................................ [ 37%]
+..........................................................FF............ [ 75%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+________ test_student_sees_a_waiting_message_until_results_are_released ________
+
+app = <Flask 'scriptd'>, lec = <FlaskClient <Flask 'scriptd'>>
+db = <SQLAlchemy sqlite:////tmp/pytest-of-kingcole/pytest-12/test_student_sees_a_waiting_me0/test.sqlite>
+
+    def test_student_sees_a_waiting_message_until_results_are_released(app, lec, db):
+        a = quiz(db)
+        sub = add_submission(db, "student01", right=5)
+        student = app.test_client()
+>       login(student, *STUDENT)
+
+tests/test_results.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_auth.py:19: in login
+    return client.post(url, data={"username": username, "password": password, "_csrf": token(client)})
+                                                                                       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <FlaskClient <Flask 'scriptd'>>, path = '/login'
+
+    def token(client, path="/login"):
+        html = client.get(path).get_data(as_text=True)
+>       return re.search(r'name="_csrf" value="([^"]+)"', html).group(1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'group'
+
+tests/test_auth.py:14: AttributeError
+_______________ test_student_cannot_read_another_students_result _______________
+
+app = <Flask 'scriptd'>, lec = <FlaskClient <Flask 'scriptd'>>
+db = <SQLAlchemy sqlite:////tmp/pytest-of-kingcole/pytest-12/test_student_cannot_read_anoth0/test.sqlite>
+
+    def test_student_cannot_read_another_students_result(app, lec, db):
+        sub = add_submission(db, "student01", right=5)
+        other = app.test_client()
+>       login(other, "student02", "student-demo")
+
+tests/test_results.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_auth.py:19: in login
+    return client.post(url, data={"username": username, "password": password, "_csrf": token(client)})
+                                                                                       ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <FlaskClient <Flask 'scriptd'>>, path = '/login'
+
+    def token(client, path="/login"):
+        html = client.get(path).get_data(as_text=True)
+>       return re.search(r'name="_csrf" value="([^"]+)"', html).group(1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'group'
+
+tests/test_auth.py:14: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_results.py::test_student_sees_a_waiting_message_until_results_are_released
+FAILED tests/test_results.py::test_student_cannot_read_another_students_result
+2 failed, 189 passed in 22.31s
