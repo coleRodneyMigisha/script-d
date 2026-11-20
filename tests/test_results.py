@@ -25,12 +25,23 @@ def quiz(db):
 
 
 def add_submission(db, username, right):
-    """A marked submission built straight in the database. The first `right` answers get full marks."""
+    """A marked submission built straight in the database."""
     a = quiz(db)
     student = db.session.query(User).filter_by(username=username).one()
-    sub = Submission(assessment=a, student=student, answers=[
-        Answer(question=q, response="my answer", auto_marks=q.marks if i < right else 0)
-        for i, q in enumerate(a.questions)])
+
+    sub = Submission(
+        assessment=a,
+        student=student,
+        answers=[
+            Answer(
+                question=q,
+                response="my answer",
+                auto_marks=q.marks if i < right else 0
+            )
+            for i, q in enumerate(a.questions)
+        ]
+    )
+
     sub.recompute_total()
     db.session.add(sub)
     db.session.commit()
@@ -38,8 +49,14 @@ def add_submission(db, username, right):
 
 
 def override(client, answer, marks, reason):
-    return client.post(f"/lecturer/answers/{answer.id}/override",
-                       data={"marks": marks, "reason": reason, "_csrf": token(client, "/lecturer/assessments")})
+    return client.post(
+        f"/lecturer/answers/{answer.id}/override",
+        data={
+            "marks": marks,
+            "reason": reason,
+            "_csrf": token(client, "/lecturer/assessments")
+        }
+    )
 
 
 def csv_rows(client, a):
@@ -273,3 +290,143 @@ def test_unit_page_links_a_submitted_assessment_to_its_result(lec, db):
     login(lec, *STUDENT)
     html = lec.get(f"/student/units/{a.course_unit_id}").get_data(as_text=True)
     assert f"/student/submissions/{sub.id}/result" in html
+
+
+# ----------------------------------------------------------------
+# T24: Question and topic performance summaries
+# ----------------------------------------------------------------
+
+def test_performance_summaries_use_final_marks_and_question_percentages(
+        lec, db):
+
+    from scriptd.results import performance_summaries
+
+    assessment = quiz(db)
+
+    # Student 1 receives full automatic marks.
+    submission_1 = add_submission(
+        db,
+        "student01",
+        right=5
+    )
+
+    # Student 2 receives zero automatic marks.
+    submission_2 = add_submission(
+        db,
+        "student02",
+        right=0
+    )
+
+    # Override Student 2's first question to full marks.
+    first_question = assessment.questions[0]
+
+    first_answer = next(
+        answer for answer in submission_2.answers
+        if answer.question_id == first_question.id
+    )
+
+    response = override(
+        lec,
+        first_answer,
+        first_answer.question.marks,
+        "Accepted after lecturer review"
+    )
+
+    assert response.status_code == 302
+
+    submissions = list(assessment.submissions)
+
+    question_rows, topic_rows = performance_summaries(
+        assessment,
+        submissions
+    )
+
+    # Find the first question's summary.
+
+    first_result = next(
+        row for row in question_rows
+        if row["question"].id == first_question.id
+    )
+
+    # Both students now have full marks for this question.
+    assert first_result["response_count"] == 2
+    assert first_result["average_marks"] == first_question.marks
+    assert first_result["average_percent"] == 100.0
+
+    # The other four questions have one full mark and one zero.
+    other_results = [
+        row for row in question_rows
+        if row["question"].id != first_question.id
+    ]
+
+    assert len(other_results) == 4
+
+    for result in other_results:
+        assert result["response_count"] == 2
+        assert result["average_percent"] == 50.0
+
+    # The assessment has questions from two topics.
+    # Topic averages are calculated from question percentages.
+    topic_results = {
+        row["topic"].week: row
+        for row in topic_rows
+    }
+
+    # Week 3 contains three questions:
+    # 100%, 50%, 50% = 66.7%.
+    assert topic_results[3]["average_percent"] == 66.7
+
+    # Week 1 contains two questions:
+    # 50%, 50% = 50%.
+    assert topic_results[1]["average_percent"] == 50.0
+
+
+def test_performance_summaries_show_none_when_there_are_no_submissions(
+        lec, db):
+
+    from scriptd.results import performance_summaries
+
+    assessment = quiz(db)
+
+    question_rows, topic_rows = performance_summaries(
+        assessment,
+        []
+    )
+
+    # Every question remains visible, but has no average.
+    assert len(question_rows) == len(assessment.questions)
+
+    for row in question_rows:
+        assert row["response_count"] == 0
+        assert row["average_marks"] is None
+        assert row["average_percent"] is None
+
+    # Every topic remains visible, but has no average.
+    assert len(topic_rows) == len(assessment.topics)
+
+    for row in topic_rows:
+        assert row["average_percent"] is None
+
+
+def test_results_page_displays_question_and_topic_summaries(
+        lec, db):
+
+    assessment = quiz(db)
+
+    add_submission(
+        db,
+        "student01",
+        right=5
+    )
+
+    response = lec.get(
+        f"/lecturer/assessments/{assessment.id}/results"
+    )
+
+    assert response.status_code == 200
+
+    html = response.get_data(as_text=True)
+
+    assert "Question performance" in html
+    assert "Topic performance" in html
+    assert "Average percentage" in html

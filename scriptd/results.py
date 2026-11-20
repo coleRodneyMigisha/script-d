@@ -16,18 +16,126 @@ def percentage(score: int, total: int) -> float:
     return round(100 * score / total, 1) if total else 0.0
 
 
+def performance_summaries(assessment, submissions):
+    """
+    Calculate question-level and topic-level performance for an assessment.
+
+    Final marks use an override when one exists, otherwise the automatic mark.
+    Unmarked answers are excluded from averages.
+    """
+
+    # Collect all marked answers, grouped by question.
+    marks_by_question = {}
+
+    for submission in submissions:
+        for answer in submission.answers:
+            final_mark = answer.final_marks
+
+            # An answer without a final mark cannot contribute to an average.
+            if final_mark is None:
+                continue
+
+            marks_by_question.setdefault(answer.question_id, []).append(
+                final_mark
+            )
+
+    # Build one result row for every question in the assessment.
+    question_rows = []
+
+    for question in assessment.questions:
+        marks = marks_by_question.get(question.id, [])
+
+        if marks:
+            average_marks = sum(marks) / len(marks)
+            average_percent = round(
+                100 * average_marks / question.marks, 1
+            )
+        else:
+            average_marks = None
+            average_percent = None
+
+        question_rows.append({
+            "question": question,
+            "response_count": len(marks),
+            "average_marks": (
+                round(average_marks, 2)
+                if average_marks is not None else None
+            ),
+            "average_percent": average_percent,
+        })
+
+    # Group question percentages by topic.
+    percentages_by_topic = {}
+
+    for row in question_rows:
+        topic_id = row["question"].topic_id
+
+        if row["average_percent"] is not None:
+            percentages_by_topic.setdefault(topic_id, []).append(
+                row["average_percent"]
+            )
+
+    # Build one result row for every topic included in the assessment.
+    topic_rows = []
+
+    for topic in assessment.topics:
+        percentages = percentages_by_topic.get(topic.id, [])
+
+        average_percent = (
+            round(sum(percentages) / len(percentages), 1)
+            if percentages else None
+        )
+
+        topic_rows.append({
+            "topic": topic,
+            "question_count": len(
+                [q for q in assessment.questions if q.topic_id == topic.id]
+            ),
+            "average_percent": average_percent,
+        })
+
+    return question_rows, topic_rows
+
+
 @lecturer.get("/assessments/<int:assessment_id>/results")
 def results(assessment_id):
-    assessment = in_unit(Assessment, assessment_id)  # 404 for an assessment of another unit
-    submissions = (db.session.query(Submission)
-                   .join(User, Submission.student_id == User.id)
-                   .filter(Submission.assessment_id == assessment.id)
-                   .order_by(User.username).all())
-    rows = [{"submission": s,
-             "percent": percentage(s.total_marks, assessment.total_marks),
-             "overridden": any(a.override_marks is not None for a in s.answers)}
-            for s in submissions]
-    return render_template("lecturer/results.html", assessment=assessment, rows=rows)
+    assessment = in_unit(Assessment, assessment_id)
+
+    submissions = (
+        db.session.query(Submission)
+        .join(User, Submission.student_id == User.id)
+        .filter(Submission.assessment_id == assessment.id)
+        .order_by(User.username)
+        .all()
+    )
+
+    rows = [
+        {
+            "submission": submission,
+            "percent": percentage(
+                submission.total_marks,
+                assessment.total_marks
+            ),
+            "overridden": any(
+                answer.override_marks is not None
+                for answer in submission.answers
+            ),
+        }
+        for submission in submissions
+    ]
+
+    question_rows, topic_rows = performance_summaries(
+        assessment,
+        submissions
+    )
+
+    return render_template(
+        "lecturer/results.html",
+        assessment=assessment,
+        rows=rows,
+        question_rows=question_rows,
+        topic_rows=topic_rows,
+    )
 
 
 def option_text(question, value):

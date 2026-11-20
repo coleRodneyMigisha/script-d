@@ -29,5 +29,84 @@
   <tr><td class="pencil" colspan="5">Nobody has submitted yet.</td></tr>
   {% endfor %}
 </table>
+
+<h2>Question performance</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Question</th>
+      <th>Topic</th>
+      <th>Responses</th>
+      <th>Average marks</th>
+      <th>Average percentage</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for row in question_rows %}
+    <tr>
+      <td>{{ row.question.body }}</td>
+      <td>{{ row.question.topic.title }}</td>
+      <td>{{ row.response_count }}</td>
+
+      <td>
+        {% if row.average_marks is not none %}
+          {{ row.average_marks }} / {{ row.question.marks }}
+        {% else %}
+          No responses
+        {% endif %}
+      </td>
+
+      <td>
+        {% if row.average_percent is not none %}
+          {{ "%.1f"|format(row.average_percent) }}%
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="5">No questions are available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<h2>Topic performance</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Topic</th>
+      <th>Questions</th>
+      <th>Average percentage</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for row in topic_rows %}
+    <tr>
+      <td>{{ row.topic.title }}</td>
+      <td>{{ row.question_count }}</td>
+
+      <td>
+        {% if row.average_percent is not none %}
+          {{ "%.1f"|format(row.average_percent) }}%
+        {% else %}
+          No responses
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="3">No topics are available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}
