@@ -26,3 +26,6 @@ instance/
 ~$*
 
 spm_guides/
+
+# Unredacted originals stay local only (R10)
+*(original, not in git)*

@@ -4,8 +4,8 @@
 |---|---|
 | Project | **script'd**: lecturer–student assessment & auto-marking web app |
 | Exam | SYE3104 Software Project Management, practical (40 marks), individual |
-| Duration | **Thu 12 Nov 2026 – Fri 27 Nov 2026: 14 working days, Monday–Saturday** (Sundays are not worked: Sabbath, D-14). Week 1 = 12–19 Nov, Week 2 = 20–27 Nov. Submission deadline **Wed 2 Dec 2026** (announced by the lecturer in class before 12 Nov). End date 27 Nov is **subject to the lecturer's decision on CR-01**; if rejected, the fallback is to finish by Wed 25 Nov (section 4.3) |
-| Document version | **Baseline v1.0, frozen Sat 14 Nov 2026** (M1, planned Fri 13 Nov; one day late, I-02). Changes from here only through change control (section 10); the recovery plan (section 4.3) is a working plan, not a re-baseline |
+| Duration | **Thu 12 Nov 2026 – Fri 27 Nov 2026: 14 working days, Monday–Saturday** (Sundays are not worked: Sabbath, D-14). Week 1 = 12–19 Nov, Week 2 = 20–27 Nov. Submission deadline **Wed 2 Dec 2026** (announced by the lecturer in class before 12 Nov). End date 27 Nov approved with CR-01 (D-16) |
+| Document version | **Baseline v1.1, issued Sat 21 Nov 2026** (T31, M5; D-19): approved changes CR-02 to CR-05 added as T53–T56 and the CP column corrected (section 4.4). Baseline v1.0 was frozen Sat 14 Nov 2026 (M1, planned Fri 13 Nov; one day late, I-02). Changes from here only through change control (section 10); the recovery plan (section 4.3) is a working plan, not a re-baseline |
 | Project manager (accountable) | Student |
 | Sponsor / approving stakeholder | Course lecturer |
 | Editable schedule | `deliverables/script-d_Schedule.xlsx` (Schedule, Gantt, Progress/EVM) |
@@ -224,29 +224,29 @@ path (★ Focus in the planner). Every working day starts with a **risk register
 |  |  | T06 | PLAN | Requirements: user stories & acceptance criteria | 2 | BA | T04 | **Yes** |  |
 | 2 | Fri 13 Nov | T07 | PLAN | Review deliverable-based WBS + dictionary (>=8 work packages) | 1 | PM | T06 | **Yes** |  |
 |  |  | T08 | PLAN | Review Gantt schedule in spreadsheet: dependencies, milestones, critical path | 1 | PM | T07 | **Yes** |  |
-|  |  | T09 | PLAN | Confirm itemised budget, contingency & assumptions in spreadsheet | 0.5 | PM | T07 | **Yes** |  |
-|  |  | T10 | PLAN | Review risk register, communication plan, quality & acceptance criteria | 1 | PM | T07 | - |  |
+|  |  | T09 | PLAN | Confirm itemised budget, contingency & assumptions in spreadsheet | 0.5 | PM | T07 | - |  |
+|  |  | T10 | PLAN | Review risk register, communication plan, quality & acceptance criteria | 1 | PM | T07 | **Yes** |  |
 |  |  | T11 | PLAN | Freeze baseline v1.0 and send it to lecturer | 0.5 | PM | T08,T09,T10 | **Yes** | **M1** |
-|  |  | T12 | EXEC | Design: data model (ERD) + marking-engine rules | 2 | Dev | T06 | **Yes** |  |
+|  |  | T12 | EXEC | Design: data model (ERD) + marking-engine rules | 2 | Dev | T06 | - |  |
 |  |  | T13 | EXEC | Wireframes for lecturer & student screens | 1 | BA | T06 | - |  |
 | 3 | Sat 14 Nov | T14 | EXEC | Flask skeleton, DB models & synthetic seed data | 3 | Dev | T11,T12 | **Yes** |  |
-|  |  | T15 | EXEC | Login & role-based access (lecturer / student) | 2.5 | Dev | T14 | **Yes** |  |
+|  |  | T15 | EXEC | Login & role-based access (lecturer / student) | 2.5 | Dev | T14 | - |  |
 |  |  | T16 | EXEC | Course content module: topics covered per week | 2 | Dev | T14 | **Yes** |  |
 | 4 | Mon 16 Nov | T17 | EXEC | Question bank tagged by topic (MCQ, true/false, exact text, numeric) | 2.5 | Dev | T16 | **Yes** |  |
 |  |  | T18 | EXEC | Assessment builder: test / assignment / exam from topics | 3 | Dev | T17 | **Yes** |  |
 |  |  | T19 | CLOSE | Report: draft sections (a)-(d) from PLAN.md | 2 | PM | T11 | - |  |
-| 5 | Tue 17 Nov | T20 | EXEC | Student flow: view, answer & submit before deadline | 3 | Dev | T15,T18 | **Yes** | **M2** |
+| 5 | Tue 17 Nov | T20 | EXEC | Student flow: view, answer & submit before deadline | 3 | Dev | T15,T18 | - | **M2** |
 |  |  | T21 | EXEC | Marking guide entry (one per assessment, validated) | 2 | Dev | T18 | **Yes** |  |
 |  |  | T22 | EXEC | Auto-marking engine for objective types + unit tests | 3 | Dev | T21 | **Yes** |  |
 | 6 | Wed 18 Nov | T23 | EXEC | Results: per-student breakdown, lecturer override, CSV export | 2.5 | Dev | T22,T20 | **Yes** | **M3** |
 |  |  | T24 | EXEC | Simple results dashboard (per-question & per-topic averages) | 2 | Dev | T23 | - |  |
 |  |  | T25 | EXEC | Marking accuracy test: 30 hand-marked synthetic submissions | 2.5 | QA | T23 | **Yes** |  |
-| 7 | Thu 19 Nov | T26 | M&C | Progress update #1: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | - | **Yes** | **M4** |
+| 7 | Thu 19 Nov | T26 | M&C | Progress update #1: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | - | - | **M4** |
 |  |  | T27 | EXEC | Fix defects found by accuracy test; re-run it | 2 | Dev / QA | T25 | **Yes** |  |
 |  |  | T28 | EXEC | Optional: short-answer keyword marking (only if SPI >= 1) | 2.5 | Dev | T22 | - |  |
 |  |  | T29 | CLOSE | Report: draft section (e) so far (execution, issue log) | 1.5 | PM | T26 | - |  |
-| 8 | Fri 20 Nov | T30 | CHANGE | Change review: log any real change requests; impact analysis for each | 2 | PM | T26 | **Yes** |  |
-|  |  | T31 | CHANGE | Change decision with lecturer; record it; issue baseline v1.1 if approved | 1 | PM; Lecturer decides | T30 | **Yes** | **M5** |
+| 8 | Fri 20 Nov | T30 | CHANGE | Change review: log any real change requests; impact analysis for each | 2 | PM | T26 | - |  |
+|  |  | T31 | CHANGE | Change decision with lecturer; record it; issue baseline v1.1 if approved | 1 | PM; Lecturer decides | T30 | - | **M5** |
 |  |  | T32 | EXEC | Hardening: input validation, deadlines, access-control tests | 2 | Dev / QA | T27 | **Yes** |  |
 |  |  | T33 | EXEC | UI polish & accessibility pass | 2 | Dev | T23 | - |  |
 | 9 | Sat 21 Nov | T34 | CHANGE | Change window 1: build approved change (else reserve; see PLAN 10.4) *(reserve)* | 3 | Dev | T31 | - |  |
@@ -254,25 +254,26 @@ path (★ Focus in the planner). Every working day starts with a **risk register
 | 10 | Mon 23 Nov | T36 | EXEC | System test: full pass, issue log, fix critical defects | 3 | QA / Dev | T32,T35 | **Yes** |  |
 |  |  | T37 | CHANGE | If no real change occurred: labelled HYPOTHETICAL change analysis | 2 | PM | T31 | - |  |
 |  |  | T38 | EXEC | User guide (lecturer & student) + README | 2 | BA / Dev | T36 | **Yes** |  |
-| 11 | Tue 24 Nov | T39 | M&C | Progress update #2: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | T36 | **Yes** | **M6** |
+| 11 | Tue 24 Nov | T39 | M&C | Progress update #2: actual vs baseline schedule & budget; send to lecturer | 1.5 | PM | T36 | - | **M6** |
 |  |  | T40 | EXEC | Prepare UAT script, test accounts & printed sheets; confirm testers | 1.5 | QA | T38 | **Yes** |  |
-|  |  | T41 | EXEC | Final fixes & regression; tag release candidate | 2 | Dev / QA | T36 | **Yes** |  |
+|  |  | T41 | EXEC | Final fixes & regression; tag release candidate | 2 | Dev / QA | T36 | - |  |
 |  |  | T42 | CLOSE | Report: draft sections (e) complete + (f) skeleton | 2 | PM | T39 | - |  |
 | 12 | Wed 25 Nov | T43 | EXEC | UAT with lecturer + 2-3 classmates; record results | 2 | QA; Lecturer + testers | T40,T41 | **Yes** |  |
 |  |  | T44 | EXEC | Fix UAT defects; final regression; tag v1.0 | 2.5 | Dev / QA | T43 | **Yes** |  |
 |  |  | T45 | CLOSE | Stakeholder acceptance sign-off + deliverable handover record | 1 | PM; Lecturer signs | T44 | **Yes** | **M7** |
 |  |  | T46 | CLOSE | Planned vs actual expenditure; payments/purchases/agreements statement | 1 | PM | T45 | **Yes** |  |
-| 13 | Thu 26 Nov | T47 | CLOSE | Lessons-learned register | 1 | PM | T45 | **Yes** |  |
+| 13 | Thu 26 Nov | T47 | CLOSE | Lessons-learned register | 1 | PM | T45 | - |  |
 |  |  | T48 | CLOSE | Archive index + evidence folder check (dated, no personal data) | 1 | PM | T46 | **Yes** |  |
 |  |  | T49 | CLOSE | Assemble final report (10-15 pages) + appendices | 4 | PM | T47,T48,T42 | **Yes** |  |
 | 14 | Fri 27 Nov | T50 | CLOSE | Proofread; export report PDF; export schedule & budget files | 2 | PM | T49 | **Yes** |  |
-|  |  | T51 | CLOSE | Defence prep (g): key decisions + responses to delay, cost, scope change | 2 | PM | T49 | **Yes** |  |
+|  |  | T51 | CLOSE | Defence prep (g): key decisions + responses to delay, cost, scope change | 2 | PM | T49 | - |  |
 |  |  | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; close logs | 1 | PM | T50 | **Yes** | **M8** |
 
 ### 4.1 Critical path
-T01 → T03 → T04 → T06 → T07 → T08 → T11 → T14 → T16 → T17 → T18 → T21 → T22 → T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52
+T01 → T03 → T04 → T06 → T07 → T08 / T10 → T11 → T14 → T16 → T17 → T18 → T21 → T22 → T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52
 
-**Float** (can slip about a day without moving 27 Nov): T02, T05, T10, T13, T19, T24, T28, T29, T33, T37, T42.
+**Float** (can slip about a day without moving 27 Nov): T02, T05, T13, T19, T24, T28, T29, T33, T37, T42.
+**Baseline v1.1 (CR-02, D-19):** the CP column now matches the computed float in `docs/network/cpm-table.md` (critical path 53 h). T10 joins the critical path in parallel with T08 (both feed T11 with zero float). These have float and lost their CP flag: T09 (0.5 h), T12 (0.5 h), T15 (7 h), T20 (2 h), T26, T30 and T31 (21.5 h each), T39 (7.5 h), T41 (1.5 h), T47 (1 h) and T51 (1 h). Progress updates T26 and T39 keep their milestone dates (M4, M6) because they are communication commitments, not because of float.
 T34/T35 are the **change window**: management reserve held for an approved change. If no change is approved,
 they absorb slippage or are released.
 
@@ -281,9 +282,11 @@ they absorb slippage or are released.
 |---|---|
 | Work packages (excl. reserve) | 90.5 |
 | Recurring control tasks (28 × 0.25 h) | 7 |
-| **Effort baseline (BAC)** | **97.5** |
-| Management reserve: change window T34–T35 | 6 |
-| Total scheduled | 103.5 |
+| Effort baseline v1.0 (BAC) | 97.5 |
+| Approved changes CR-02 to CR-05 (T53–T56, v1.1) | 8 |
+| **Effort baseline v1.1 (BAC)** | **105.5** |
+| Management reserve: change window T34–T35 (committed to the recovery plan, D-13) | 6 |
+| Total scheduled | 111.5 |
 
 ### 4.3 Recovery plan and working calendar (D-13, D-14; 14 Nov 2026)
 **Working calendar.** The student does not work on Sundays (15 and 22 Nov; D-14). The baseline above uses 14 working days,
@@ -316,6 +319,18 @@ about 73.5 h of tasks from Mon 16 Nov over 9 working days (~8.7 h/day). The stud
 (UI polish) first, through the change log, if SPI < 0.9 at progress update #1. The student then re-issues the schedule
 as baseline v1.1.
 
+### 4.4 Baseline v1.1 additions (T31, Sat 21 Nov 2026; D-19)
+The lecturer's reply of 20 Nov 08:32 approved CR-02 to CR-05 (D-19). The approved work is added as four tasks. Their hours were never in the v1.0 BAC, so the BAC rises by 8 h; the 6 h reserve stays with the recovery plan (D-13), and issue I-04 records that no reserve funds these changes.
+
+| Day | Date | ID | Phase | Task | Est (h) | Owner | Depends on | CP | Milestone |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | Mon 16 Nov | T53 | CHANGE | CR-02: network diagram and CPM table (built 16 Nov, before the decision) | 0.5 | PM | T11 | - |  |
+| 5 | Tue 17 Nov | T54 | CHANGE | CR-03: course units, lecturer–unit and student–unit links (built 17 Nov, before the decision) | 3 | Dev | T18 | - |  |
+| 9 | Sat 21 Nov | T55 | CHANGE | CR-04: lecturers add and join course units (in change window T34) | 1.5 | Dev | T31, T54 | - |  |
+|  |  | T56 | CHANGE | CR-05: sign-in / sign-up landing page; registration number decides the role, checked against a pre-loaded list (T34–T35) | 3 | Dev | T55 | - |  |
+
+T55 and T56 have float: they must finish before the system test (T36, Mon 23 Nov), which regression-tests them. Verification (process step 5) is part of each estimate and is repeated in T36.
+
 ---
 
 ## 5. Milestones
@@ -326,7 +341,7 @@ as baseline v1.1.
 | M2 | Online assessment flow works | Tue 17 Nov | Lecturer builds an assessment; student submits before deadline | Forecast Wed 18 Nov (D-13) |
 | M3 | Auto-marking end to end | Wed 18 Nov | Guide → automatic marks → results, override, CSV | Forecast Thu 19 Nov (D-13) |
 | M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | **Actual Thu 19 Nov**, sent 14:40 |
-| M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | Forecast Sat 21 Nov (D-13) |
+| M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | **Actual Sat 21 Nov** (D-13, D-19): CR-02 to CR-05 approved; baseline v1.1 issued |
 | M6 | Progress update #2 sent | Tue 24 Nov | As M4, plus system-test result | Forecast Tue 24 Nov |
 | M7 | UAT passed & deliverables accepted | Wed 25 Nov | UAT scripts pass; lecturer signs acceptance; handover record done | Forecast Wed 25 Nov |
 | M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed | Forecast Fri 27 Nov |
@@ -483,10 +498,10 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 | CR ID | Date raised | Raised by | Description | Impact (scope / schedule / cost / risk / quality) | Decision | Decided by / date | Baseline | Implemented | Verified | Closed |
 |---|---|---|---|---|---|---|---|---|---|---|
 | CR-01 | 14 Nov | Student (PM) | Mon–Sat working calendar (Sabbath); end date 25 → 27 Nov (14 working days), before the 2 Dec submission deadline | Scope none; schedule +2 calendar days; cost 0 h / UGX 0; risk R13; quality none | **Approved** (PM's reading of the lecturer's email of 16 Nov 08:10, D-16; to be confirmed 19 Nov) | Lecturer, 16 Nov | v1.0 stands; no v1.1 | | | |
-| CR-02 | 16 Nov | Student (PM) | Network diagram (activity on node, CPM values) of the baseline for the report; built before it was logged (R09) | Scope: one PM artefact, product none; schedule none; cost 0.5 h / UGX 0; risk R09; quality: CPM check, 12 CP flags in section 4 differ from computed float | *Approved* | Lecturer (progress update #1, 20 Nov) | - | 16 Nov | | |
-| CR-03 | 17 Nov | Student (PM) | Course units: lecturer picks the unit they set for; many-to-many lecturers and units; student dashboard by unit, with the lecturer's name on each assessment; built before it was logged (R09) | Scope: new unit entity and screens (reverses A-04, DM-2); schedule none; cost est. 3 h / UGX 0 (outside BAC); risk R09; quality: tests rewritten | *Approved* | Lecturer (progress update #1, 20 Nov) | - | 17 Nov | | |
-| CR-04 | 17 Nov | Student (PM) | Lecturers add a course unit and join an existing one (completes CR-03) | Scope: two forms and checks; schedule none yet; cost est. 1.5 h / UGX 0 (outside BAC); risk: joining needs no approval; quality: tests | *Approved* | Lecturer (progress update #1, 20 Nov) | - | Not built | | |
-| CR-05 | 17 Nov | Student (PM) | Sign in / sign up landing page; the registration number decides student or lecturer (reverses A-01, changes US-01) | Scope: sign-up flow and role rule; schedule none yet; cost est. 3 h / UGX 0 (outside BAC); risk: access control (R07), role claimed at sign-up; quality: tests | *Approved* | Lecturer (progress update #1, 20 Nov) | - | Not built | | |
+| CR-02 | 16 Nov | Student (PM) | Network diagram (activity on node, CPM values) of the baseline for the report; built before it was logged (R09) | Scope: one PM artefact, product none; schedule none; cost 0.5 h / UGX 0; risk R09; quality: CPM check, 12 CP flags in section 4 differ from computed float | **Approved**: option (a) use it in the report; CP column corrected (PM's reading of his reply to progress update #1, D-19) | Lecturer, 20 Nov 08:32 | v1.1 (T53) | 16 Nov | | |
+| CR-03 | 17 Nov | Student (PM) | Course units: lecturer picks the unit they set for; many-to-many lecturers and units; student dashboard by unit, with the lecturer's name on each assessment; built before it was logged (R09) | Scope: new unit entity and screens (reverses A-04, DM-2); schedule none; cost est. 3 h / UGX 0 (outside BAC); risk R09; quality: tests rewritten | **Approved**: option (a) keep it (PM's reading of his reply to progress update #1, D-19) | Lecturer, 20 Nov 08:32 | v1.1 (T54) | 17 Nov | | |
+| CR-04 | 17 Nov | Student (PM) | Lecturers add a course unit and join an existing one (completes CR-03) | Scope: two forms and checks; schedule none yet; cost est. 1.5 h / UGX 0 (outside BAC); risk: joining needs no approval; quality: tests | **Approved**: option (a) add and join (PM's reading of his reply to progress update #1, D-19) | Lecturer, 20 Nov 08:32 | v1.1 (T55) | Not built | | |
+| CR-05 | 17 Nov | Student (PM) | Sign in / sign up landing page; the registration number decides student or lecturer (reverses A-01, changes US-01) | Scope: sign-up flow and role rule; schedule none yet; cost est. 3 h / UGX 0 (outside BAC); risk: access control (R07), role claimed at sign-up; quality: tests | **Approved**: option (c) pre-loaded list of registration numbers (PM's reading of his reply to progress update #1, D-19) | Lecturer, 20 Nov 08:32 | v1.1 (T56) | Not built | | |
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
@@ -501,6 +516,8 @@ pre-assessment below then starts the impact analysis:
 | C | B + OCR scanning of handwriting | 40–60 h | Not feasible in 14 working days |
 
 ### 10.4 If no real change occurs (decided on Mon 23 Nov, T37)
+*Not needed: real changes CR-02 to CR-05 were approved (D-19, 21 Nov), so T37 is released.*
+
 The student writes a change analysis headed **"HYPOTHETICAL CHANGE: this did not happen"**, using section 10.3 option B as the scenario.
 It shows the full process steps 1–6 as *what would be done*, with impact numbers, but no fake dates, approvals or
 signatures. The student then either uses the reserve hours (T34–T35) for slippage or releases them, and the progress update says
@@ -705,3 +722,4 @@ explain the trade-off; (5) say who decides and how it is recorded and communicat
 | 0.96 | 13 Nov 2026 | Renamed to script'd (repo `script-d`); spreadsheet files renamed (D-10) |
 | 0.97 | 14 Nov 2026 | Requirements (T06); WBS, schedule, budget, comms and quality reviewed (T07–T10); recovery plan section 4.3 (D-13) |
 | **1.0** | **14 Nov 2026** | **Baseline (M1) frozen (T11)** on a Mon–Sat calendar ending Fri 27 Nov (D-14, CR-01 pending); first frozen earlier the same day on the 12–25 Nov calendar, then re-frozen before it was sent; sent to lecturer Sat 14 Nov 19:16 by email with the plan PDF and both spreadsheets (`evidence/2026-11-14/2026-11-14_baseline_email-to-lecturer-redacted.pdf`) |
+| **1.1** | **21 Nov 2026** | **Baseline v1.1 (T31, M5; D-19):** CR-02 to CR-05 approved by the lecturer's reply of 20 Nov 08:32 to progress update #1; added as T53–T56 (section 4.4, +8 h, BAC 97.5 → 105.5 h); CP column and section 4.1 corrected from the CPM table (CR-02); M5 recorded; T37 released. Risk review 21 Nov: R04 occurred, R07 raised (I-04) |
