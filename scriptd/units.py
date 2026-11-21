@@ -4,6 +4,7 @@ A lecturer may teach several units and a unit may have several lecturers; a stud
 lecturer page except the home page works on the chosen unit (g.unit); the choice is kept in the session and checked
 against the units the lecturer teaches on every request.
 """
+import sqlalchemy as sa
 from flask import abort, flash, g, redirect, render_template, request, session, url_for
 from sqlalchemy.exc import IntegrityError
 from flask_login import current_user
@@ -15,7 +16,8 @@ from .views import lecturer, student
 from .marking import mark_answer
 
 SESSION_KEY = "unit_id"
-NO_UNIT_NEEDED = {"lecturer.home", "lecturer.choose_unit"}
+NO_UNIT_NEEDED = {"lecturer.home", "lecturer.choose_unit", "lecturer.add_unit", "lecturer.join_unit"}
+CODE_MAX, NAME_MAX = 20, 100
 
 
 def taught_units() -> list[CourseUnit]:
@@ -42,9 +44,70 @@ def require_unit():
         return redirect(url_for("lecturer.home"))
 
 
+def joinable_units() -> list[CourseUnit]:
+    """Units the signed-in lecturer does not teach yet (CR-04)."""
+    taught = {u.id for u in g.units}
+    return [u for u in db.session.query(CourseUnit).order_by(CourseUnit.code) if u.id not in taught]
+
+
+def render_home(status=200, **forms):
+    return render_template("lecturer/home.html", units=g.units, unit=g.unit, joinable=joinable_units(),
+                           **forms), status
+
+
 @lecturer.get("/", endpoint="home")
 def lecturer_home():
-    return render_template("lecturer/home.html", units=g.units, unit=g.unit)
+    return render_home()
+
+
+@lecturer.post("/units/add")
+def add_unit():
+    """CR-04 (1): add a course unit; the creator teaches it. Checked here, not only in the browser."""
+    code = request.form.get("code", "").strip()
+    name = " ".join(request.form.get("name", "").split())
+    errors = {}
+    if not code:
+        errors["code"] = "Enter the course unit code."
+    elif len(code) > CODE_MAX:
+        errors["code"] = f"The code can be at most {CODE_MAX} characters."
+    elif db.session.query(CourseUnit.id).filter(sa.func.lower(CourseUnit.code) == code.lower()).first():
+        errors["code"] = "A course unit with that code already exists."
+    if not name:
+        errors["name"] = "Enter the course unit name."
+    elif len(name) > NAME_MAX:
+        errors["name"] = f"The name can be at most {NAME_MAX} characters."
+    if errors:
+        return render_home(400, add_values={"code": code, "name": name}, add_errors=errors)
+    unit = CourseUnit(code=code, name=name, lecturers=[current_user])
+    db.session.add(unit)
+    try:
+        db.session.commit()
+    except IntegrityError:  # two lecturers adding the same code at once
+        db.session.rollback()
+        return render_home(400, add_values={"code": code, "name": name},
+                           add_errors={"code": "A course unit with that code already exists."})
+    flash(f"Added {unit.code} {unit.name}. You teach it now.")
+    return redirect(url_for("lecturer.home"))
+
+
+@lecturer.post("/units/join")
+def join_unit():
+    """CR-04 (2): add the signed-in lecturer to an existing unit. No approval from its other lecturers (known
+    limitation, change log CR-04)."""
+    raw = request.form.get("unit_id", "")
+    unit = db.session.get(CourseUnit, int(raw)) if raw.isdigit() and int(raw) < 2**31 else None
+    if unit is None:
+        return render_home(400, join_error="Choose a course unit from the list.")
+    if unit.id in {u.id for u in g.units}:
+        return render_home(400, join_error=f"You already teach {unit.code}.")
+    unit.lecturers.append(current_user)
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        return render_home(400, join_error=f"You already teach {unit.code}.")
+    flash(f"You now teach {unit.code} {unit.name}.")
+    return redirect(url_for("lecturer.home"))
 
 
 @lecturer.post("/unit")
