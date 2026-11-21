@@ -71,12 +71,16 @@ def _register_errors(app: Flask) -> None:
         400: ("That request could not be read", None),
         403: ("This page is not yours to open", "It belongs to another role."),
         404: ("No such page", "The address may be mistyped."),
+        405: ("That action is not allowed here", "This address does not accept that kind of request. Use the links and buttons on the page."),
+        413: ("That request was too large", "Send less data and try again."),
+        500: ("Something went wrong on our side", "The problem has been noted. Go back and try again in a moment."),
     }
 
     def handler(error):
-        title, default = messages[error.code]
-        detail = error.description if error.code == 400 else default
-        return render_template("error.html", title=title, detail=detail, code=error.code), error.code
+        code = getattr(error, "code", None) or 500
+        title, default = messages[code]
+        detail = error.description if code == 400 else default
+        return render_template("error.html", title=title, detail=detail, code=code), code
 
     for code in messages:
         app.register_error_handler(code, handler)

@@ -1,38 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Home · script'd<h2>Add a course unit</h2>
-<form method="post" action="{{ url_for('lecturer.add_unit') }}" novalidate>
-  {{ csrf_field() }}
-  <div class="field">
-    <label for="code">Code</label>
-    <input class="blank" id="code" name="code" maxlength="40" value="{{ (add_values or {}).get('code', '') }}" required>
-  </div>
-  {% if add_errors and add_errors.code %}<p class="note-red" role="alert">{{ add_errors.code }}</p>{% endif %}
-  <div class="field">
-    <label for="name">Name</label>
-    <input class="blank" id="name" name="name" maxlength="200" value="{{ (add_values or {}).get('name', '') }}" required>
-  </div>
-  {% if add_errors and add_errors.name %}<p class="note-red" role="alert">{{ add_errors.name }}</p>{% endif %}
-  <p><button type="submit" class="stamp">Add unit</button></p>
-</form>
-<h2>Join a course unit</h2>
-{% if joinable %}
-<form method="post" action="{{ url_for('lecturer.join_unit') }}" novalidate>
-  {{ csrf_field() }}
-  <div class="field">
-    <label for="join_unit_id">Course unit</label>
-    <select class="blank" id="join_unit_id" name="unit_id" required>
-      <option value="">Choose one</option>
-      {% for u in joinable %}<option value="{{ u.id }}">{{ u.code }} · {{ u.name }}</option>{% endfor %}
-    </select>
-  </div>
-  {% if join_error %}<p class="note-red" role="alert">{{ join_error }}</p>{% endif %}
-  <p><button type="submit" class="stamp">Join unit</button></p>
-</form>
-{% else %}
-{% if join_error %}<p class="note-red" role="alert">{{ join_error }}</p>{% endif %}
-<p class="pencil">There is no other course unit to join.</p>
-{% endif %}
-{% endblock %}
+{% block title %}Lecturer home · script'd{% endblock %}
 {% block content %}
 <h1>Welcome, {{ current_user.display_name }}</h1>
 {% for kind, message in get_flashed_messages(with_categories=true) %}

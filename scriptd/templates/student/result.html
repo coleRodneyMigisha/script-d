@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}My result · script'd{% endblock %}
+{% block title %}My result · {{ submission.assessment.title }} · script'd{% endblock %}
 {% block content %}
 {% set a = submission.assessment %}
 <h1>{{ a.title }}</h1>
@@ -13,7 +13,7 @@
 <section>
   <h2>{{ loop.index }}. {{ row.question.body }}</h2>
   <p>Your answer: <span class="hand">{{ row.response if row.response else '(no answer)' }}</span>
-    {% if ans.final_marks == row.question.marks %}✓{% else %}✗{% endif %}
+    {% if ans.final_marks == row.question.marks %}<span class="tick" aria-hidden="true">✓</span> <span class="small">(correct)</span>{% else %}<span class="cross" aria-hidden="true">✗</span> <span class="small">(not fully correct)</span>{% endif %}
     · {{ ans.final_marks }}/{{ row.question.marks }}</p>
   {% if ans.final_marks != row.question.marks %}
   <p>Correct answer: <span class="hand">{{ row.correct }}</span></p>

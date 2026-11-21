@@ -44,7 +44,7 @@
       <label for="correct-answer-{{ entry.id }}">Correct answer</label>
 
       {% if question.type == "mcq" %}
-      <select id="correct-answer-{{ entry.id }}" name="correct_answer">
+      <select class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer">
         {% for option in question.options %}
         <option value="{{ option.id }}"
           {% if entry.correct_answer == option.id|string %}selected{% endif %}>
@@ -54,7 +54,7 @@
       </select>
 
       {% elif question.type == "true_false" %}
-      <select id="correct-answer-{{ entry.id }}" name="correct_answer">
+      <select class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer">
         <option value="true"
           {% if entry.correct_answer == "true" %}selected{% endif %}>
           True
@@ -67,6 +67,7 @@
 
       {% else %}
       <input
+        class="blank"
         id="correct-answer-{{ entry.id }}"
         name="correct_answer"
         value="{{ entry.correct_answer }}"
@@ -77,6 +78,7 @@
     <div class="field">
       <label for="tolerance-{{ entry.id }}">Tolerance</label>
       <input
+        class="blank short"
         id="tolerance-{{ entry.id }}"
         name="tolerance"
         value="{{ entry.tolerance or '' }}"
@@ -86,6 +88,7 @@
     <div class="field">
       <label for="marks-{{ entry.id }}">Marks</label>
       <input
+        class="blank short"
         id="marks-{{ entry.id }}"
         name="marks"
         type="number"

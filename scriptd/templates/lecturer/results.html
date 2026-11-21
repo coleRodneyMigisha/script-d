@@ -1,21 +1,22 @@
 {% extends "base.html" %}
-{% block title %}Results · script'd{% endblock %}
+{% block title %}Results · {{ assessment.title }} · script'd{% endblock %}
 {% block content %}
 <h1>Results: {{ assessment.title }}</h1>
-<p>
+<div class="toolbar">
   <a class="stamp" href="{{ url_for('lecturer.results_csv', assessment_id=assessment.id) }}">Export CSV</a>
   {% if assessment.results_released %}
   <span class="note-red small">Released to students</span>
   {% else %}
-  <form method="post" action="{{ url_for('lecturer.release', assessment_id=assessment.id) }}">
+  <form class="inline" method="post" action="{{ url_for('lecturer.release', assessment_id=assessment.id) }}">
     {{ csrf_field() }}
     <button type="submit" class="stamp red"
             onclick="return confirm('Release results? Students will see their marks and the correct answers. This cannot be undone.')">Release to students</button>
   </form>
   {% endif %}
-</p>
+</div>
 <table>
-  <tr><th>Student</th><th>Submitted</th><th>Score</th><th>%</th><th></th></tr>
+  <caption class="sr">Submissions</caption>
+  <tr><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Score</th><th scope="col">%</th><th scope="col"><span class="sr">Actions</span></th></tr>
   {% for row in rows %}
   {% set s = row.submission %}
   <tr>
@@ -33,13 +34,14 @@
 <h2>Question performance</h2>
 
 <table>
+  <caption class="sr">Performance by question</caption>
   <thead>
     <tr>
-      <th>Question</th>
-      <th>Topic</th>
-      <th>Responses</th>
-      <th>Average marks</th>
-      <th>Average percentage</th>
+      <th scope="col">Question</th>
+      <th scope="col">Topic</th>
+      <th scope="col">Responses</th>
+      <th scope="col">Average marks</th>
+      <th scope="col">Average percentage</th>
     </tr>
   </thead>
 
@@ -78,11 +80,12 @@
 <h2>Topic performance</h2>
 
 <table>
+  <caption class="sr">Performance by topic</caption>
   <thead>
     <tr>
-      <th>Topic</th>
-      <th>Questions</th>
-      <th>Average percentage</th>
+      <th scope="col">Topic</th>
+      <th scope="col">Questions</th>
+      <th scope="col">Average percentage</th>
     </tr>
   </thead>
 

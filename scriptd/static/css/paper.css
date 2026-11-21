@@ -189,3 +189,54 @@ td a { color: inherit; text-decoration-color: var(--ink-soft); }
 .unit-choice { margin: 0 0 var(--line); }
 .unit-choice .link, .unit-choice .note-red { margin-left: 12px; }
 p.assessment { margin-bottom: var(--line); }
+
+/* ---- T33: accessibility and polish ---- */
+/* text that is only for screen readers (table captions, "correct"/"actions" labels) */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+caption.sr { position: absolute; }
+/* skip link: off screen until it gets keyboard focus */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 10; background: var(--sticky); color: var(--ink); border: 2px solid var(--ink);
+        padding: 4px 12px; font-size: 20px; line-height: 24px; text-decoration: underline; }
+.skip:focus { top: 8px; }
+main:focus { outline: none; }
+/* pencil grey was 3.1:1 on the paper; this darker grey is 5.5:1 and still reads as lighter than the ink */
+.pencil { color: #5F6672; }
+/* visible keyboard focus everywhere (2.4.7): dashed ink ring, plus a paper-coloured halo so it shows on the rules */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px dashed var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+input.blank:focus, select.blank:focus { outline: 3px dashed var(--ink); outline-offset: 2px; border-bottom: 2px solid var(--ink); }
+.tabs a:focus-visible { outline-offset: -3px; box-shadow: none; }
+/* links read as links without relying on colour: always underlined, tabs excepted (they are in a nav and the current one is bold) */
+a { color: var(--ink); text-decoration-color: var(--ink-soft); text-underline-offset: 3px; }
+a.stamp, .tabs a, .head a { text-decoration: none; }
+/* the label tag stands in for a <label> over a group of radios */
+.field .lbl { min-width: 170px; }
+.cols .field .lbl { min-width: 80px; }
+.stamp { opacity: 1; }
+.stamp.red { color: #A83225; border-color: #A83225; }  /* 6.4:1; the old red pen was 5.2:1 */
+a.stamp { text-decoration: none; }
+a.stamp:hover, button.stamp:hover { background: var(--sticky); }
+.toolbar { margin-bottom: var(--line); }
+.toolbar form { display: inline; }
+/* flash messages and errors carry a text prefix of their own, but also a left bar so they stand out from the notes */
+.note-red[role="alert"] { border-left: 3px solid var(--red-pen); padding-left: 8px; }
+/* form controls on the student, guide and script pages */
+fieldset { border: 0; border-bottom: 1.5px dotted var(--ink-soft); margin: 0 0 var(--line); padding: 0; min-width: 0; }
+legend { font-weight: 700; color: var(--ink); padding: 0; margin-bottom: 0; }
+input.blank:disabled { opacity: .6; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 720px) {
+  .sheet { overflow-wrap: break-word; }
+  table { min-width: 0; }
+  th, td { min-width: 6em; }
+  td.hand { min-width: 12em; }
+  .field { flex-wrap: wrap; height: auto; min-height: var(--line); }
+  .field .lbl { min-width: 90px; }
+  .narrow { width: 100%; }
+  .field select.blank, .field input.blank { max-width: 100%; min-width: 0; }
+  .field select.blank { flex: 1 1 140px; }
+  table { display: block; overflow-x: auto; }  /* wide tables scroll inside the sheet, not the page */
+  .topic .actions { white-space: normal; }
+  .stamp { margin-bottom: 4px; }
+}
+table { position: relative; }  /* contains the screen-reader-only text inside the scroll area */

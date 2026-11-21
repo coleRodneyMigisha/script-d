@@ -1,25 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Sign in · script'd{% endblock %}
 {% block content %}
-<div class="centre">
+<header class="centre">
   <img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd" class="wordmark">
   <p class="pencil">Set it. Write it. Marked in seconds.</p>
-</div>
+</header>
+<h1 class="centre">Sign in</h1>
 <form method="post" class="narrow" novalidate>
   {{ csrf_field() }}
   {% for message in get_flashed_messages() %}<p class="pencil" role="status">{{ message }}</p>{% endfor %}
   <div class="field">
     <label for="username">Username</label>
     <input class="blank" id="username" name="username" value="{{ username }}" autocomplete="username"
-           autocapitalize="none" spellcheck="false" required {% if not username %}autofocus{% endif %}>
+           autocapitalize="none" spellcheck="false" required{% if error %} aria-describedby="login-error"{% endif %} {% if not username %}autofocus{% endif %}>
   </div>
   <div class="field">
     <label for="password">Password</label>
-    <input class="blank" id="password" name="password" type="password" autocomplete="current-password" required
+    <input class="blank" id="password" name="password" type="password" autocomplete="current-password" required{% if error %} aria-describedby="login-error"{% endif %}
            {% if username %}autofocus{% endif %}>
   </div>
-  {% if error %}<p class="note-red" role="alert">{{ error }}</p>{% endif %}
+  {% if error %}<p class="note-red" id="login-error" role="alert">{{ error }}</p>{% endif %}
   <p><button type="submit" class="stamp">Sign in</button></p>
 </form>
-<p class="centre pencil">New here? <a class="link" href="{{ url_for('auth.signup') }}">Sign up</a> with your registration number.</p>
+<p class="centre">New here? <a class="link" href="{{ url_for('auth.signup') }}">Sign up</a> with your registration number.</p>
 {% endblock %}

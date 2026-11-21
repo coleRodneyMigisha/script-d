@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/paper.css') }}">
 </head>
 <body>
-  <main class="sheet">
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="sheet">
     {% if current_user.is_authenticated %}
     <header class="head">
       <a href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd home"></a>
@@ -18,7 +19,7 @@
         <button type="submit" class="link">sign out</button>
       </form>
     </header>
-    <nav class="tabs" aria-label="Pages">
+    <nav class="tabs" aria-label="Main">
       {% for endpoint, label in tabs %}
       {% set url = url_for(endpoint) %}
       <a href="{{ url }}"{% if request.path == url or (not loop.first and request.path.startswith(url)) %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
@@ -28,7 +29,9 @@
     <p class="small unit-line">Setting for <b>{{ unit.code }} · {{ unit.name }}</b>{% if units|length > 1 %} · <a class="link small" href="{{ url_for('lecturer.home') }}">change</a>{% endif %}</p>
     {% endif %}
     {% endif %}
+    <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
-  </main>
+    </main>
+  </div>
 </body>
 </html>

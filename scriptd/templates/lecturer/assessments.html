@@ -7,7 +7,8 @@
 {% endfor %}
 <p><a class="link" href="{{ url_for('lecturer.new_assessment') }}">+ new assessment</a></p>
 <table>
-  <tr><th>Title</th><th>Set by</th><th>Type</th><th>Opens</th><th>Deadline</th><th>Marks</th><th>Status</th><th></th></tr>
+  <caption class="sr">Assessments for this course unit</caption>
+  <tr><th scope="col">Title</th><th scope="col">Set by</th><th scope="col">Type</th><th scope="col">Opens</th><th scope="col">Deadline</th><th scope="col">Marks</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr>
   {% for a in rows %}
   <tr>
     <td class="hand"><a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a></td>

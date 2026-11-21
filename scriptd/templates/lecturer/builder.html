@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set locked = assessment and (assessment.status == 'published' or assessment.created_by != current_user.id) %}
-{% block title %}{{ 'New assessment' if not assessment else assessment.title }} · script'd{% endblock %}
+{% block title %}{{ 'New assessment' if not assessment else 'Assessment setup · ' ~ assessment.title }} · script'd{% endblock %}
 {% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
 {% block content %}
 {% if locked %}
@@ -9,7 +9,8 @@
 <p>{{ type_labels[assessment.type] }} · set by {{ assessment.author.display_name }} · opens {{ assessment.opens_at|eat }} · deadline {{ assessment.deadline|eat }} (East Africa Time)</p>
 <p class="small">Topics: {% for t in assessment.topics %}W{{ t.week }} {{ t.title }}{{ '; ' if not loop.last }}{% endfor %}</p>
 <table>
-  <tr><th>Question</th><th>Type</th><th>Marks</th></tr>
+  <caption class="sr">Questions in this assessment</caption>
+  <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Marks</th></tr>
   {% for q in assessment.questions %}
   <tr><td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
   {% endfor %}
@@ -21,7 +22,7 @@
 <form method="post" novalidate id="builder"
       action="{{ url_for('lecturer.update_assessment', assessment_id=assessment.id) if assessment else url_for('lecturer.create_assessment') }}">
   {{ csrf_field() }}
-  <div class="field"><label>Type</label>
+  <div class="field" role="group" aria-labelledby="type-lbl"><span class="lbl" id="type-lbl">Type</span>
     <div>{% for key, label in type_labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div></div>
   {{ err('type') }}
   <div class="field"><label for="title">Title</label>
@@ -41,7 +42,8 @@
 
   <h2>2. Pick questions from those topics</h2>
   <table>
-    <tr><th></th><th>Question</th><th>Type</th><th>Marks</th></tr>
+  <caption class="sr">Questions you can include</caption>
+    <tr><th scope="col"><span class="sr">Actions</span></th><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Marks</th></tr>
     {% for q in offered %}
     <tr><td><input type="checkbox" name="questions" value="{{ q.id }}" data-marks="{{ q.marks }}" aria-label="Include: {{ q.body }}"{% if q.id|string in values.questions %} checked{% endif %}></td>
       <td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>

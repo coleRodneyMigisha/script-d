@@ -35,13 +35,13 @@
           {% for w in weeks %}<option value="{{ w }}"{% if values.week == w|string %} selected{% endif %}>{{ w }}</option>{% endfor %}
         </select>
       </div>
-      {% if errors.week %}<p class="note-red small" id="week-error">{{ errors.week }}</p>{% endif %}
+      {% if errors.week %}<p class="note-red small" id="week-error" role="alert">{{ errors.week }}</p>{% endif %}
       <div class="field">
         <label for="title">Topic</label>
         <input class="blank" id="title" name="title" value="{{ values.title }}" maxlength="{{ title_max + 50 }}"
                {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
       </div>
-      {% if errors.title %}<p class="note-red small" id="title-error">{{ errors.title }}</p>{% endif %}
+      {% if errors.title %}<p class="note-red small" id="title-error" role="alert">{{ errors.title }}</p>{% endif %}
       <p><button type="submit" class="stamp">{{ 'Save topic' if editing else 'Add topic' }}</button>
         {% if editing %}<a class="link" href="{{ url_for('lecturer.topics') }}">cancel</a>{% endif %}</p>
     </form>

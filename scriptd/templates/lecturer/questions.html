@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Questions · script'd{% endblock %}
-{% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
 {% block content %}
 <h1>Question bank</h1>
 {% for kind, message in get_flashed_messages(with_categories=true) %}
@@ -21,7 +21,8 @@
   {% if topic_filter or type_filter %}<a class="link small" href="{{ url_for('lecturer.questions') }}">clear</a>{% endif %}
 </form>
 <table>
-  <tr><th>Question</th><th>Type</th><th>Topic</th><th>Marks</th></tr>
+  <caption class="sr">Questions in the bank</caption>
+  <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Topic</th><th scope="col">Marks</th></tr>
   {% for q in questions %}
   <tr><td class="hand">{{ q.body }}</td>
     <td class="nowrap">{% if q.type == 'numeric' %}Numeric ± {{ q.tolerance }}{% else %}{{ labels[q.type] }}{% endif %}</td>
@@ -34,7 +35,7 @@
 <h2>Add a question</h2>
 <form method="post" novalidate action="{{ url_for('lecturer.add_question') }}" id="qform">
   {{ csrf_field() }}
-  <div class="field"><label>Type</label>
+  <div class="field" role="group" aria-labelledby="type-lbl"><span class="lbl" id="type-lbl">Type</span>
     <div>{% for key, label in labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div>
   </div>
   {{ err('type') }}
@@ -52,7 +53,7 @@
     <p class="gap"></p>
   </div>
   <div data-for="true_false">
-    <div class="field"><label>Answer</label>
+    <div class="field" role="group" aria-labelledby="tf-lbl"><span class="lbl" id="tf-lbl">Answer</span>
       <div><label class="choice"><input type="radio" name="tf" value="true"{% if values.tf == 'true' %} checked{% endif %}> True</label>
       <label class="choice"><input type="radio" name="tf" value="false"{% if values.tf == 'false' %} checked{% endif %}> False</label></div></div>
     {{ err('tf') }}

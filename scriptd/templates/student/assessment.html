@@ -72,6 +72,7 @@
     {% elif question.type == "exact_text" %}
       <label for="q_{{ question.id }}">Answer</label>
       <input
+        class="blank"
         id="q_{{ question.id }}"
         name="q_{{ question.id }}"
         type="text"
@@ -80,6 +81,7 @@
     {% elif question.type == "numeric" %}
       <label for="q_{{ question.id }}">Answer</label>
       <input
+        class="blank"
         id="q_{{ question.id }}"
         name="q_{{ question.id }}"
         type="number"

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Marked script · script'd{% endblock %}
+{% block title %}Marked script · {{ submission.student.username }} · {{ submission.assessment.title }} · script'd{% endblock %}
 {% block content %}
 {% set a = submission.assessment %}
 <h1>{{ submission.student.username }} · {{ a.title }}</h1>
@@ -11,7 +11,7 @@
   <h2>{{ loop.index }}. {{ row.question.body }}</h2>
   <p class="small">{{ row.question.marks }} mark{{ '' if row.question.marks == 1 else 's' }}</p>
   <p>Answer: <span class="hand">{{ row.response if row.response else '(no answer)' }}</span>
-    {% if ans.auto_marks == row.question.marks %}✓{% else %}✗{% endif %}</p>
+    {% if ans.auto_marks == row.question.marks %}<span class="tick" aria-hidden="true">✓</span> <span class="small">(correct)</span>{% else %}<span class="cross" aria-hidden="true">✗</span> <span class="small">(not fully correct)</span>{% endif %}</p>
   <p>Correct answer: <span class="hand">{{ row.correct }}</span></p>
   <p>Automatic mark: {{ ans.auto_marks }}
     {% if ans.override_marks is not none %}<span class="note-red small">(override)</span>
@@ -22,12 +22,12 @@
     {{ csrf_field() }}
     <div class="field">
       <label for="marks-{{ ans.id }}">New mark (0–{{ row.question.marks }})</label>
-      <input id="marks-{{ ans.id }}" name="marks" type="number" min="0" max="{{ row.question.marks }}"
+      <input class="blank short" id="marks-{{ ans.id }}" name="marks" type="number" min="0" max="{{ row.question.marks }}"
              value="{{ form.get(ans.id, {}).get('marks', '') }}">
     </div>
     <div class="field">
       <label for="reason-{{ ans.id }}">Reason (required)</label>
-      <input id="reason-{{ ans.id }}" name="reason" maxlength="255"
+      <input class="blank" id="reason-{{ ans.id }}" name="reason" maxlength="255"
              value="{{ form.get(ans.id, {}).get('reason', '') }}">
     </div>
     <button type="submit" class="stamp red">Override</button>
