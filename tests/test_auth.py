@@ -97,7 +97,7 @@ def test_every_page_needs_sign_in_except_login(app, client, seeded):
     assert "/lecturer/" in rules and "/student/" in rules
     for rule in rules:
         r = client.get(rule)
-        if rule == "/login":
+        if rule in ("/login", "/signup"):
             assert r.status_code == 200
         else:
             assert r.status_code == 302 and r.headers["Location"].startswith("/login"), rule

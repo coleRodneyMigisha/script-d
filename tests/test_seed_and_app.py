@@ -10,7 +10,7 @@ from .conftest import SEED_DAY
 
 
 def test_seed_counts(seeded):
-    assert seeded == {"users": 22, "units": 2, "topics": 9, "questions": 21, "assessments": 4, "guides": 3}
+    assert seeded == {"users": 22, "units": 2, "registration numbers": 8, "topics": 9, "questions": 21, "assessments": 4, "guides": 3}
 
 
 def test_seed_refuses_a_database_with_data(db, seeded):

@@ -14,17 +14,34 @@ scope (PLAN.md section 1.5); new ideas go to the change log, not into this file.
 ## Roles
 - **Lecturer**: creates course content, questions, assessments and marking guides; reviews, overrides and exports results.
 - **Student**: takes assessments and sees their own results.
-- The system has no self-registration (assumption A-01); accounts are seeded with synthetic data.
+- Accounts are seeded with synthetic data, and a person can also sign up with a registration number from a pre-loaded list (CR-05; reverses assumption A-01).
 
 ## User stories
 
 ### Epic E1: Accounts & access (Must, T14–T15, objective O2/O4)
-**US-01 Log in.** As a lecturer or student, I want to log in with my username and password, so that I see only the
+**US-01 Log in** (changed by CR-05, 21 Nov)**.** As a lecturer or student, I want to log in with my username (or registration number) and password, so that I see only the
 pages for my role.
 1. A valid login takes a lecturer to the lecturer dashboard and a student to the student dashboard.
 2. An invalid login shows "Invalid username or password" and does not reveal which one was wrong.
 3. The system stores passwords hashed, never in plain text.
 4. Log out ends the session; the back button then shows the login page.
+5. (Changed by CR-05, 21 Nov.) The landing page offers Sign in and Sign up. Sign up asks for a registration number,
+   a display name, a password and its confirmation.
+6. The format of the registration number decides the role: students `S24B23/006` (intake S, J or M, two-digit year,
+   programme code, three-digit number); lecturers `STAFF/014`.
+7. Only a number on the pre-loaded list can sign up, once. A number that is not listed, already claimed, or listed
+   with a role that does not match its format is refused with one message that does not say which.
+8. The password has at least 8 characters and must match its confirmation. The number becomes the username.
+9. After sign-up the user is signed in and sent to their role's home; a student is enrolled in the units the list
+   gives for that number, and a lecturer starts with no units.
+
+**US-15 Add and join course units (CR-04, 21 Nov).** As a lecturer, I want to add a course unit or join an existing
+one, so that I can set for the units I teach.
+1. The lecturer home page has "Add a course unit" (code and name, both required, code unique ignoring case) and the
+   creator teaches the new unit.
+2. "Join a course unit" lists the units I do not teach yet; joining twice is refused. Joining needs no approval from
+   the unit's other lecturers (known limitation).
+3. A student cannot reach either form (HTTP 403); both need the CSRF token.
 
 **US-02 Role-based access.** As a lecturer, I want students blocked from lecturer pages and from other students'
 data, so that marking guides and results stay confidential (risk R07).
@@ -132,10 +149,10 @@ question types can be automated.
 ## Assumptions to confirm (raised by this task)
 | ID | Assumption | Why it matters |
 |---|---|---|
-| A-01 | Accounts are seeded; no self-registration or password reset | Keeps E1 small; registration is not in the charter |
+| A-01 | Accounts are seeded; no self-registration or password reset | **Reversed by CR-05 (21 Nov)**: sign-up with a pre-loaded registration number is now built; password reset stays out |
 | A-02 | One submission per student per assessment; no resubmission or save-draft | Simplifies E5 and marking |
 | A-03 | All-or-nothing marks per objective question (no negative marking) | Matches "rule-based marking" in the charter |
-| A-04 | A single course is enough for v1.0 (one lecturer, several students) | Multi-course support is outside the charter's scope |
+| A-04 | A single course is enough for v1.0 (one lecturer, several students) | **Reversed by CR-03 (17 Nov, approved 21 Nov)**: course units, several lecturers per unit |
 
 ## Traceability
 | Objective | Stories | Built in | Verified in |

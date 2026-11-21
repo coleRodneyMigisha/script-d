@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign up · script'd{% endblock %}
+{% block content %}
+<div class="centre">
+  <img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd" class="wordmark">
+  <p class="pencil">Sign up with the registration number your institution gave you.</p>
+</div>
+<form method="post" class="narrow" novalidate>
+  {{ csrf_field() }}
+  <div class="field">
+    <label for="reg_no">Registration number</label>
+    <input class="blank" id="reg_no" name="reg_no" value="{{ values.reg_no }}" autocomplete="username"
+           autocapitalize="characters" spellcheck="false" placeholder="S24B23/006" required autofocus>
+  </div>
+  {% if errors.reg_no %}<p class="note-red" role="alert">{{ errors.reg_no }}</p>{% endif %}
+  <div class="field">
+    <label for="display_name">Your name</label>
+    <input class="blank" id="display_name" name="display_name" value="{{ values.display_name }}" maxlength="200"
+           autocomplete="name" required>
+  </div>
+  {% if errors.display_name %}<p class="note-red" role="alert">{{ errors.display_name }}</p>{% endif %}
+  <div class="field">
+    <label for="password">Password</label>
+    <input class="blank" id="password" name="password" type="password" autocomplete="new-password" required>
+  </div>
+  {% if errors.password %}<p class="note-red" role="alert">{{ errors.password }}</p>{% endif %}
+  <div class="field">
+    <label for="confirm">Confirm password</label>
+    <input class="blank" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+  </div>
+  {% if errors.confirm %}<p class="note-red" role="alert">{{ errors.confirm }}</p>{% endif %}
+  <p><button type="submit" class="stamp">Sign up</button></p>
+</form>
+<p class="centre pencil">Already have an account? <a class="link" href="{{ url_for('auth.login') }}">Sign in</a></p>
+{% endblock %}

@@ -21,4 +21,5 @@
   {% if error %}<p class="note-red" role="alert">{{ error }}</p>{% endif %}
   <p><button type="submit" class="stamp">Sign in</button></p>
 </form>
+<p class="centre pencil">New here? <a class="link" href="{{ url_for('auth.signup') }}">Sign up</a> with your registration number.</p>
 {% endblock %}

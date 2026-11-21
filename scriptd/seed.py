@@ -13,8 +13,8 @@ from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
 from .extensions import db
-from .models import (Assessment, AssessmentQuestion, CourseUnit, MarkingGuide, Option, Question, Topic, User,
-                     build_guide, utcnow)
+from .models import (Assessment, AssessmentQuestion, CourseUnit, MarkingGuide, Option, Question, RegistrationNumber,
+                     Topic, User, build_guide, utcnow)
 
 LECTURER = ("lecturer01", "Demo Lecturer", "lecturer-demo")
 LECTURER_2 = ("lecturer02", "Second Lecturer", "lecturer-demo")
@@ -23,6 +23,17 @@ WEB_UNIT = ("CSC2205", "Web Application Development")
 WEB_STUDENTS = 10  # student01-10 also take the second unit
 STUDENT_COUNT = 20
 STUDENT_PASSWORD = "student-demo"
+# CR-05: the pre-loaded list of numbers that may sign up (synthetic; none is claimed). Students: (number, unit codes
+# they are enrolled in on sign-up). Intake S/J/M + year, programme code (B23 = BSc Computer Science), student number.
+REGISTRATION_STUDENTS = [
+    ("S24B23/006", (DB_UNIT[0], WEB_UNIT[0])),
+    ("S24B23/007", (DB_UNIT[0], WEB_UNIT[0])),
+    ("J25B21/012", (DB_UNIT[0],)),
+    ("M24B24/031", (DB_UNIT[0],)),
+    ("S25D11/003", (WEB_UNIT[0],)),
+    ("J25D11/004", (WEB_UNIT[0],)),
+]
+REGISTRATION_STAFF = ["STAFF/014", "STAFF/021"]
 EAT = timedelta(hours=3)  # East Africa Time, UTC+3 (DM-8)
 
 TOPICS = {
@@ -150,6 +161,12 @@ def seed(today: date | None = None) -> dict[str, int]:
     web = CourseUnit(code=WEB_UNIT[0], name=WEB_UNIT[1], lecturers=[lecturers[1]], students=students[:WEB_STUDENTS])
     db.session.add_all([databases, web])
 
+    by_code = {DB_UNIT[0]: databases, WEB_UNIT[0]: web}
+    db.session.add_all(
+        [RegistrationNumber(number=n, role="student", units=[by_code[c] for c in codes])
+         for n, codes in REGISTRATION_STUDENTS]
+        + [RegistrationNumber(number=n, role="lecturer") for n in REGISTRATION_STAFF])
+
     t1, q1, a1 = add_unit_content(databases, lecturers, today, TOPICS, QUESTIONS, ASSESSMENTS)
     t2, q2, a2 = add_unit_content(web, lecturers, today, WEB_TOPICS, WEB_QUESTIONS, WEB_ASSESSMENTS)
 
@@ -157,6 +174,7 @@ def seed(today: date | None = None) -> dict[str, int]:
     return {
         "users": db.session.query(User).count(),
         "units": 2,
+        "registration numbers": len(REGISTRATION_STUDENTS) + len(REGISTRATION_STAFF),
         "topics": t1 + t2,
         "questions": q1 + q2,
         "assessments": a1 + a2,
