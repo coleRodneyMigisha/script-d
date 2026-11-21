@@ -34,12 +34,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         SQLALCHEMY_DATABASE_URI=f"sqlite:///{instance / 'scriptd.sqlite'}",
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
+        MAX_CONTENT_LENGTH=1024 * 1024,  # no form here is near 1 MiB; a bigger body is refused with 413
     )
     if test_config:
         app.config.update(test_config)
     if not app.config.get("SECRET_KEY"):
         app.config["SECRET_KEY"] = _secret_key(instance)
 
+    from .scoping import BoundedIntConverter
+    app.url_map.converters["int"] = BoundedIntConverter
     db.init_app(app)
     from . import auth, models  # noqa: F401  (models: register the tables with the metadata)
     from . import assessments, questions, results, units  # noqa: F401  (add their routes to the lecturer and student blueprints)

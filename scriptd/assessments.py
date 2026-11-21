@@ -9,7 +9,7 @@ from flask import abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
-from .questions import TYPE_LABELS as QUESTION_TYPE_NAMES, parse_decimal
+from .questions import MARKS_MAX, TYPE_LABELS as QUESTION_TYPE_NAMES, parse_decimal
 from .models import (
     ASSESSMENT_TYPES,
     Assessment,
@@ -21,11 +21,12 @@ from .models import (
     utcnow, Answer, Submission,
 )
 from .marking import mark_answer
-from .scoping import in_unit
+from .scoping import in_unit, parse_uint
 from .views import lecturer
 
 EAT = timedelta(hours=3)  # DM-8: stored in UTC, typed and shown in East Africa Time
 TITLE_MAX = 150
+YEAR_MIN, YEAR_MAX = 2000, 2100  # a typed year of 0001 or 9999 would overflow the EAT conversion
 TYPE_LABELS = {"test": "Test", "assignment": "Assignment", "exam": "Exam"}
 INPUT_FORMATS = ("%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M")  # <input type="datetime-local"> and a typed fallback
 
@@ -34,9 +35,12 @@ def parse_eat(text: str) -> datetime | None:
     """A date and time typed in EAT, as naive UTC (None when it cannot be read)."""
     for fmt in INPUT_FORMATS:
         try:
-            return datetime.strptime(text.strip(), fmt) - EAT
+            parsed = datetime.strptime(text.strip(), fmt)
         except ValueError:
             continue
+        if not YEAR_MIN <= parsed.year <= YEAR_MAX:  # also keeps "+ 3 hours" inside what datetime can hold
+            return None
+        return parsed - EAT
     return None
 
 
@@ -53,7 +57,7 @@ def init_app(app) -> None:
 
 
 def int_ids(raw: list[str]) -> list[int]:
-    return sorted({int(x) for x in raw if x.isdigit()})
+    return sorted({n for n in map(parse_uint, raw) if n is not None})
 
 
 def read_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
@@ -82,6 +86,8 @@ def read_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
         errors["deadline"] = "The deadline must be after the opening time."
     if not values["topics"]:
         errors["topics"] = "Choose at least one topic."
+    if any(parse_uint(x) is None for x in form.getlist("questions")):  # a made-up id is a refusal, not a skipped box
+        errors["questions"] = "Pick questions only from the chosen topics."
     return values, errors
 
 
@@ -275,10 +281,9 @@ def correct_guide_entry(assessment_id, entry_id):
 
     errors = {}
 
-    if not marks_text.isdigit() or int(marks_text) < 1:
-        errors["marks"] = "Marks must be a whole number of at least 1."
-    else:
-        marks = int(marks_text)
+    marks = parse_uint(marks_text) or 0
+    if not 1 <= marks <= MARKS_MAX:
+        errors["marks"] = f"Marks must be a whole number from 1 to {MARKS_MAX}."
 
     if question.type == "mcq":
         valid_options = {str(option.id) for option in question.options}
@@ -300,15 +305,15 @@ def correct_guide_entry(assessment_id, entry_id):
             )
 
     elif question.type == "numeric":
-        if parse_decimal(correct_answer) is None:
+        if parse_decimal(correct_answer) is None or len(correct_answer) > 255:
             errors["correct_answer"] = (
-                "The answer must be a plain number."
+                "The answer must be a plain number of at most 255 characters."
             )
 
     if question.type == "numeric":
         if tolerance_text:
             tolerance = parse_decimal(tolerance_text)
-            if tolerance is None or tolerance < 0:
+            if tolerance is None or tolerance < 0 or len(tolerance_text) > 255:
                 errors["tolerance"] = (
                     "Tolerance must be a non-negative number."
                 )

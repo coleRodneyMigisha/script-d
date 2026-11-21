@@ -34,6 +34,7 @@ NUMBER_FORMATS = {
 FORMAT_ERROR = "Enter a registration number like S24B23/006 or STAFF/014."
 NUMBER_ERROR = "That registration number cannot be used to sign up."  # one message: not listed, claimed, or wrong role
 PASSWORD_MIN = 8
+PASSWORD_MAX = 128  # hashing a megabyte password would be a cheap way to slow the server down
 NAME_MAX = 100
 HOME = {"lecturer": "lecturer.home", "student": "student.home"}
 
@@ -98,6 +99,15 @@ def init_app(app: Flask) -> None:
         return None
 
     @app.after_request
+    def security_headers(response):
+        """Low-risk browser hardening on every response: no MIME sniffing, no framing (clickjacking), no referrer."""
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Content-Security-Policy", "frame-ancestors 'none'")
+        response.headers.setdefault("Referrer-Policy", "same-origin")
+        return response
+
+    @app.after_request
     def no_store_when_signed_in(response):
         if current_user.is_authenticated and request.endpoint != "static":
             response.headers["Cache-Control"] = "no-store"
@@ -114,7 +124,7 @@ def login():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         user = db.session.query(User).filter_by(username=username).one_or_none()
-        if user is not None and user.check_password(password):
+        if user is not None and len(password) <= PASSWORD_MAX and user.check_password(password):
             next_url = safe_next(request.args.get("next"))
             session.clear()  # drop anything from before sign-in (session fixation)
             login_user(user)
@@ -164,6 +174,8 @@ def signup():
             errors["display_name"] = f"The name can be at most {NAME_MAX} characters."
         if len(password) < PASSWORD_MIN:
             errors["password"] = f"The password must be at least {PASSWORD_MIN} characters."
+        elif len(password) > PASSWORD_MAX:
+            errors["password"] = f"The password can be at most {PASSWORD_MAX} characters."
         elif password != confirm:
             errors["confirm"] = "The two passwords do not match."
         if not errors:

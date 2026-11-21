@@ -12,6 +12,7 @@ from flask_login import current_user
 from .extensions import db
 from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
 from .questions import parse_decimal
+from .scoping import parse_uint
 from .views import lecturer, student
 from .marking import mark_answer
 
@@ -94,8 +95,8 @@ def add_unit():
 def join_unit():
     """CR-04 (2): add the signed-in lecturer to an existing unit. No approval from its other lecturers (known
     limitation, change log CR-04)."""
-    raw = request.form.get("unit_id", "")
-    unit = db.session.get(CourseUnit, int(raw)) if raw.isdigit() and int(raw) < 2**31 else None
+    unit_id = parse_uint(request.form.get("unit_id", ""))
+    unit = db.session.get(CourseUnit, unit_id) if unit_id is not None else None
     if unit is None:
         return render_home(400, join_error="Choose a course unit from the list.")
     if unit.id in {u.id for u in g.units}:
@@ -236,7 +237,7 @@ def submit_assessment(assessment_id):
                 abort(400, description=f"Answer {question.id} is not a valid option.")
 
         elif question.type == "true_false" and response:
-            if response not in {"true", "false"}:
+            if response.casefold() not in {"true", "false"}:  # any case, as the marking engine reads it (D-17)
                 abort(400, description=f"Answer {question.id} must be true or false.")
 
         elif question.type == "numeric" and response:

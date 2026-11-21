@@ -7,7 +7,7 @@ from flask_login import current_user
 
 from .extensions import db
 from .models import Answer, Assessment, Submission, User, utcnow
-from .scoping import in_unit
+from .scoping import in_unit, parse_uint
 from .views import lecturer, student
 
 
@@ -186,7 +186,7 @@ def override_answer(answer_id):
     reason = request.form.get("reason", "").strip()
 
     error = None
-    if not (marks_text.isascii() and marks_text.isdigit()) or int(marks_text) > top:
+    if parse_uint(marks_text) is None or parse_uint(marks_text) > top:
         error = f"Marks must be a whole number from 0 to {top}."  # also rejects "-1", "abc" and blank
     elif not reason:
         error = "Give a reason for the override."
