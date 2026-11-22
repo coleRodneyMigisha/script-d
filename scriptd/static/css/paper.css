@@ -87,6 +87,40 @@ p { margin: 0 0 var(--line); }
   line-height: calc(var(--line) - 6px); transform: rotate(-1.5deg); margin-right: 14px; opacity: .9;
 }
 .stamp.red { color: var(--red-pen); border-color: var(--red-pen); }
+
+/* stamps come alive (T33 polish): at rest they sit slightly raised off the sheet; on hover they lift and the shadow
+   spreads; on press they thump down onto the paper with a short ink pulse. Transforms and shadows only, so no line
+   moves off its rule. */
+.stamp {
+  position: relative; background-color: var(--paper); opacity: 1;
+  box-shadow: 0 1px 1px rgba(27, 42, 74, .10), 0 2px 4px rgba(27, 42, 74, .08);
+  transition: transform .18s cubic-bezier(.2, .8, .3, 1.2), box-shadow .18s ease, background-color .18s ease;
+  will-change: transform;
+}
+.stamp:hover {
+  transform: rotate(-1.5deg) translateY(-3px) scale(1.03);
+  box-shadow: 0 6px 10px rgba(27, 42, 74, .16), 0 12px 22px rgba(27, 42, 74, .12);
+}
+.stamp:active {
+  transform: rotate(-1.5deg) translateY(1px) scale(.97);
+  box-shadow: 0 0 0 rgba(27, 42, 74, 0), 0 1px 1px rgba(27, 42, 74, .12);
+  transition-duration: .06s;
+}
+.stamp::after {  /* the ink pulse left by a press */
+  content: ""; position: absolute; inset: -4px; border: 2px solid currentColor; border-radius: 6px;
+  opacity: 0; pointer-events: none;
+}
+.stamp:active::after { animation: stamp-ink .35s ease-out; }
+@keyframes stamp-ink {
+  0%   { opacity: .45; transform: scale(.92); }
+  100% { opacity: 0;   transform: scale(1.12); }
+}
+button.stamp { background-color: var(--paper); }
+@media (prefers-reduced-motion: reduce) {
+  .stamp, .stamp:hover, .stamp:active { transition: none; }
+  .stamp:hover, .stamp:active { transform: rotate(-1.5deg); }
+  .stamp:active::after { animation: none; }
+}
 .link { font-family: "Caveat", cursive; font-size: 22px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-soft); }
 
 /* tables ruled to the paper */
@@ -127,7 +161,7 @@ input.blank {
   line-height: var(--line); box-sizing: border-box; min-width: 0;
 }
 input.blank:focus { outline: none; border-bottom: 2px solid var(--ink); }
-button.stamp { background: transparent; cursor: pointer; }
+button.stamp { background-color: var(--paper); cursor: pointer; }
 button.stamp:focus-visible, button.link:focus-visible, a:focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
 button.link { background: none; border: 0; padding: 0; cursor: pointer; }
 .head a { line-height: 0; }
