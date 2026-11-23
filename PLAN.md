@@ -428,6 +428,9 @@ The student reviews the register at the start of every working day and formally 
 | 21 Nov | R06 | No change: theory exams start Mon 23 Nov | 16 (unchanged) | As 20 Nov |
 | 21 Nov | R09 | No change. CR-02 and CR-03 were built before the decision; the lecturer has now approved them, so neither has to be reverted | 9 (unchanged) | CR-04 and CR-05 are built only after the approval (step 3 kept) |
 | 21 Nov | R02 | Trigger cleared at the day's close: SPI 0.97 (PV 71.5 h, EV 69 h, baseline v1.1), above 0.9 for the first time since 13 Nov | 12 (unchanged) | Keep the critical path first on 23 Nov (T36); close I-02 if T36 starts on its baseline date |
+| 23 Nov | R06 | **Triggered**: theory exams. The SPM paper (09:00–12:00) and the AI Model Deployment paper (Tue 24 Nov, 14:00) take most of the day; project work is limited to T36 (core pass), T38 and the logs | 16 (unchanged) | Keep the Mon–Sat calendar; T36 and T38 done in the late evening, tomorrow's tasks re-planned on 24 Nov |
+| 23 Nov | R08 | **Triggered**: no push since Fri 20 Nov 00:36 (14 local commits) | 10 (unchanged) | Pushed 23 Nov, 08:10 |
+| 23 Nov | R02 | No change at the start of the day: SPI 0.97 at the close of 21 Nov. T36 (critical path) is moved from 09:00 to 00:10 because of the exam; re-check after today's status log | 12 (unchanged) | I-02 stays open: T36 did not start on its baseline date |
 
 ---
 
@@ -437,7 +440,9 @@ The student reviews the register at the start of every working day and formally 
 - [ ] Acceptance criteria met and demonstrated
 - [ ] Code committed and pushed; tests green
 - [ ] No access-control leak (guide and others' answers hidden from students)
-- [ ] Inputs validated with clear errors
+- [ ] Inputs validated with clear errors 
+
+   
 - [ ] Docs updated; task ticked in planner; hours logged; evidence saved
 
 ### 8.2 Measurable acceptance criteria
