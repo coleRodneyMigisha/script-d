@@ -338,6 +338,7 @@ def correct_guide_entry(assessment_id, entry_id):
     entry.marks = marks
     entry.guide.version += 1
     entry.guide.updated_at = utcnow()
+    remark_assessment(assessment) #Re-mark every submission against the corrected guide
 
     db.session.commit()
 
