@@ -189,6 +189,10 @@ Thirteen risks are scored for probability (P) and impact (I) on a 1–5 scale. S
 | R12 | Printing price or access differs from plan | 2 | 1 | 2 | Low | Accept: 15% contingency | Student (PM) |
 | R13 | Lecturer rejects the 27 Nov end date → two working days lost | 1 | 4 | 4 | Low | Mitigate: written decision requested; fallback plan to finish by 25 Nov | Student (PM) |
 
+Figure 1 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
+
+![Figure 1: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
+
 Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9, R06 when more than 4 h are lost in a day, and R09 when work starts without a change-log entry. Several risks have triggered and been rescored: R02 and R06 on 14 Nov after the lost day; R09 on 16 and 17 Nov, when I built CR-02 and CR-03 before logging or deciding them; R04 on 21 Nov, when the lecturer approved four changes. Section 6 reports these responses.
 
 ### 5.2 Communication plan
