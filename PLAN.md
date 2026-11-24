@@ -431,6 +431,7 @@ The student reviews the register at the start of every working day and formally 
 | 23 Nov | R06 | **Triggered**: theory exams. The SPM paper (09:00–12:00) and the AI Model Deployment paper (Tue 24 Nov, 14:00) take most of the day; project work is limited to T36 (core pass), T38 and the logs | 16 (unchanged) | Keep the Mon–Sat calendar; T36 and T38 done in the late evening, tomorrow's tasks re-planned on 24 Nov |
 | 23 Nov | R08 | **Triggered**: no push since Fri 20 Nov 00:36 (14 local commits) | 10 (unchanged) | Pushed 23 Nov, 08:10 |
 | 23 Nov | R02 | No change at the start of the day: SPI 0.97 at the close of 21 Nov. T36 (critical path) is moved from 09:00 to 00:10 because of the exam; re-check after today's status log | 12 (unchanged) | I-02 stays open: T36 did not start on its baseline date |
+| 24 Nov | R11 | Trigger check: testers confirmed = N (needed 2 by 23 Nov) | 2 (unchanged) or raised | Fallback: lecturer is a tester; UAT by screen-share if needed |
 
 ---
 
