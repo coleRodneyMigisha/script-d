@@ -39,6 +39,7 @@ You can use script'd as a **lecturer** (Part 1) or as a **student** (Part 2). Op
 3. To override one answer's marks, enter the marks (0 up to the question's maximum) and a reason. The result is flagged as overridden and the automatic mark is kept.
 4. Export the results as CSV from the results page (one row per student).
 5. Press **Release results** when you want students to see their results. Until then they see "Submitted, awaiting results".
+6. The submitted_at column in the CSV is in UTC; the pages show East Africa Time (UTC+3).
 
 ## Part 2: Students
 

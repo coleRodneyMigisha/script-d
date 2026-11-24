@@ -9,11 +9,17 @@ from .extensions import db
 from .models import Answer, Assessment, Submission, User, utcnow
 from .scoping import in_unit, parse_uint
 from .views import lecturer, student
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def half_up(value, places: int = 1) -> float:
+    """Round half-up, as docs/design.md says (Python's round() sends exact halves to the even digit)."""
+    return float(Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
 
 
 def percentage(score: int, total: int) -> float:
-    """One decimal, as the wireframes show. A total of 0 gives 0.0 instead of dividing by zero."""
-    return round(100 * score / total, 1) if total else 0.0
+    """One decimal, rounded half-up, as the wireframes show. A total of 0 gives 0.0 instead of dividing by zero."""
+    return half_up(100 * score / total, 1) if total else 0.0
 
 
 def performance_summaries(assessment, submissions):

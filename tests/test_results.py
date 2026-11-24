@@ -177,6 +177,13 @@ def test_percentage_helper_guards_a_zero_total():
     assert percentage(9, 9) == 100.0 and percentage(2, 9) == 22.2 and percentage(0, 0) == 0.0
 
 
+def test_percentage_rounds_half_up():
+    from scriptd.results import percentage
+    assert percentage(1, 16) == 6.3   # 6.25 exactly: half-up, not half-to-even
+    assert percentage(3, 16) == 18.8  # 18.75
+    assert percentage(2, 9) == 22.2
+
+
 # ---------------------------------------------------------------- US-12 release
 def test_student_sees_a_waiting_message_until_results_are_released(lec, db):
     a = quiz(db)
