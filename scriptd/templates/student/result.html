@@ -1,26 +1,61 @@
 {% extends "base.html" %}
 {% block title %}My result · {{ submission.assessment.title }} · script'd{% endblock %}
+
 {% block content %}
 {% set a = submission.assessment %}
-<h1>{{ a.title }}</h1>
+
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Assessment result</p>
+    <h1>{{ a.title }}</h1>
+  </div>
+</header>
+
 {% if not released %}
-<p class="pencil">Submitted, awaiting results</p>
-<p class="small">Submitted at {{ submission.submitted_at|eat }}.</p>
+<section class="sticky-note">
+  <h2>Submitted, awaiting results</h2>
+  <p>Your submission was received at {{ submission.submitted_at|eat }}.</p>
+</section>
+
 {% else %}
-<p class="hand">{{ submission.total_marks }} / {{ a.total_marks }} · {{ "%.1f"|format(percent) }}%</p>
+<section class="result-summary">
+  <p class="eyebrow">Your final score</p>
+  <p class="result-score">{{ submission.total_marks }} / {{ a.total_marks }}</p>
+  <p>{{ "%.1f"|format(percent) }}%</p>
+</section>
+
 {% for row in rows %}
 {% set ans = row.answer %}
-<section>
+
+<section class="panel">
   <h2>{{ loop.index }}. {{ row.question.body }}</h2>
-  <p>Your answer: <span class="hand">{{ row.response if row.response else '(no answer)' }}</span>
-    {% if ans.final_marks == row.question.marks %}<span class="tick" aria-hidden="true">✓</span> <span class="small">(correct)</span>{% else %}<span class="cross" aria-hidden="true">✗</span> <span class="small">(not fully correct)</span>{% endif %}
-    · {{ ans.final_marks }}/{{ row.question.marks }}</p>
+
+  <div class="answer-block">
+    <p>Your answer</p>
+    <p class="hand">{{ row.response if row.response else '(no answer)' }}</p>
+
+    {% if ans.final_marks == row.question.marks %}
+      <span class="badge ok">Correct</span>
+    {% else %}
+      <span class="badge warn">Not fully correct</span>
+    {% endif %}
+  </div>
+
   {% if ans.final_marks != row.question.marks %}
-  <p>Correct answer: <span class="hand">{{ row.correct }}</span></p>
+  <div class="answer-block">
+    <p>Correct answer</p>
+    <p class="hand">{{ row.correct }}</p>
+  </div>
   {% endif %}
+
+  <p><b>Marks:</b> {{ ans.final_marks }} / {{ row.question.marks }}</p>
 </section>
 {% endfor %}
+
 <p class="small">Marked automatically against the marking guide.</p>
 {% endif %}
-<p><a class="link" href="{{ url_for('student.unit_page', unit_id=a.course_unit_id) }}">back to the course unit</a></p>
+
+<a class="link" href="{{ url_for('student.unit_page', unit_id=a.course_unit_id) }}">
+  Back to the course unit
+</a>
 {% endblock %}

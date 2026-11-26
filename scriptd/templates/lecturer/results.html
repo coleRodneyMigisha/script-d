@@ -1,115 +1,145 @@
 {% extends "base.html" %}
 {% block title %}Results · {{ assessment.title }} · script'd{% endblock %}
+
 {% block content %}
-<h1>Results: {{ assessment.title }}</h1>
-<div class="toolbar">
-  <a class="stamp" href="{{ url_for('lecturer.results_csv', assessment_id=assessment.id) }}">Export CSV</a>
-  {% if assessment.results_released %}
-  <span class="note-red small">Released to students</span>
-  {% else %}
-  <form class="inline" method="post" action="{{ url_for('lecturer.release', assessment_id=assessment.id) }}">
-    {{ csrf_field() }}
-    <button type="submit" class="stamp red"
-            onclick="return confirm('Release results? Students will see their marks and the correct answers. This cannot be undone.')">Release to students</button>
-  </form>
-  {% endif %}
-</div>
-<table>
-  <caption class="sr">Submissions</caption>
-  <tr><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Score</th><th scope="col">%</th><th scope="col"><span class="sr">Actions</span></th></tr>
-  {% for row in rows %}
-  {% set s = row.submission %}
-  <tr>
-        <td class="hand">{{ s.student.username }}</td>
-        <td class="nowrap">{{ s.submitted_at|eat }}</td>
-        <td>{{ s.total_marks }} / {{ assessment.total_marks }}{% if row.overridden %} <span class="note-red small">(override)</span>{% endif %}</td>
-        <td>{{ "%.1f"|format(row.percent) }}</td>
-        <td><a class="link" href="{{ url_for('lecturer.script', submission_id=s.id) }}">open script</a></td>
-  </tr>
-  {% else %}
-  <tr><td class="pencil" colspan="5">Nobody has submitted yet.</td></tr>
-  {% endfor %}
-</table>
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Assessment report</p>
+    <h1>Results</h1>
+    <p class="helper">{{ assessment.title }}</p>
+  </div>
+</header>
 
-<h2>Question performance</h2>
+<section class="panel">
+  <div class="toolbar">
+    <a class="stamp" href="{{ url_for('lecturer.results_csv', assessment_id=assessment.id) }}">Export CSV</a>
 
-<table>
-  <caption class="sr">Performance by question</caption>
-  <thead>
-    <tr>
-      <th scope="col">Question</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Responses</th>
-      <th scope="col">Average marks</th>
-      <th scope="col">Average percentage</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    {% for row in question_rows %}
-    <tr>
-      <td>{{ row.question.body }}</td>
-      <td>{{ row.question.topic.title }}</td>
-      <td>{{ row.response_count }}</td>
-
-      <td>
-        {% if row.average_marks is not none %}
-          {{ row.average_marks }} / {{ row.question.marks }}
-        {% else %}
-          No responses
-        {% endif %}
-      </td>
-
-      <td>
-        {% if row.average_percent is not none %}
-          {{ "%.1f"|format(row.average_percent) }}%
-        {% else %}
-          —
-        {% endif %}
-      </td>
-    </tr>
+    {% if assessment.results_released %}
+      <span class="badge ok">Released to students</span>
     {% else %}
-    <tr>
-      <td colspan="5">No questions are available.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+      <form class="inline" method="post"
+            action="{{ url_for('lecturer.release', assessment_id=assessment.id) }}">
+        {{ csrf_field() }}
+        <button type="submit" class="stamp red"
+                onclick="return confirm('Release results? Students will see their marks and the correct answers. This cannot be undone.')">
+          Release to students
+        </button>
+      </form>
+    {% endif %}
+  </div>
 
+  <h2>Student submissions</h2>
 
-<h2>Topic performance</h2>
-
-<table>
-  <caption class="sr">Performance by topic</caption>
-  <thead>
-    <tr>
-      <th scope="col">Topic</th>
-      <th scope="col">Questions</th>
-      <th scope="col">Average percentage</th>
-    </tr>
-  </thead>
-
-  <tbody>
-    {% for row in topic_rows %}
-    <tr>
-      <td>{{ row.topic.title }}</td>
-      <td>{{ row.question_count }}</td>
-
-      <td>
-        {% if row.average_percent is not none %}
-          {{ "%.1f"|format(row.average_percent) }}%
+  <div class="table-wrap">
+    <table>
+      <caption class="sr">Submissions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Student</th>
+          <th scope="col">Submitted</th>
+          <th scope="col">Score</th>
+          <th scope="col">%</th>
+          <th scope="col"><span class="sr">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        {% set s = row.submission %}
+        <tr>
+          <td class="hand">{{ s.student.username }}</td>
+          <td class="nowrap">{{ s.submitted_at|eat }}</td>
+          <td>
+            {{ s.total_marks }} / {{ assessment.total_marks }}
+            {% if row.overridden %}<span class="note-red small">(override)</span>{% endif %}
+          </td>
+          <td>{{ "%.1f"|format(row.percent) }}</td>
+          <td><a class="link" href="{{ url_for('lecturer.script', submission_id=s.id) }}">Open script</a></td>
+        </tr>
         {% else %}
-          No responses
-        {% endif %}
-      </td>
-    </tr>
-    {% else %}
-    <tr>
-      <td colspan="3">No topics are available.</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+        <tr><td class="pencil" colspan="5">Nobody has submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Question performance</h2>
+
+  <div class="table-wrap">
+    <table>
+      <caption class="sr">Performance by question</caption>
+      <thead>
+        <tr>
+          <th scope="col">Question</th>
+          <th scope="col">Topic</th>
+          <th scope="col">Responses</th>
+          <th scope="col">Average marks</th>
+          <th scope="col">Average percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in question_rows %}
+        <tr>
+          <td>{{ row.question.body }}</td>
+          <td>{{ row.question.topic.title }}</td>
+          <td>{{ row.response_count }}</td>
+          <td>
+            {% if row.average_marks is not none %}
+              {{ row.average_marks }} / {{ row.question.marks }}
+            {% else %}
+              No responses
+            {% endif %}
+          </td>
+          <td>
+            {% if row.average_percent is not none %}
+              {{ "%.1f"|format(row.average_percent) }}%
+            {% else %}
+              No responses
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No questions are available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Topic performance</h2>
+
+  <div class="table-wrap">
+    <table>
+      <caption class="sr">Performance by topic</caption>
+      <thead>
+        <tr>
+          <th scope="col">Topic</th>
+          <th scope="col">Questions</th>
+          <th scope="col">Average percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in topic_rows %}
+        <tr>
+          <td>{{ row.topic.title }}</td>
+          <td>{{ row.question_count }}</td>
+          <td>
+            {% if row.average_percent is not none %}
+              {{ "%.1f"|format(row.average_percent) }}%
+            {% else %}
+              No responses
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">No topics are available.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
 
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}

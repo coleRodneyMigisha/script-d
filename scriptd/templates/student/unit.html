@@ -1,15 +1,51 @@
 {% extends "base.html" %}
 {% block title %}{{ unit.code }} · script'd{% endblock %}
+
 {% block content %}
-<h1>{{ unit.code }} · {{ unit.name }}</h1>
-<p><a class="link small" href="{{ url_for('student.home') }}">back to your course units</a></p>
-{% for a, status in rows %}
-<p class="assessment"><a class="hand" href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="small">({{ a.type }}, {{ a.total_marks }} marks)</span><br>
-  <span class="small">Set by {{ a.author.display_name }} · opens {{ a.opens_at|eat }} · deadline {{ a.deadline|eat }} · <b>{{ status }}</b>
-  {% if a.id in mine %} · <a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">view my result</a>{% endif %}
-  </span></p>
-{% else %}
-<p class="pencil">No tests or assignments have been published for this unit yet.</p>
-{% endfor %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Course unit</p>
+    <h1>{{ unit.code }}</h1>
+    <p class="helper">{{ unit.name }}</p>
+  </div>
+  <a class="link small" href="{{ url_for('student.home') }}">Back to your course units</a>
+</header>
+
+<section class="panel">
+  <h2>Assessments</h2>
+
+  {% for a, status in rows %}
+  <article class="assessment-row">
+    <div>
+      <h3>
+        <a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a>
+      </h3>
+
+      <p class="meta">
+        <span>{{ a.type }}</span>
+        <span>{{ a.total_marks }} marks</span>
+        <span>Set by {{ a.author.display_name }}</span>
+      </p>
+
+      <p class="small">
+        Opens {{ a.opens_at|eat }} · Deadline {{ a.deadline|eat }}
+      </p>
+    </div>
+
+    <div class="assessment-row-side">
+      <span class="badge">{{ status }}</span>
+
+      {% if a.id in mine %}
+        <a class="link small" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">
+          View my result
+        </a>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+    <p class="pencil">No tests or assignments have been published for this unit yet.</p>
+  {% endfor %}
+</section>
+
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}

@@ -40,3 +40,18 @@ def test_only_the_local_ui_face_carries_text():
     css = open("scriptd/static/css/paper.css").read()
     assert "Atkinson Hyperlegible" in css and "Kalam" not in css
     assert "font-family: var(--font-ui)" in css
+
+
+# ---- CR-UI-02 login
+def test_failed_login_error_comes_before_the_fields(client, seeded):
+    html = client.post("/login", data={"username": "x", "password": "y", "_csrf": token(client, "/login")}).get_data(as_text=True)
+    assert 'id="login-error"' in html and html.index('id="login-error"') < html.index('id="username"')
+    assert 'name="_csrf"' in html and 'for="username"' in html and 'for="password"' in html
+
+
+def test_visiting_login_while_signed_in_says_who_you_are(client, seeded):
+    login(client, *STUDENT)
+    r = client.get("/login")
+    assert r.status_code == 302
+    page = client.get(r.headers["Location"]).get_data(as_text=True)
+    assert "already signed in as" in page and "student01" in page

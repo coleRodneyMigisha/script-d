@@ -1,11 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Your course units · script'd{% endblock %}
+
 {% block content %}
-<h1>Your course units</h1>
-{% for u in units %}
-<p><a class="hand" href="{{ url_for('student.unit_page', unit_id=u.id) }}">{{ u.code }} · {{ u.name }}</a><br>
-  <span class="small">{{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }} · taught by {% for l in u.lecturers %}{{ l.display_name }}{{ ', ' if not loop.last }}{% endfor %}</span></p>
-{% else %}
-<p class="pencil">You are not enrolled in any course unit yet.</p>
-{% endfor %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Student workspace</p>
+    <h1>Your course units</h1>
+    <p class="helper">Choose a course unit to view its assessments.</p>
+  </div>
+</header>
+
+<div class="student-unit-grid">
+  {% for u in units %}
+  <a class="student-unit-card" href="{{ url_for('student.unit_page', unit_id=u.id) }}">
+    <span class="course-code">{{ u.code }}</span>
+    <span class="course-name">{{ u.name }}</span>
+
+    <span class="unit-meta">
+      {{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }}
+    </span>
+
+    <span class="unit-lecturers">
+      Taught by
+      {% for l in u.lecturers %}
+        {{ l.display_name }}{{ ', ' if not loop.last }}
+      {% endfor %}
+    </span>
+
+    <span class="course-action">View course unit →</span>
+  </a>
+  {% else %}
+  <p class="pencil">You are not enrolled in any course unit yet.</p>
+  {% endfor %}
+</div>
 {% endblock %}

@@ -119,7 +119,7 @@ def choose_unit():
         return redirect(url_for("lecturer.home"))
     session[SESSION_KEY] = chosen.id
     flash(f"Setting for {chosen.code} {chosen.name}.")
-    return redirect(url_for("lecturer.assessments"))
+    return redirect(url_for("lecturer.home"))
 
 
 # ---------------------------------------------------------------- student side

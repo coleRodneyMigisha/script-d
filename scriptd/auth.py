@@ -117,6 +117,8 @@ def init_app(app: Flask) -> None:
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
+        flash(f"You are already signed in as {current_user.display_name} ({current_user.username}). "
+              "If you are someone else, sign out first.")
         return redirect(home_url(current_user))
     username = ""
     error = None

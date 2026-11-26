@@ -39,8 +39,10 @@
       {% endif %}
       {% block crumbs %}{% endblock %}
       <main id="main" tabindex="-1">
-        {{ flashes() }}
-        {% block content %}{% endblock %}
+        <div class="dashboard">
+          {{ flashes() }}
+          {% block content %}{% endblock %}
+        </div>
       </main>
     </div>
   </div>

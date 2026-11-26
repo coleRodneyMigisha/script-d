@@ -3,40 +3,38 @@
 {% block title %}Marking guide · {{ assessment.title }} · script'd{% endblock %}
 
 {% block content %}
-<h1>Marking guide</h1>
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Assessment marking</p>
+    <h1>Marking guide</h1>
+    <p class="helper">{{ assessment.title }}</p>
+  </div>
+  <span class="badge">Version {{ guide.version }}</span>
+</header>
 
-<p>
-  <span class="hand">{{ assessment.title }}</span><br>
-  {{ assessment.type|capitalize }} ·
-  {{ assessment.total_marks }} marks ·
-  Version {{ guide.version }}
-</p>
+<section class="sticky-note">
+  <p>{{ assessment.type|capitalize }} · {{ assessment.total_marks }} marks</p>
+</section>
 
-<p>
-  <a class="link small"
-     href="{{ url_for('lecturer.assessments') }}">
-    back to assessments
-  </a>
-</p>
+<a class="link small" href="{{ url_for('lecturer.assessments') }}">Back to assessments</a>
 
 {% for entry in guide.entries %}
 {% set question = entry.question %}
-<section class="guide-entry">
+
+<section class="panel guide-entry">
   <h2>{{ loop.index }}. {{ question.body }}</h2>
-  <p class="small">
-    Type: {{ question.type }} · Maximum marks: {{ question.marks }}
+
+  <p class="meta">
+    <span>Type: {{ question.type }}</span>
+    <span>Maximum marks: {{ question.marks }}</span>
   </p>
 
   {% if errors.get(entry.id) %}
-  <p class="note-red small" role="alert">
-    {{ errors[entry.id] }}
-  </p>
+    <p class="note-red small" role="alert">{{ errors[entry.id] }}</p>
   {% endif %}
 
   <form method="post"
-        action="{{ url_for('lecturer.correct_guide_entry',
-                          assessment_id=assessment.id,
-                          entry_id=entry.id) }}"
+        action="{{ url_for('lecturer.correct_guide_entry', assessment_id=assessment.id, entry_id=entry.id) }}"
         novalidate>
     {{ csrf_field() }}
 
@@ -55,45 +53,29 @@
 
       {% elif question.type == "true_false" %}
       <select class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer">
-        <option value="true"
-          {% if entry.correct_answer == "true" %}selected{% endif %}>
-          True
-        </option>
-        <option value="false"
-          {% if entry.correct_answer == "false" %}selected{% endif %}>
-          False
-        </option>
+        <option value="true" {% if entry.correct_answer == "true" %}selected{% endif %}>True</option>
+        <option value="false" {% if entry.correct_answer == "false" %}selected{% endif %}>False</option>
       </select>
 
       {% else %}
-      <input
-        class="blank"
-        id="correct-answer-{{ entry.id }}"
-        name="correct_answer"
-        value="{{ entry.correct_answer }}"
-        maxlength="255">
+      <input class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer"
+             value="{{ entry.correct_answer }}" maxlength="255">
       {% endif %}
     </div>
 
-    <div class="field">
-      <label for="tolerance-{{ entry.id }}">Tolerance</label>
-      <input
-        class="blank short"
-        id="tolerance-{{ entry.id }}"
-        name="tolerance"
-        value="{{ entry.tolerance or '' }}"
-        {% if question.type != "numeric" %}disabled{% endif %}>
-    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="tolerance-{{ entry.id }}">Tolerance</label>
+        <input class="blank short" id="tolerance-{{ entry.id }}" name="tolerance"
+               value="{{ entry.tolerance or '' }}"
+               {% if question.type != "numeric" %}disabled{% endif %}>
+      </div>
 
-    <div class="field">
-      <label for="marks-{{ entry.id }}">Marks</label>
-      <input
-        class="blank short"
-        id="marks-{{ entry.id }}"
-        name="marks"
-        type="number"
-        min="1"
-        value="{{ entry.marks }}">
+      <div class="field">
+        <label for="marks-{{ entry.id }}">Marks</label>
+        <input class="blank short" id="marks-{{ entry.id }}" name="marks"
+               type="number" min="1" value="{{ entry.marks }}">
+      </div>
     </div>
 
     <button type="submit" class="stamp">Save guide entry</button>
