@@ -25,7 +25,7 @@ instance/
 .~lock.*#
 ~$*
 
-spm_guides/
+scripts/
 
 # Unredacted originals stay local only (R10)
 *(original, not in git)*

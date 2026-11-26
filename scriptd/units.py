@@ -158,8 +158,6 @@ def unit_page(unit_id):
     submitted = set(mine)  # status_of still takes a set of assessment ids
     return render_template("student/unit.html", unit=unit, mine=mine,
                            rows=[(a, status_of(a, submitted, now)) for a in rows])
-    return render_template("student/unit.html", unit=unit,
-                           rows=[(a, status_of(a, submitted, now)) for a in rows])
 
 
 @student.get("/assessments/<int:assessment_id>")

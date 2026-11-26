@@ -31,7 +31,7 @@
       <div class="field">
         <label for="week">Week</label>
         <select class="blank short" id="week" name="week" {% if errors.week %}aria-invalid="true" aria-describedby="week-error"{% endif %}>
-          <option value="">–</option>
+          <option value="">Choose a week</option>
           {% for w in weeks %}<option value="{{ w }}"{% if values.week == w|string %} selected{% endif %}>{{ w }}</option>{% endfor %}
         </select>
       </div>

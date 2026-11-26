@@ -6,6 +6,10 @@
 @font-face { font-family: "Caveat"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/caveat-700.woff2") format("woff2"); }
 @font-face { font-family: "Lora"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/lora-400.woff2") format("woff2"); }
 @font-face { font-family: "Lora"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/lora-600.woff2") format("woff2"); }
+/* Kalam is a broad, legible handwriting face used for all interactive UI text. It is bundled locally (OFL-Kalam.txt),
+   so the app remains usable offline. Caveat remains available only for legacy/brand assets. */
+@font-face { font-family: "Kalam"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/kalam-400.ttf") format("truetype"); }
+@font-face { font-family: "Kalam"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/kalam-700.ttf") format("truetype"); }
 
 
 :root {
@@ -274,3 +278,22 @@ input.blank:disabled { opacity: .6; cursor: not-allowed; }
   .stamp { margin-bottom: 4px; }
 }
 table { position: relative; }  /* contains the screen-reader-only text inside the scroll area */
+
+/* Review change: a wider handwriting style is easier to read from a distance than the original narrow Caveat UI. */
+body, h1, h2, .who, .tabs a, .hand, .stamp, .link, .choice, input.blank, select.blank,
+button.link, .tick, .cross, .score, .note-red {
+  font-family: "Kalam", "Segoe Print", cursive;
+}
+
+.auth-layout { display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem) 0; }
+.auth-card { inline-size: min(100%, 60ch); padding: clamp(1rem, 5vw, 3rem); background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 24px rgba(27,42,74,.12); }
+.auth-form { inline-size: 100%; margin-block: clamp(1rem, 3vw, 2rem) 0; }
+.auth-card .field { display: block; height: auto; }
+.auth-card .field label { display: block; margin-bottom: 6px; }
+.auth-card input.blank { width: 100%; }
+.auth-card .stamp { width: 100%; min-height: 44px; }
+.helper { color: var(--ink-soft); }
+
+.dashboard-card, .form-card, .list-card { margin: 24px 0; padding: 24px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.task-steps { display: grid; gap: 12px; padding-left: 24px; }
+.task-steps .stamp { width: fit-content; min-height: 44px; }

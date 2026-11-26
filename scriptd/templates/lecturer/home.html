@@ -17,9 +17,15 @@
 <p class="pencil">You are not teaching any course unit yet.</p>
 {% endfor %}
 {% if unit %}
-<p><a class="link" href="{{ url_for('lecturer.topics') }}">topics</a> ·
-   <a class="link" href="{{ url_for('lecturer.questions') }}">question bank</a> ·
-   <a class="link" href="{{ url_for('lecturer.assessments') }}">assessments</a></p>
+<section class="dashboard-card" aria-labelledby="setup-title">
+  <h2 id="setup-title">Set up {{ unit.code }}</h2>
+  <p class="helper">Follow these steps before publishing an assessment.</p>
+  <ol class="task-steps">
+    <li><a class="stamp" href="{{ url_for('lecturer.topics') }}">1. Add topics</a></li>
+    <li><a class="stamp" href="{{ url_for('lecturer.questions') }}">2. Create questions</a></li>
+    <li><a class="stamp" href="{{ url_for('lecturer.assessments') }}">3. Build an assessment</a></li>
+  </ol>
+</section>
 {% endif %}
 <h2>Add a course unit</h2>
 <form method="post" action="{{ url_for('lecturer.add_unit') }}" novalidate>
