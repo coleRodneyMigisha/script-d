@@ -32,11 +32,20 @@ def teaches(db, username):
                   if username in [l.username for l in u.lecturers])
 
 
-def test_home_page_shows_both_forms(client, seeded):
+def test_course_units_page_shows_management_forms(client, seeded):
+    login(client, *LECTURER_2)
+    html = client.get("/lecturer/units").get_data(as_text=True)
+    assert "Add a course unit" in html and "Join a course unit" in html
+    assert "CSC2205" in html
+
+
+def test_dashboard_keeps_course_cards_and_setup_without_management_forms(client, seeded):
     login(client, *LECTURER_2)
     html = client.get("/lecturer/").get_data(as_text=True)
-    assert "Add a course unit" in html and "Join a course unit" in html
-    assert "CSC2205" in html.split("Join a course unit")[1]  # the one lecturer02 does not teach yet
+    assert "Your course units" in html
+    assert "CSC2101" in html
+    assert "Add a course unit" not in html and "Join a course unit" not in html
+    assert "Course setup" in html
 
 
 # ---------------------------------------------------------------- add
@@ -105,7 +114,7 @@ def test_join_unit_succeeds(client, seeded, db):
     r = join(client, unit(db, WEB).id)
     assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
     assert teaches(db, "lecturer02") == ["CSC2101", WEB]
-    assert "There is no other course unit to join." in client.get("/lecturer/").get_data(as_text=True)
+    assert "There is no other course unit to join." in client.get("/lecturer/units").get_data(as_text=True)
 
 
 def test_double_join_is_refused(client, seeded, db):
