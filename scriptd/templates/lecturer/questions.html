@@ -3,9 +3,6 @@
 {% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
 {% block content %}
 <h1>Question bank</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
 <form method="get" action="{{ url_for('lecturer.questions') }}" class="filter">
   <label class="small" for="f-topic">Topic</label>
   <select class="blank" id="f-topic" name="topic">

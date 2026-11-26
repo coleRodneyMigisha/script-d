@@ -2,9 +2,6 @@
 {% block title %}Lecturer home · script'd{% endblock %}
 {% block content %}
 <h1>Welcome, {{ current_user.display_name }}</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
 <h2>Which course unit are you setting for?</h2>
 {% for u in units %}
 <form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="unit-choice">

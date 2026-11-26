@@ -55,10 +55,12 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.context_processor
     def tabs():
-        from flask import g
+        from flask import g, url_for
         from flask_login import current_user
-        return {"tabs": TABS.get(getattr(current_user, "role", None), []), "unit": g.get("unit"),
-                "units": g.get("units", [])}
+        have = app.view_functions  # a menu entry shows only once its page exists, so the guides can be applied one by one
+        menu = [t for t in TABS.get(getattr(current_user, "role", None), []) if t[0] in have]
+        return {"tabs": menu, "unit": g.get("unit"), "units": g.get("units", []), "has": have,
+                "units_url": url_for("lecturer.units" if "lecturer.units" in have else "lecturer.home")}
 
     _register_commands(app)
     return app

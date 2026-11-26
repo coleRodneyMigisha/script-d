@@ -2,9 +2,6 @@
 {% block title %}Topics · script'd{% endblock %}
 {% block content %}
 <h1>Topics covered</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
 <div class="cols">
   <section class="wide" aria-label="Topics by week">
     {% for week, topics in by_week.items() %}

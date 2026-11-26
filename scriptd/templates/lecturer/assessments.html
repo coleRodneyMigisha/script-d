@@ -2,9 +2,6 @@
 {% block title %}Assessments · script'd{% endblock %}
 {% block content %}
 <h1>Assessments</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
 <p><a class="link" href="{{ url_for('lecturer.new_assessment') }}">+ new assessment</a></p>
 <table>
   <caption class="sr">Assessments for this course unit</caption>

@@ -1,0 +1,42 @@
+"""Regression tests for the 25 Nov 2026 UAT and review findings (change-request pack CR-UI-01 to CR-UI-10).
+Each guide appends its own block to this file."""
+import re
+
+from scriptd.models import Answer, Assessment, Question, Submission, Topic, User
+
+from .helpers import QUIZ, submit_directly
+from .test_auth import LECTURER, STUDENT, choose_unit, login, logout, token
+
+
+def as_lecturer(client):
+    login(client, *LECTURER)
+    choose_unit(client)
+    return client
+
+
+# ---- CR-UI-01 shell and navigation
+def test_student_menu_has_no_lecturer_labels(client, seeded):
+    login(client, *STUDENT)
+    html = client.get("/student/").get_data(as_text=True)
+    for label in (">Topics<", ">Question bank<", ">Assessments<", ">Course units<"):
+        assert label not in html
+
+
+def test_lecturer_menu_has_no_student_labels_and_sits_before_the_page(client, seeded):
+    as_lecturer(client)
+    html = client.get("/lecturer/").get_data(as_text=True)
+    for label in (">Dashboard<", ">Topics<", ">Question bank<", ">Assessments<"):
+        assert label in html
+    assert ">Gradebook<" not in html and ">Calendar<" not in html
+    assert html.index('<nav aria-label="Main">') < html.index('<main id="main"')  # the menu is on the left
+
+
+def test_the_shell_shows_who_is_signed_in(client, seeded):
+    login(client, "student02", "student-demo")
+    assert "student02" in client.get("/student/").get_data(as_text=True)
+
+
+def test_only_the_local_ui_face_carries_text():
+    css = open("scriptd/static/css/paper.css").read()
+    assert "Atkinson Hyperlegible" in css and "Kalam" not in css
+    assert "font-family: var(--font-ui)" in css

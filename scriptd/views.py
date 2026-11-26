@@ -19,11 +19,30 @@ student = Blueprint("student", __name__, url_prefix="/student")
 lecturer.before_request(role_required("lecturer"))
 student.before_request(role_required("student"))
 
+# Sidebar menu. Each entry is (endpoint, label, endpoints that count as "this section", so the right link is marked
+# current on its sub-pages and on a form that was sent back with errors).
 TABS = {
-    "lecturer": [("lecturer.home", "Home"), ("lecturer.topics", "Topics"),
-                 ("lecturer.questions", "Questions"),
-                 ("lecturer.assessments", "Assessments")],
-    "student": [("student.home", "Home")],
+    "lecturer": [
+        ("lecturer.home", "Dashboard", {"lecturer.home"}),
+        ("lecturer.topics", "Topics", {"lecturer.topics", "lecturer.add_topic", "lecturer.edit_topic",
+                                       "lecturer.delete_topic"}),
+        ("lecturer.questions", "Question bank", {"lecturer.questions", "lecturer.add_question"}),
+        ("lecturer.assessments", "Assessments", {"lecturer.assessments", "lecturer.new_assessment",
+                                                 "lecturer.view_assessment", "lecturer.create_assessment",
+                                                 "lecturer.update_assessment"}),
+        ("lecturer.results_index", "Results", {"lecturer.results_index", "lecturer.results", "lecturer.release",
+                                               "lecturer.script", "lecturer.override_answer", "lecturer.view_guide",
+                                               "lecturer.correct_guide_entry"}),
+        ("lecturer.units", "Course units", {"lecturer.units", "lecturer.add_unit", "lecturer.join_unit",
+                                            "lecturer.choose_unit"}),
+    ],
+    "student": [
+        ("student.home", "Home", {"student.home", "student.unit_page", "student.assessment_page",
+                                  "student.submit_assessment", "student.submission_confirmation",
+                                  "student.my_result"}),
+        ("student.gradebook", "Gradebook", {"student.gradebook"}),
+        ("student.calendar", "Calendar", {"student.calendar"}),
+    ],
 }
 
 

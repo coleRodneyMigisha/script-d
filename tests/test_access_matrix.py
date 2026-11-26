@@ -155,6 +155,8 @@ def test_outsiders_never_receive_the_guide_or_scripts_in_the_body(app, world):
         c = client_as(app, role)
         for endpoint in ("lecturer.view_guide", "lecturer.results", "lecturer.script", "lecturer.results_csv"):
             body = visit(c, role, endpoint, world).get_data(as_text=True)
+            body = re.sub(r"<aside class=\"sidebar\".*?</aside>", "", body,
+                          flags=re.S)  # a visitor may see their own name there
             assert "student01" not in body and "Which protocol carries web pages" not in body, (role, endpoint)
 
 

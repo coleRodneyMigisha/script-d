@@ -102,8 +102,8 @@ def test_login_layout_uses_fluid_auth_classes(client):
     page = client.get("/login")
     css = client.get("/static/css/paper.css")
     assert b'class="auth-form"' in page.data
-    assert b"inline-size: min(100%, 60ch)" in css.data
-    assert b"width: min(100%, 480px)" not in css.data
+    assert b"inline-size: min(100%, 60ch)" not in css.data
+    assert b"inline-size: min(100%, 480px)" in css.data
 
 
 def test_seed_command_with_reset(app):
