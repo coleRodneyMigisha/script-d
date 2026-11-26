@@ -49,6 +49,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     from .views import TABS, lecturer, main, student
     auth.init_app(app)
     assessments.init_app(app)
+    app.jinja_env.filters["rich"] = questions.rich
     for blueprint in (main, lecturer, student):
         app.register_blueprint(blueprint)
     _register_errors(app)

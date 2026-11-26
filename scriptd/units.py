@@ -17,7 +17,13 @@ from .views import lecturer, student
 from .marking import mark_answer
 
 SESSION_KEY = "unit_id"
-NO_UNIT_NEEDED = {"lecturer.home", "lecturer.choose_unit", "lecturer.add_unit", "lecturer.join_unit"}
+NO_UNIT_NEEDED = {
+    "lecturer.home",
+    "lecturer.units",
+    "lecturer.choose_unit",
+    "lecturer.add_unit",
+    "lecturer.join_unit",
+}
 CODE_MAX, NAME_MAX = 20, 100
 
 
@@ -51,15 +57,18 @@ def joinable_units() -> list[CourseUnit]:
     return [u for u in db.session.query(CourseUnit).order_by(CourseUnit.code) if u.id not in taught]
 
 
-def render_home(status=200, **forms):
-    return render_template("lecturer/home.html", units=g.units, unit=g.unit, joinable=joinable_units(),
-                           **forms), status
+def render_units(status=200, **forms):
+    return render_template("lecturer/units.html", units=g.units, unit=g.unit,
+                           joinable=joinable_units(), **forms), status
 
 
 @lecturer.get("/", endpoint="home")
 def lecturer_home():
-    return render_home()
+    return render_units()
 
+@lecturer.get("/units", endpoint="units")
+def units_page():
+    return render_units()
 
 @lecturer.post("/units/add")
 def add_unit():
@@ -78,14 +87,14 @@ def add_unit():
     elif len(name) > NAME_MAX:
         errors["name"] = f"The name can be at most {NAME_MAX} characters."
     if errors:
-        return render_home(400, add_values={"code": code, "name": name}, add_errors=errors)
+        return render_units(400, add_values={"code": code, "name": name}, add_errors=errors)
     unit = CourseUnit(code=code, name=name, lecturers=[current_user])
     db.session.add(unit)
     try:
         db.session.commit()
     except IntegrityError:  # two lecturers adding the same code at once
         db.session.rollback()
-        return render_home(400, add_values={"code": code, "name": name},
+        return render_units(400, add_values={"code": code, "name": name},
                            add_errors={"code": "A course unit with that code already exists."})
     flash(f"Added {unit.code} {unit.name}. You teach it now.")
     return redirect(url_for("lecturer.home"))
@@ -98,15 +107,15 @@ def join_unit():
     unit_id = parse_uint(request.form.get("unit_id", ""))
     unit = db.session.get(CourseUnit, unit_id) if unit_id is not None else None
     if unit is None:
-        return render_home(400, join_error="Choose a course unit from the list.")
+        return render_units(400, join_error="Choose a course unit from the list.")
     if unit.id in {u.id for u in g.units}:
-        return render_home(400, join_error=f"You already teach {unit.code}.")
+        return render_units(400, join_error=f"You already teach {unit.code}.")
     unit.lecturers.append(current_user)
     try:
         db.session.commit()
     except IntegrityError:
         db.session.rollback()
-        return render_home(400, join_error=f"You already teach {unit.code}.")
+        return render_units(400, join_error=f"You already teach {unit.code}.")
     flash(f"You now teach {unit.code} {unit.name}.")
     return redirect(url_for("lecturer.home"))
 

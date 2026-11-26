@@ -1,7 +1,9 @@
 """T17: question bank tagged by topic (US-04). Four question types; every check runs on the server (US-14 AC1)."""
+import re
 from decimal import Decimal, InvalidOperation
 
 from flask import flash, g, redirect, render_template, request, url_for
+from markupsafe import Markup, escape
 from flask_login import current_user
 
 from .extensions import db
@@ -13,6 +15,16 @@ TYPE_LABELS = {"mcq": "Multiple choice", "true_false": "True / false", "exact_te
                "numeric": "Numeric ± tolerance"}
 BODY_MAX, OPTION_MAX, ANSWER_MAX, MARKS_MAX = 500, 255, 255, 100
 MIN_OPTIONS, MAX_OPTIONS = 2, 6
+
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"(?<![*])\*(?![*\s])(.+?)(?<![*\s])\*(?![*])")
+
+
+def rich(text) -> Markup:
+    """**bold** and *italic* in question text. The text is HTML-escaped first, so nothing else can get through."""
+    html = str(escape(text or ""))
+    return Markup(_ITALIC.sub(r"<em>\1</em>", _BOLD.sub(r"<strong>\1</strong>", html)))
 
 
 def clean(text: str) -> str:
@@ -54,7 +66,7 @@ def read_question_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
     elif len(values["body"]) > BODY_MAX:
         errors["body"] = f"Keep the question to {BODY_MAX} characters (this one has {len(values['body'])})."
     if parse_uint(values["topic"]) not in topic_ids:
-        errors["topic"] = "Choose a topic."
+        errors["topic"] = "Choose the topic this question belongs to."
     if not 1 <= (parse_uint(values["marks"]) or 0) <= MARKS_MAX:
         errors["marks"] = f"Marks must be a whole number from 1 to {MARKS_MAX}."
 
