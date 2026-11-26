@@ -13,17 +13,6 @@
   <div class="section-heading">
     <h2 id="courses-title">Your course units</h2>
 
-    <div class="course-actions">
-      <button type="button" class="stamp secondary"
-              onclick="document.getElementById('join-dialog').showModal()">
-        Join
-      </button>
-
-      <button type="button" class="stamp"
-              onclick="document.getElementById('add-dialog').showModal()">
-        Add
-      </button>
-    </div>
   </div>
 
   <div class="course-grid">
@@ -76,90 +65,4 @@
 </section>
 {% endif %}
 
-<dialog id="join-dialog" class="action-dialog">
-  <div class="sticky-note">
-    <h2>Join a course unit</h2>
-    <p>Choose a course unit you'd like to join.</p>
-  </div>
-
-  {% if joinable %}
-  <form method="post" action="{{ url_for('lecturer.join_unit') }}" novalidate>
-    {{ csrf_field() }}
-
-    <div class="field">
-      <label for="join_unit_id">Course unit</label>
-      <select class="blank" id="join_unit_id" name="unit_id" required>
-        <option value="">Choose one</option>
-        {% for u in joinable %}
-          <option value="{{ u.id }}">{{ u.code }} · {{ u.name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    {% if join_error %}
-      <p class="note-red" role="alert">{{ join_error }}</p>
-    {% endif %}
-
-    <div class="dialog-actions">
-      <button type="button" class="stamp secondary"
-              onclick="document.getElementById('join-dialog').close()">Cancel</button>
-      <button type="submit" class="stamp">Join unit</button>
-    </div>
-  </form>
-  {% else %}
-    <p class="pencil">There is no other course unit to join.</p>
-    <button type="button" class="stamp secondary"
-            onclick="document.getElementById('join-dialog').close()">Close</button>
-  {% endif %}
-</dialog>
-
-<dialog id="add-dialog" class="action-dialog">
-  <div class="sticky-note">
-    <h2>Add a course unit</h2>
-    <p>Enter the details of the course unit you want to create.</p>
-  </div>
-
-  <form method="post" action="{{ url_for('lecturer.add_unit') }}" novalidate>
-    {{ csrf_field() }}
-
-    <div class="field">
-      <label for="code">Code</label>
-      <input class="blank" id="code" name="code" maxlength="40"
-             value="{{ (add_values or {}).get('code', '') }}" required>
-    </div>
-
-    {% if add_errors and add_errors.code %}
-      <p class="note-red" role="alert">{{ add_errors.code }}</p>
-    {% endif %}
-
-    <div class="field">
-      <label for="name">Name</label>
-      <input class="blank" id="name" name="name" maxlength="200"
-             value="{{ (add_values or {}).get('name', '') }}" required>
-    </div>
-
-    {% if add_errors and add_errors.name %}
-      <p class="note-red" role="alert">{{ add_errors.name }}</p>
-    {% endif %}
-
-    <div class="dialog-actions">
-      <button type="button" class="stamp secondary"
-              onclick="document.getElementById('add-dialog').close()">Cancel</button>
-      <button type="submit" class="stamp">Add unit</button>
-    </div>
-  </form>
-</dialog>
-
-<script>
-  const joinDialog = document.getElementById("join-dialog");
-  const addDialog = document.getElementById("add-dialog");
-
-  [joinDialog, addDialog].forEach((dialog) => {
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-      }
-    });
-  });
-</script>
 {% endblock %}
