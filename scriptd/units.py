@@ -64,7 +64,7 @@ def render_units(status=200, **forms):
 
 @lecturer.get("/", endpoint="home")
 def lecturer_home():
-    return render_units()
+    return render_template("lecturer/home.html", units=g.units, unit=g.unit)
 
 @lecturer.get("/units", endpoint="units")
 def units_page():
@@ -107,9 +107,10 @@ def join_unit():
     unit_id = parse_uint(request.form.get("unit_id", ""))
     unit = db.session.get(CourseUnit, unit_id) if unit_id is not None else None
     if unit is None:
-        return render_units(400, join_error="Choose a course unit from the list.")
+        return render_units(400, join_value=request.form.get("unit_id", ""),
+                            join_error="Choose a course unit from the list.")
     if unit.id in {u.id for u in g.units}:
-        return render_units(400, join_error=f"You already teach {unit.code}.")
+        return render_units(400, join_value=str(unit.id), join_error=f"You already teach {unit.code}.")
     unit.lecturers.append(current_user)
     try:
         db.session.commit()
