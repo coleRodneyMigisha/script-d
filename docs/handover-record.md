@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-11-26  
 **Repository revision:** v1.0-rc1-4-g3764bd3  
-**Status:** Draft — complete recipient, method, date and receipt only from real handover evidence.
+**Status:** Acceptance was given verbally by the lecturer during UAT on 27 Nov 2026 (reported by the project manager). Handover details remain pending confirmation of the actual transfer; do not infer transfer from acceptance.
 
 ## Handover items
 | Item | Version/location | Handed to | Method | Date | Receipt/signature/email |
@@ -16,6 +16,9 @@
 ## Known issues and deferred work
 - [List only confirmed open issues from docs/issue-log.md.]
 - [List redesign work separately if it is not in the handed-over release.]
+
+## Acceptance context
+The project manager confirms that the lecturer gave verbal acceptance of the deliverables during the UAT on 27 Nov 2026. The returned lecturer UAT sheet contains no signature or written acceptance. This records the verbal decision without presenting it as a signed handover receipt.
 
 ## Recipient confirmation
 Recipient name/role: ____________________  
