@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Results overview · script'd{% endblock %}
+{% block content %}
+<h1>Results</h1>
+<p class="lead">Choose a published assessment to see who submitted, override a mark, open the marking guide, download the CSV or release results.</p>
+<div class="table-wrap">
+<table>
+  <caption class="sr">Published assessments and their results</caption>
+  <tr><th scope="col">Assessment</th><th scope="col">Closes</th><th scope="col">Submitted</th><th scope="col">Results</th><th scope="col"><span class="sr">Actions</span></th></tr>
+  {% for a in rows %}
+  <tr><td class="hand">{{ a.title }}</td><td class="nowrap">{{ a.deadline|eat }}</td><td>{{ a.submissions|length }}</td>
+    <td>{% if a.results_released %}<span class="badge ok">Released</span>{% else %}<span class="badge warn">Hidden</span>{% endif %}</td>
+    <td><a class="stamp secondary" href="{{ url_for('lecturer.results', assessment_id=a.id) }}">Open results</a></td></tr>
+  {% else %}
+  <tr><td class="pencil" colspan="5">Nothing is published yet. Publish an assessment first.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="small">Times are East Africa Time.</p>
+{% endblock %}
