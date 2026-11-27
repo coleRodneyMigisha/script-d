@@ -133,5 +133,5 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 
 ## 4. T48 completion status
 
-**Draft index and evidence review completed; final local confirmation remains.** The tracked-file inventory and known evidence gaps are recorded. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The screenshot timing explanation is recorded. The PDF and screenshot privacy/content review is complete, with the retained email profile-photo exception documented in `evidence/README.md`. Original email exports are excluded from Git. Confirm that the local evidence set has no additional files awaiting inclusion, then T48 can be marked done.
+**T48 complete, pending schedule workbook status update.** The tracked-file inventory was compared with the local evidence listing after pulling the branch; `git status --short` was clean. The additional local-only original email exports are intentionally excluded from Git by ignore rules and are not missing tracked deliverables. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The screenshot timing explanation is recorded. The PDF and screenshot privacy/content review is complete, with the retained email profile-photo exception documented in `evidence/README.md`.
 
