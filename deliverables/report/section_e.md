@@ -31,14 +31,14 @@ The issue log records the events and their dispositions. The most significant we
 
 | Issue | Event and response | Outcome |
 |---|---|---|
-| I-01 | Lecturer was off campus for the planned approval meeting. The charter was emailed and the lecturer gave a WhatsApp go-ahead on 13 November. | Closed 13 Nov; approval channel and evidence limitation recorded |
-| I-02 | No project work was completed on 13 November, delaying the early critical-path tasks. The baseline was retained; recovery used the six-hour window and dropped T28. | Recovery improved SPI to 0.93 by 27 November close, but one task remained late; the issue is retained as open pending final schedule closure |
-| I-04 | CR-04 and CR-05 required additional effort after the recovery reserve had already been committed. The baseline v1.1 BAC was increased to include approved work. | Closed 21 Nov after both changes were built and verified |
-| I-05 | Hardening found ten defects: four Medium and six Low. No Critical or High defect was found in that review. | Fixed and regression-tested on 21 Nov |
-| I-06 | System testing found that correcting a marking-guide entry did not re-mark existing submissions. | Fixed on 23 Nov; the post-fix suite recorded 467 passing tests |
-| I-07 | Exams displaced planned work, moving T36 and T38 to the early hours of 24 November. | Closed 24 Nov after both tasks were completed |
-| I-08 | UAT confirmations were incomplete before the planned session. | UAT ran with Tester A, Tester B and the lecturer; Tester C did not attend |
-| I-09 | Percentage rounding did not follow the documented half-up rule. | Fixed and regression-tested on 24 Nov; 468 tests passed |
+| I-01 | Lecturer off campus; charter emailed; WhatsApp go-ahead received 13 Nov. | Closed 13 Nov; channel and evidence limit logged |
+| I-02 | No work on 13 Nov delayed critical-path tasks. Retained baseline; used 6-hour reserve and dropped T28. | SPI reached 0.93 by 27 Nov; one task late. Remains open pending schedule closure |
+| I-04 | CR-04/05 added effort after reserve commitment; v1.1 BAC increased for approved work. | Closed 21 Nov; both changes built and verified |
+| I-05 | Hardening found 10 defects (4 Medium, 6 Low); none Critical/High. | Fixed; regression-tested 21 Nov |
+| I-06 | Guide edits did not re-mark existing submissions. | Fixed 23 Nov; 467 post-fix tests passed |
+| I-07 | Exams moved T36/T38 to early 24 Nov. | Closed 24 Nov; both tasks completed |
+| I-08 | UAT confirmations incomplete before session. | Tester A, Tester B and lecturer attended; Tester C absent |
+| I-09 | Percentage rounding breached half-up rule. | Fixed 24 Nov; 468 regression tests passed |
 
 I-03 was a transient test failure during T23 and was closed after subsequent test runs passed. The full issue history and evidence paths are in `docs/issue-log.md`.
 
