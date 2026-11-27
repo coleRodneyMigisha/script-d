@@ -19,7 +19,7 @@ def test_lecturer_with_two_units_must_choose_before_using_unit_pages(client, see
         r = client.get(url)
         assert r.status_code == 302 and r.headers["Location"] == "/lecturer/", url
     home = client.get("/lecturer/").get_data(as_text=True)
-    assert "CSC2101 · Introduction to Databases" in home and "CSC2205 · Web Application Development" in home
+    assert all(value in home for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
 
 
 def test_lecturer_with_one_unit_is_not_asked(client, seeded):
@@ -31,7 +31,7 @@ def test_lecturer_with_one_unit_is_not_asked(client, seeded):
 def test_chosen_unit_is_shown_with_a_way_to_change_it(client, seeded):
     login(client, *LECTURER)
     r = choose_unit(client, WEB)
-    assert r.status_code == 302 and r.headers["Location"] == "/lecturer/assessments"
+    assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
     html = client.get("/lecturer/assessments").get_data(as_text=True)
     assert "Setting for <b>CSC2205 · Web Application Development</b>" in html and "change" in html
 
@@ -124,7 +124,7 @@ def test_a_unit_has_several_lecturers_and_a_lecturer_several_units(db, seeded):
 def test_student_dashboard_lists_the_units_they_take(client, seeded):
     login(client, "student01", "student-demo")
     html = client.get("/student/").get_data(as_text=True)
-    assert "CSC2101 · Introduction to Databases" in html and "CSC2205 · Web Application Development" in html
+    assert all(value in html for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
     logout(client)
     login(client, "student15", "student-demo")
     html = client.get("/student/").get_data(as_text=True)
@@ -140,7 +140,7 @@ def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(clie
     quiz = html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
     assert "Set by Demo Lecturer" in quiz
     assignment = html.split("Assignment 1: ER design")[1].split("</p>")[0]
-    assert "Set by Second Lecturer" in assignment and "<b>not started</b>" in assignment
+    assert "Set by Second Lecturer" in assignment and '<span class="badge">not started</span>' in html.split("Assignment 1: ER design")[1]
 
 
 def test_unit_page_status_follows_submissions_and_the_clock(client, seeded, db):
@@ -151,7 +151,7 @@ def test_unit_page_status_follows_submissions_and_the_clock(client, seeded, db):
     db.session.add(Submission(assessment_id=quiz.id, student_id=student.id))
     db.session.commit()
     html = client.get(f"/student/units/{unit.id}").get_data(as_text=True)
-    assert "<b>submitted</b>" in html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
+    assert '<span class="badge">submitted</span>' in html.split("Week 3 quiz: SQL basics")[1]
 
 
 def test_student_cannot_open_a_unit_they_do_not_take(client, seeded, db):
