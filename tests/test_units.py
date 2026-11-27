@@ -144,7 +144,10 @@ def test_student_dashboard_lists_the_units_they_take(client, seeded):
     logout(client)
     login(client, "student15", "student-demo")
     html = client.get("/units").get_data(as_text=True)
-    assert "CSC2101" in html and "CSC2205" not in html
+    own_units = html.split('<section class="landing-section" aria-labelledby="your-units-title">', 1)[1].split("</section>", 1)[0]
+    browse_units = html.split('<section class="landing-section landing-browse"', 1)[1]
+    assert "CSC2101" in own_units and "CSC2205" not in own_units
+    assert "CSC2205" in browse_units
 
 
 def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(client, seeded, db):
@@ -199,10 +202,10 @@ def test_student_can_browse_and_immediately_enrol_in_another_unit(client, seeded
     assert response.status_code == 302 and response.headers["Location"] == "/units"
     db.session.expire_all()
     student = db.session.query(User).filter_by(username="student15").one()
-    assert {unit.code for unit in student_units(student)} == {DB, WEB}
+    assert {unit.code for unit in student_units(db, student)} == {DB, WEB}
 
 
-def student_units(student):
+def student_units(db, student):
     return db.session.query(CourseUnit).filter(CourseUnit.students.contains(student)).all()
 
 
@@ -231,10 +234,10 @@ def test_lecturer_can_browse_and_immediately_join_another_unit(client, seeded, d
     assert response.status_code == 302 and response.headers["Location"] == "/units"
     db.session.expire_all()
     lecturer = db.session.query(User).filter_by(username="lecturer02").one()
-    assert {unit.code for unit in lecturer_units(lecturer)} == {DB, WEB}
+    assert {unit.code for unit in lecturer_units(db, lecturer)} == {DB, WEB}
 
 
-def lecturer_units(lecturer):
+def lecturer_units(db, lecturer):
     return db.session.query(CourseUnit).filter(CourseUnit.lecturers.contains(lecturer)).all()
 
 
