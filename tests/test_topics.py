@@ -31,7 +31,7 @@ def test_usage_count_shown(lecturer, db):
     html = lecturer.get("/lecturer/topics").get_data(as_text=True)
     week3 = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one()
     n = db.session.query(Question).filter_by(topic_id=week3.id).count()
-    assert f"Used by {n} questions" in html
+    assert f"used by {n} question" in html
 
 
 def test_add_topic(lecturer, db):
