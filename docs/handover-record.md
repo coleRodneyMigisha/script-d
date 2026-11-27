@@ -14,8 +14,10 @@
 | Report and closure pack | `deliverables/report`; `docs/` | Examiner; lecturer | PDF and appendices in submission package | At T52 | Submission record |
 
 ## Known issues and deferred work
-- [List only confirmed open issues from docs/issue-log.md.]
-- [List redesign work separately if it is not in the handed-over release.]
+- **I-02, schedule recovery:** the issue log still records this as open. The latest available status entry reports SPI 0.87 in the 27 Nov interim snapshot. Reconcile the final Progress sheet and record the actual closure decision in the status and issue logs before submission. This is a project-control issue, not a confirmed application defect.
+- **UAT observation, not a confirmed defect:** Tester B reported seeing marks and percentages before lecturer release at S6 and S9. Neither row has a marked outcome, and the returned sheet does not establish whether the assessment was already released or the test state had been reset. No root cause or fix is claimed; controlled reproduction was not recorded.
+- **Other UAT feedback:** calendar text movement, time-zone wording, registration-number sign-up friction, and the lecturer's navigation comments are retained in the UAT summary. No further implementation is included in the handed-over scope.
+- No other confirmed open issue is listed in `docs/issue-log.md` at this review.
 
 ## Acceptance context
 The project manager confirms that the lecturer gave verbal acceptance of the deliverables during the UAT on 27 Nov 2026. The returned lecturer UAT sheet contains no signature or written acceptance. This records the verbal decision without presenting it as a signed handover receipt.
