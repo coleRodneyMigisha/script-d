@@ -256,7 +256,7 @@ def build_pdf(filename, title, account, intro, rows):
     for scenario_id, action, expected in rows:
         table_data.append([
             para(scenario_id, "UATHeader"), para(action), para(expected),
-            para("[ ]"), para("[ ]"), para("[ ]"), para(""),
+            para(""), para(""), para(""), para(""),
         ])
 
     table = Table(
