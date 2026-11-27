@@ -148,7 +148,7 @@ The WBS is deliverable-based, with three branches and **16 work packages** (mini
 | 1.2 | Stakeholders and engagement | T05 | 1.5 |
 | 1.3 | Baseline plan | T07–T11 | 4 |
 | 1.4 | Evidence archive | T02; daily | 1 + daily |
-| 1.5 | Control and closure | T26, T39, T45–48; daily | 7 + recurring |
+| 1.5 | Control and closure | T26, T39, T45–48; daily | 7 + 7 recurring |
 | 1.6 | Report and defence | T19, T29, T42, T49–52 | 14.5 |
 | **2** | **script'd application** | | |
 | 2.1 | Requirements and design | T06, T12, T13 | 5 |
@@ -232,6 +232,8 @@ Thirteen risks are scored for probability (P) and impact (I) on a 1–5 scale. S
 | R12 | Printing cost/access variance | 2 | 1 | 2 | Low | 15% contingency | PM |
 | R13 | 27 Nov date rejected; 2 days lost | 1 | 4 | 4 | Low | Seek written decision; 25 Nov fallback | PM |
 
+*P = probability; I = impact; PM = project manager; QA = quality assurance; Dev = developer; Med. = Medium.*
+
 Figure 5 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
 
 ![Figure 5: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
@@ -265,9 +267,9 @@ A task is done only when its acceptance criteria are met and demonstrated, the c
 | Determinism | Same input, same mark | 100% | Passed (19 Nov) |
 | Re-marking | Guide edit updates submissions | 100% | Fixed 23 Nov; 467 tests passed |
 | Submission | Timestamped; late work blocked | 100% | Automated checks; manual UAT incomplete |
-| Access | No student access to guides, peers' results or lecturer pages | 0 failures | Matrix passed; 457 hardening tests |
+| Access | No student access to guides, peers' results or lecturer pages | 0 failures | Matrix passed; 457 hardening tests passed |
 | Release | Open Critical / High defects | 0 / 0 | None confirmed; Tester B visibility observation unverified |
-| UAT | Scenarios passed | ≥90%; 100% after fixes | Not established: 8 Pass, 31 unmarked / 39 |
+| UAT | Scenarios passed | ≥90%; 100% after fixes | Not established: 8 Pass; 0 Fail; 0 inconclusive; 31 unmarked / 39 |
 | Usability | Complete test unaided | ≥2 of 3 | Not established; feedback incomplete |
 | Must requirements | Acceptance criteria passed | 100% | Not established by incomplete UAT |
 | Report | 10–15 pages; parts (a)–(g) | Required | Drafted; final export pending |
