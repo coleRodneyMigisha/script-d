@@ -12,6 +12,7 @@ from flask_login import current_user
 from .extensions import db
 from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
 from .questions import parse_decimal
+from .results import percentage
 from .scoping import parse_uint
 from .views import lecturer, student
 from .marking import mark_answer
@@ -156,6 +157,35 @@ def student_home():
     counts = {u.id: db.session.query(Assessment).filter_by(course_unit_id=u.id, status="published").count()
               for u in units}
     return render_template("student/home.html", units=units, counts=counts)
+
+
+def enrolled_units() -> list[CourseUnit]:
+    return sorted(db.session.query(CourseUnit).filter(CourseUnit.students.any(User.id == current_user.id)).all(),
+                  key=lambda u: u.code)
+
+
+@student.get("/gradebook")
+def gradebook():
+    """CR-UI-08: one student's own marks. Only their submissions are read, only for units they take, and marks appear
+    only after the lecturer has released results."""
+    units = enrolled_units()
+    unit_ids = [u.id for u in units]
+    chosen = parse_uint(request.args.get("unit", ""))
+    shown_ids = [chosen] if chosen in unit_ids else unit_ids
+    assessments = (db.session.query(Assessment).filter(Assessment.course_unit_id.in_(shown_ids),
+                                                       Assessment.status == "published")
+                   .order_by(Assessment.course_unit_id, Assessment.deadline, Assessment.id).all()) if shown_ids else []
+    mine = {s.assessment_id: s for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
+    now, rows = utcnow(), []
+    for a in assessments:
+        sub = mine.get(a.id)
+        released = sub is not None and a.results_released
+        rows.append({
+            "assessment": a, "submission": sub, "released": released, "status": status_of(a, set(mine), now),
+            "score": sub.total_marks if released else None, "total": a.total_marks if released else None,
+            "percent": percentage(sub.total_marks, a.total_marks) if released else None,
+        })
+    return render_template("student/gradebook.html", rows=rows, units=units, chosen=chosen if chosen in unit_ids else None)
 
 
 @student.get("/units/<int:unit_id>")
