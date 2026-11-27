@@ -35,7 +35,7 @@ def teaches(db, username):
 def test_course_units_page_shows_management_forms(client, seeded):
     login(client, *LECTURER_2)
     html = client.get("/lecturer/units").get_data(as_text=True)
-    assert "Add a course unit" in html and "Join a course unit" in html
+    assert "Create a new course unit" in html and "Join an existing course unit" in html
     assert "CSC2205" in html
 
 
@@ -44,7 +44,7 @@ def test_dashboard_keeps_course_cards_and_setup_without_management_forms(client,
     html = client.get("/lecturer/").get_data(as_text=True)
     assert "Your course units" in html
     assert "CSC2101" in html
-    assert "Add a course unit" not in html and "Join a course unit" not in html
+    assert "Create a new course unit" not in html and "Join an existing course unit" not in html
     assert "Course setup" in html
 
 
