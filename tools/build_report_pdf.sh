@@ -9,9 +9,9 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 {
   cat <<'COVER'
-# script'd
+**script'd**
 
-## Software Project Management Report
+**Software Project Management Report**
 
 **Course:** SYE3104 Software Project Management  
 **Institution:** Uganda Christian University  

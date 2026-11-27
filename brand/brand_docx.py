@@ -159,6 +159,50 @@ def style_report_parts(files):
 
     # Table borders, cell padding, header band and alternating body rows.
     document = ET.fromstring(files['word/document.xml'])
+
+    # Keep cover-page text out of the generated table of contents while styling it.
+    for paragraph in document.findall('.//w:p', ns):
+        paragraph_text = ''.join(node.text or '' for node in paragraph.findall('.//w:t', ns)).strip()
+        cover_style = None
+        if paragraph_text == "script'd":
+            cover_style = ('40', True, INK)
+        elif paragraph_text == 'Software Project Management Report':
+            cover_style = ('30', True, INK)
+        elif paragraph_text.startswith('Course:'):
+            cover_style = ('24', False, GREY)
+        elif paragraph_text.startswith('Submission status:'):
+            cover_style = ('22', False, GREY)
+        if cover_style:
+            size, bold, color = cover_style
+            ppr = paragraph.find('w:pPr', ns)
+            if ppr is None:
+                ppr = ET.Element(q('pPr'))
+                paragraph.insert(0, ppr)
+            align = ppr.find('w:jc', ns)
+            if align is None:
+                align = ET.SubElement(ppr, q('jc'))
+            align.set(q('val'), 'center')
+            for run in paragraph.findall('.//w:r', ns):
+                rpr = run.find('w:rPr', ns)
+                if rpr is None:
+                    rpr = ET.Element(q('rPr'))
+                    run.insert(0, rpr)
+                fonts = rpr.find('w:rFonts', ns)
+                if fonts is None:
+                    fonts = ET.SubElement(rpr, q('rFonts'))
+                fonts.set(q('ascii'), 'Inter')
+                fonts.set(q('hAnsi'), 'Inter')
+                run_size = rpr.find('w:sz', ns)
+                if run_size is None:
+                    run_size = ET.SubElement(rpr, q('sz'))
+                run_size.set(q('val'), size)
+                run_color = rpr.find('w:color', ns)
+                if run_color is None:
+                    run_color = ET.SubElement(rpr, q('color'))
+                run_color.set(q('val'), color)
+                if bold and rpr.find('w:b', ns) is None:
+                    ET.SubElement(rpr, q('b'))
+
     for table in document.findall('.//w:tbl', ns):
         tblpr = table.find('w:tblPr', ns)
         if tblpr is None:
