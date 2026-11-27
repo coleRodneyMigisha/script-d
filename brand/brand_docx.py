@@ -164,7 +164,7 @@ def style_report_parts(files):
     for paragraph in document.findall('.//w:p', ns):
         paragraph_text = ''.join(node.text or '' for node in paragraph.findall('.//w:t', ns)).strip()
         cover_style = None
-        if paragraph_text == "script'd":
+        if paragraph_text in ("script'd", "script’d"):
             cover_style = ('40', True, INK)
         elif paragraph_text == 'Software Project Management Report':
             cover_style = ('30', True, INK)
