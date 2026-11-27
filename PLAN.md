@@ -39,7 +39,7 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and signs acceptance. Nothing is role-played or back-dated.
 2. **Changes are recorded as they actually happen**: who raised them, when and how. If no real change happens by Mon 23 Nov, a **clearly labelled HYPOTHETICAL** change analysis is written instead (T37) and never presents a planned scenario as a real event.
 3. **Pre-period work is disclosed.** This plan was first drafted on 11 Nov 2026, the day before the project period. The drafts are kept in `evidence/2026-11-11/` and the report says so.
-4. **AI assistance.** The project used an AI assistant (Claude), mainly to coordinate multiple tasks in parallel so that the individual project simulates working with a small team (planning support, drafting and reviewing documents, and keeping the plan, spreadsheets and logs consistent). All decisions, approvals and the work reported are the recorded. The report discloses the use of AI in line with the UCU examination guidelines (exam instruction 1).
+4. **AI assistance.** The project used an AI assistant (Claude), mainly to coordinate multiple tasks in parallel so that the individual project simulates working with a small team (planning support, drafting and reviewing documents, and keeping the plan, spreadsheets and logs consistent). All decisions and approvals are genuine, and reported work reflects the work actually completed. The report discloses the use of AI in line with the UCU examination guidelines (exam instruction 1).
 5. **No personal data.** Test data is synthetic; UAT testers are identified by role (e.g. "Tester A") in the report; no student numbers, phone numbers or photos of faces in evidence.
 
 ---
@@ -101,10 +101,10 @@ deployment (runs locally); real student data.
 6. Two progress updates sent on time; every change (real or hypothetical) documented through the change process.
 
 ### 1.7 Key assumptions
-- A1. Individual project: the project holds the PM, analyst, developer and tester roles (exam requires individual work).
+- A1. Individual project: the PM, analyst, developer and tester roles are covered within the individual project (exam requires individual work).
 - A2. The lecturer is available for approval on 12 Nov, a change decision on 20 Nov if needed, and UAT/acceptance on 25 Nov (in person or by email).
 - A3. About 6–8.5 focused hours per working day, Monday to Saturday; no work on Sundays (D-14).
-- A4. Printing costs UGX 200–500 per page (student's quote); planned at 500. No data-bundle, transport or hosting costs.
+- A4. Printing costs UGX 200–500 per page (quoted planning range); planned at 500. No data-bundle, transport or hosting costs.
 - A5. Free tools only (Python, Flask, SQLite, Git, LibreOffice); one laptop.
 - A6. 2–3 classmates can act as student testers on 25 Nov.
 - A7. Marking is rule-based (deterministic); no external AI service.
@@ -310,7 +310,7 @@ do not change. Live copy: `script-d_Schedule.xlsx → Schedule`, columns R–S; 
 | Sun 22 Nov | (not worked) | (not worked) |
 | Mon 23 Nov → | as baseline | as baseline |
 
-**Consequences:** the change reserve (6 h) is fully used, so the project handles a real change raised after this date by
+**Consequences:** the change reserve (6 h) is fully used, so a real change raised after this date is handled by
 trading off Should items (T24, T33) or analyses it as hypothetical (T37). **T28** is dropped (optional keyword marking).
 M2, M3 and M5 slip one day each; M4 and M6–M8 keep their dates.
 
@@ -485,7 +485,7 @@ regression after every change; scripted UAT with sign-off. Defects are logged in
 
 Every email or message sent or received is saved (PDF or screenshot) in that day's evidence folder.
 
-**WhatsApp** is a working channel with the lecturer (he replied there on 13 Nov). The project confirms anything agreed on WhatsApp by email the same day and saves it as a screenshot with phone numbers hidden (R10).
+**WhatsApp** is a working channel with the lecturer (he replied there on 13 Nov). Anything agreed on WhatsApp is confirmed by email the same day and saved as a screenshot with phone numbers hidden (R10).
 
 ---
 
@@ -513,8 +513,8 @@ approval meeting on 12 Nov) is part of the initial scope, not a change request.
 | | | | | | | | | | | |
 
 ### 10.3 Known candidate: paper-based assessments (risk R04)
-During planning the project identified that lecturers may want to use script'd with **hard-copy tests**. They are
-**not** in scope. The project logs them as a change only if a stakeholder requests them after the baseline; the
+During planning, the possibility was identified that lecturers may want to use script'd with **hard-copy tests**. They are
+**not** in scope. They are logged as a change only if a stakeholder requests them after the baseline; the
 pre-assessment below then starts the impact analysis:
 
 | Option | Content | Extra effort | Note |
