@@ -13,6 +13,22 @@ def rows(html):
     return len(re.findall(r'<td class="rich">', html))
 
 
+def test_course_unit_landing_has_no_sidebar_and_role_appropriate_unit_actions(client, seeded):
+    login(client, *LECTURER)
+    lecturer_page = client.get("/units").get_data(as_text=True)
+    assert "script'd" in lecturer_page
+    assert "CSC2101" in lecturer_page and "CSC2205" in lecturer_page
+    assert "sidebar" not in lecturer_page
+    assert 'action="/lecturer/unit"' in lecturer_page
+    logout(client)
+    login(client, *STUDENT)
+    student_page = client.get("/units").get_data(as_text=True)
+    assert "script'd" in student_page
+    assert "CSC2101" in student_page
+    assert "sidebar" not in student_page
+    assert 'href="/student/units/' in student_page
+
+
 def test_lecturer_with_two_units_must_choose_before_using_unit_pages(client, seeded):
     login(client, *LECTURER)
     for url in ("/lecturer/topics", "/lecturer/questions", "/lecturer/assessments"):
