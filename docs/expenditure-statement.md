@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---|
 | UAT printing (B02) | 4,000 | 1,400 | 2,600 | Initial printing of 4 copies cost UGX 800; additional printing on 27 Nov cost UGX 600 |
 | Acceptance and handover forms (B03) | 1,000 | 0 | 1,000 | No payment has been confirmed for these forms in the current record |
-| Mobile data (B10, 20 Nov) | 0 | 550 | -550 | Already recorded in the workbook; identify the supporting receipt or note filename |
+| Mobile data (B10, 20 Nov) | 0 | 550 | -550 | Already recorded in the workbook; Supporting screenshot: evidence/2026-11-27/2026-11-27_receipt_mobile-data-UGX-550.jpeg; transaction dated 20 Nov |
 | Total cash | 5,000 | 1,950 | 3,050 | Workbook base estimate includes B01 at zero actual; contingency is separate |
 
 Payments, purchases and agreements: confirmed UAT printing is UGX 1,400, comprising UGX 800 for the initial four copies and UGX 600 for additional printing on 27 Nov. The workbook records UGX 550 for mobile data on 20 Nov. No acceptance/handover printing payment, contracts, software purchase or hosting payment is confirmed in the current project snapshot. The UGX 550 supporting evidence filename remains to be added.

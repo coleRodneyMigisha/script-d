@@ -112,6 +112,7 @@
 | 27 Nov | `evidence/2026-11-27/lecturer_v2.pdf` | Revised lecturer UAT sheet PDF |
 | 27 Nov | `evidence/2026-11-27/student_01_v2.pdf` | Revised student Tester A UAT sheet PDF |
 | 27 Nov | `evidence/2026-11-27/student_02_v2.pdf` | Revised student Tester B UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_receipt_mobile-data-UGX-550.jpeg` | Screenshot supporting the UGX 550 mobile-data expenditure recorded on 20 Nov |
 
 ## 2. Folder and evidence coverage check
 
