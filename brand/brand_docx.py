@@ -160,9 +160,25 @@ def style_report_parts(files):
     # Table borders, cell padding, header band and alternating body rows.
     document = ET.fromstring(files['word/document.xml'])
 
+    # Start the contents, report body and appendices on deliberate new pages.
+    page_break_headings = {
+        'Table of Contents',
+        'Report sections 1–5: introduction and parts (a)–(d)',
+        'Appendices and supporting evidence',
+    }
+
     # Keep cover-page text out of the generated table of contents while styling it.
     for paragraph in document.findall('.//w:p', ns):
         paragraph_text = ''.join(node.text or '' for node in paragraph.findall('.//w:t', ns)).strip()
+
+        if paragraph_text in page_break_headings:
+            ppr = paragraph.find('w:pPr', ns)
+            if ppr is None:
+                ppr = ET.Element(q('pPr'))
+                paragraph.insert(0, ppr)
+            if ppr.find('w:pageBreakBefore', ns) is None:
+                ET.SubElement(ppr, q('pageBreakBefore'))
+
         cover_style = None
         if paragraph_text in ("script'd", "script’d"):
             cover_style = ('40', True, INK)
