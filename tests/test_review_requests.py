@@ -68,3 +68,27 @@ def test_topic_form_marks_week_and_title_required(client, seeded):
     assert 'id="week" name="week" required' in html
     assert re.search(r'<input class="blank" id="title" name="title"[^>]* required', html)
     assert 'novalidate' in html
+
+
+# ---- CR-UI-05 questions
+def test_question_without_a_topic_saves_nothing(client, seeded, db):
+    c = as_lecturer(client)
+    before = db.session.query(Question).count()
+    r = c.post("/lecturer/questions", data={"type": "true_false", "body": "Q?", "marks": "1", "tf": "true",
+                                            "topic": "", "_csrf": token(c, "/lecturer/questions")})
+    html = r.get_data(as_text=True)
+    assert r.status_code == 400 and "Choose the topic this question belongs to." in html
+    assert 'aria-describedby="topic-error"' in html and "Q?" in html
+    assert db.session.query(Question).count() == before
+
+
+def test_topic_is_the_first_field_and_starts_empty(client, seeded):
+    html = as_lecturer(client).get("/lecturer/questions").get_data(as_text=True)
+    assert "Choose a topic</option>" in html and html.index('id="topic"') < html.index('id="body"')
+
+
+def test_rich_text_allows_only_bold_and_italic():
+    from scriptd.questions import rich
+    assert str(rich("a **b** and *c*")) == "a <strong>b</strong> and <em>c</em>"
+    assert "<script>" not in str(rich("<script>alert(1)</script> **x**"))
+    assert "&lt;script&gt;" in str(rich("<script>"))
