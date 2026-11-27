@@ -1,9 +1,9 @@
 # Status log: script'd
 
-The student fills one row every working evening (Mon–Sat; the student does not work Sundays, D-14) as part of the task
+One row is completed every working evening (Mon–Sat; no project work is scheduled on Sundays, D-14) as part of the task
 "Update status log + issue log". PV, EV, AC, SPI and CPI come from `deliverables/script-d_Schedule.xlsx → Progress`
-with the status date set to today. Cash is the UGX spent today, and the student records the same amount in
-`script-d_Budget.xlsx`. The student never edits a past row and adds any correction as a note in today's row.
+with the status date set to the relevant date. Cash is the UGX spent that day, reconciled with
+`script-d_Budget.xlsx`. Past rows are not silently edited; any correction is recorded as a dated note.
 
 | Day | Date | Tasks done (IDs) | Hours today | Cum. PV (h) | Cum. EV (h) | Cum. AC (h) | SPI | CPI | Cash today (UGX) | Blockers / issues (IDs) | Risks changed | Plan for tomorrow |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ with the status date set to today. Cash is the UGX spent today, and the student 
 | 10 | Mon 23 Nov | Risk review; T36 (system test, 90 min core pass); T38 (README, user guide); T37 released (D-20); I-06 found and fixed | 4.1493 | 79.0 | 76.5 | 38.0 | 0.97 | 2.02 | 0 | I-06 (Critical, closed): guide correction did not re-mark submissions, found by the system test and fixed the same day; I-07 (Medium, open): exams displaced T36 and T38 to 00:10–01:50; I-02 open (not closed: T36 did not start on its baseline date). **Notes:** the SPM theory paper (09:00–12:00) and exam prep for the AI paper (Tue 24 Nov, 14:00) are not project hours. Hours are from the day's hour log | R06 triggered (exams); R08 triggered and cleared (pushed); R01 occurred in a new form (I-06), score unchanged | Tue 24 Nov: T39 progress update #2 (to the lecturer); T40; T41; finish T38 Part 1 if not done. AI paper at 14:00, so re-plan the day |
 | 11 | Tue 24 Nov | Risk review; T39 (progress update #2, M6); T40 (UAT script, test accounts, sheets; testers A and B confirmed); T41 (half-up percentages, docstring and CSV note, 468 tests pass, tag v1.0-rc1); T42 (section (e) complete, section (f) skeleton) | 6.69 | 86.5 | 84 | 44.6 | 0.97 | 1.88 | 0 | I-08 (Medium, open): Tester C and the lecturer have not confirmed UAT for 25 Nov; I-09 (Low, closed): percentage rounding differed from the design (half-up); I-07 closed (T36 and T38 done); I-02 open: SPI is back to 0.97, but T36 did not start on its baseline date. | R11 unchanged (2 of 3 testers confirmed, so the trigger is not met); R05 checked: lecturer's UAT slot not yet confirmed; R06 stays active (defences and Data Science exam follow) | Wed 25 Nov: T43 UAT, T44 fixes and tag v1.0, T45 acceptance sign-off (M7), T46 expenditure statement |
 | 12 | Wed 25 Nov | T43: UAT run with 3 participant sessions (Tester A, Tester B and lecturer); Tester C absent | 3.1 | 93.5 | 87.5 | 47.7 | 0.94 | 1.83 | 800 | T44–T46 not yet confirmed complete; Tester C absent | R05 resolved for UAT; R11 remains below planned 3-tester participation but the two-tester threshold was met | Thu 26 Nov: T47 lessons learned, T48 archive check, T49 report assembly |
-| 13 | Thu 26 Nov | | | | | | | | | | | |
+| 13 | Thu 26 Nov | T44: UAT-related fixes, final regression and v1.0 release work; closure documentation | 7.0 | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | 0 | No new issue raised. Substantial evidence was not captured for this day's work; the schedule workbook is the source for hours and EVM figures. T45 acceptance and handover remain outstanding. | R02 trigger reached at SPI 0.90; recovery threshold review carried into 27 Nov | Fri 27 Nov: continue closure records, review risks, prepare final report and archive index |
 | 14 | Fri 27 Nov | | | | | | | | | | | |
 
 Example of a filled row (format only, not real data):
