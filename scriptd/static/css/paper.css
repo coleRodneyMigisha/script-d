@@ -1958,6 +1958,21 @@ tbody tr:last-child td {
 }
 .landing-signout { margin-top: 32px; }
 .landing-signout button { margin: 0; }
+.landing-section {
+  margin: 0 auto 34px;
+}
+.landing-section h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 20px;
+}
+.landing-browse .helper {
+  max-width: 620px;
+  margin: 0 auto 20px;
+}
+.landing-unit-browse {
+  min-height: 150px;
+}
 @keyframes landing-arrive {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
@@ -1965,4 +1980,17 @@ tbody tr:last-child td {
 @media (max-width: 640px) {
   .unit-landing-shell { padding: 24px 16px; }
   .landing-unit { min-height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unit-landing-header,
+  .landing-unit-form .landing-unit,
+  .unit-landing-grid > .landing-unit {
+    animation: none;
+    transition: none;
+  }
+  .landing-unit:hover,
+  .landing-unit:focus-visible {
+    transform: none;
+  }
 }
