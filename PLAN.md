@@ -33,7 +33,7 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 | (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | section 10, section 11 | Progress updates #1 (19 Nov) & #2 (24 Nov), issue log, change log |
 | (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | section 13 | Closure pack (T45–T48) |
 | (g) Defence | 6 (evidence 4, response 2) | Explain key decisions; respond to examiner-proposed delay, cost increase or scope change | section 15 | Defence notes (T51) |
-| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Submitted 27 Nov (M8) |
+| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Planned for 27 Nov (M8); submission remains pending, official deadline Wed 2 Dec 2026 |
 
 ### 0.1 Integrity rules for this project
 1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and gives the deliverable-acceptance decision. Acceptance may be verbal when accurately recorded with its date, context and evidence limitation; never present it as a signature. Nothing is role-played or back-dated.
