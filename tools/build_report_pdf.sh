@@ -22,7 +22,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 **Submission status:** Prepared for submission. The report, editable workbooks and evidence folder are not recorded as submitted until the submission is made.
 
-\\newpage
+\newpage
 
 COVER
 
@@ -61,7 +61,7 @@ COVER
    - Evidence and defence integrity
 9. Appendices and supporting evidence
 
-\\newpage
+\newpage
 
 CONTENTS
 
