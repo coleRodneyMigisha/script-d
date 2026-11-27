@@ -13,4 +13,4 @@ Rules
 
 Folders
 - `2026-11-11/`: pre-period planning drafts (prepared the day before the 14-day period; disclosed in the report)
-- `2026-11-16/`: the lecturer's written go-ahead on the charter (email of 16 Nov 08:10), recorded 17 Nov; the original PDF stays out of git
+- `2026-11-16/`: the lecturer's email reply on the charter thread (event time 16 Nov 08:10), represented by the redacted reply PDF and the PM's file note. The reply was recorded and printed to PDF on 17 Nov; the original unredacted email PDF stays out of Git.
