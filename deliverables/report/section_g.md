@@ -8,18 +8,18 @@ The application uses Flask, SQLite and server-rendered templates. Test data is s
 
 ## 2. Key decisions and their rationale
 
-| Decision | Rationale and trade-off | Evidence |
+| Decision | Reason | Evidence |
 |---|---|---|
-| Keep the product deliberately small | Prioritise full project delivery and PM evidence over extra features | D-02; PLAN.md §1.5 |
-| Use a deliverable-based WBS and linked schedule | Track packages, dependencies, milestones and critical path | PLAN.md §§3–4; Schedule workbook |
-| Track effort separately from cash | Track unpaid effort separately from UGX cash costs | D-05; Budget workbook |
-| Keep a six-hour recovery/change window | Provide recovery/change capacity; used for recovery after lost day | D-06, D-13; I-02, I-04 |
-| Retain the original baseline after the lost day | Retain baseline to expose schedule variance | D-13; I-02 |
-| Take Sundays off and extend the working calendar to 27 Nov | Keep Sundays free while retaining 14 working days; calendar change submitted | D-14, CR-01, D-16 |
-| Add course units and lecturer add/join capability | Support multi-unit teaching; changes recorded and treated as approved | CR-03, CR-04, D-19 |
-| Gate registration-based sign-up with a pre-loaded list | Prevent role self-selection and reduce access risk | CR-05, D-19; signup tests |
-| Keep results hidden until lecturer release | Keep results private until lecturer release | Results tests and UAT script |
-| Use a local, server-rendered stack | Reduce setup and integration time | D-07 |
+| Limit product scope | Prioritise project delivery and PM evidence | D-02; PLAN §1.5 |
+| Use deliverable WBS / linked schedule | Track work, dependencies and critical path | PLAN §§3–4; Schedule |
+| Separate effort and cash | Show unpaid labour and UGX costs | D-05; Budget |
+| Hold 6 h reserve | Recovery capacity; used after lost day | D-06, D-13; I-02, I-04 |
+| Retain baseline after delay | Preserve schedule variance | D-13; I-02 |
+| Keep Sundays free; extend to 27 Nov | Retain 14 working days | D-14, CR-01, D-16 |
+| Add course units and lecturer add/join | Support multi-unit teaching | CR-03/04; D-19 |
+| Restrict sign-up to pre-loaded IDs | Prevent role self-selection | CR-05; signup tests |
+| Hide results until release | Protect result confidentiality | Results tests; UAT |
+| Use local server-rendered stack | Reduce setup and integration | D-07 |
 
 ## 3. Schedule and cost control
 
