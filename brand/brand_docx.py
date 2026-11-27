@@ -71,6 +71,168 @@ def footer_xml():
             f'{run("Page ")}{field("PAGE")}{run(" of ")}{field("NUMPAGES")}</w:p></w:ftr>')
 
 
+
+
+def style_report_parts(files):
+    """Set consistent report typography and restrained table formatting."""
+    import xml.etree.ElementTree as ET
+
+    ET.register_namespace('w', W_NS)
+    ns = {'w': W_NS}
+    q = lambda tag: f'{{{W_NS}}}{tag}'
+
+    # Body and heading styles. Word sizes are stored in half-points.
+    styles = ET.fromstring(files['word/styles.xml'])
+    style_sizes = {
+        'Normal': ('24', False, '243047'),
+        'BodyText': ('24', False, '243047'),
+        'Title': ('36', True, INK),
+        'Subtitle': ('22', False, GREY),
+        'Heading1': ('32', True, INK),
+        'Heading2': ('28', True, INK),
+        'Heading3': ('24', True, INK),
+    }
+    for style in styles.findall('w:style', ns):
+        style_id = style.get(q('styleId'))
+        if style_id not in style_sizes:
+            continue
+        size, bold, color = style_sizes[style_id]
+        rpr = style.find('w:rPr', ns)
+        if rpr is None:
+            rpr = ET.SubElement(style, q('rPr'))
+        fonts = rpr.find('w:rFonts', ns)
+        if fonts is None:
+            fonts = ET.SubElement(rpr, q('rFonts'))
+        for attr in ('ascii', 'hAnsi', 'cs', 'eastAsia'):
+            fonts.set(q(attr), 'Inter')
+        sz = rpr.find('w:sz', ns)
+        if sz is None:
+            sz = ET.SubElement(rpr, q('sz'))
+        sz.set(q('val'), size)
+        if bold:
+            b = rpr.find('w:b', ns)
+            if b is None:
+                b = ET.SubElement(rpr, q('b'))
+        else:
+            b = rpr.find('w:b', ns)
+            if b is not None:
+                rpr.remove(b)
+        col = rpr.find('w:color', ns)
+        if col is None:
+            col = ET.SubElement(rpr, q('color'))
+        col.set(q('val'), color)
+        if style_id in ('Normal', 'BodyText'):
+            ppr = style.find('w:pPr', ns)
+            if ppr is None:
+                ppr = ET.SubElement(style, q('pPr'))
+            spacing = ppr.find('w:spacing', ns)
+            if spacing is None:
+                spacing = ET.SubElement(ppr, q('spacing'))
+            spacing.set(q('after'), '140')
+            spacing.set(q('line'), '300')
+            spacing.set(q('lineRule'), 'auto')
+        elif style_id.startswith('Heading') or style_id == 'Title':
+            ppr = style.find('w:pPr', ns)
+            if ppr is None:
+                ppr = ET.SubElement(style, q('pPr'))
+            keep = ppr.find('w:keepNext', ns)
+            if keep is None:
+                ET.SubElement(ppr, q('keepNext'))
+
+    files['word/styles.xml'] = ET.tostring(styles, encoding='utf-8', xml_declaration=True)
+
+    # Table borders, cell padding, header band and alternating body rows.
+    document = ET.fromstring(files['word/document.xml'])
+    for table in document.findall('.//w:tbl', ns):
+        tblpr = table.find('w:tblPr', ns)
+        if tblpr is None:
+            tblpr = ET.Element(q('tblPr'))
+            table.insert(0, tblpr)
+
+        borders = tblpr.find('w:tblBorders', ns)
+        if borders is None:
+            borders = ET.SubElement(tblpr, q('tblBorders'))
+        for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+            node = borders.find(f'w:{edge}', ns)
+            if node is None:
+                node = ET.SubElement(borders, q(edge))
+            node.set(q('val'), 'single')
+            node.set(q('sz'), '4')
+            node.set(q('space'), '0')
+            node.set(q('color'), 'D7DFEA')
+
+        margins = tblpr.find('w:tblCellMar', ns)
+        if margins is None:
+            margins = ET.SubElement(tblpr, q('tblCellMar'))
+        for side, value in (('top', '90'), ('bottom', '90'), ('start', '110'), ('end', '110')):
+            node = margins.find(f'w:{side}', ns)
+            if node is None:
+                node = ET.SubElement(margins, q(side))
+            node.set(q('w'), value)
+            node.set(q('type'), 'dxa')
+
+        rows = table.findall('w:tr', ns)
+        for row_index, row in enumerate(rows):
+            trpr = row.find('w:trPr', ns)
+            if trpr is None:
+                trpr = ET.Element(q('trPr'))
+                row.insert(0, trpr)
+            if trpr.find('w:cantSplit', ns) is None:
+                ET.SubElement(trpr, q('cantSplit'))
+            if row_index == 0 and trpr.find('w:tblHeader', ns) is None:
+                ET.SubElement(trpr, q('tblHeader'))
+
+            for cell in row.findall('w:tc', ns):
+                tcpr = cell.find('w:tcPr', ns)
+                if tcpr is None:
+                    tcpr = ET.Element(q('tcPr'))
+                    cell.insert(0, tcpr)
+                valign = tcpr.find('w:vAlign', ns)
+                if valign is None:
+                    valign = ET.SubElement(tcpr, q('vAlign'))
+                valign.set(q('val'), 'center')
+
+                shade = None
+                if row_index == 0:
+                    shade = '1B2A4A'
+                elif row_index % 2 == 0:
+                    shade = 'F3F6FA'
+                if shade:
+                    shd = tcpr.find('w:shd', ns)
+                    if shd is None:
+                        shd = ET.SubElement(tcpr, q('shd'))
+                    shd.set(q('fill'), shade)
+                    shd.set(q('val'), 'clear')
+
+                for run in cell.findall('.//w:r', ns):
+                    rpr = run.find('w:rPr', ns)
+                    if rpr is None:
+                        rpr = ET.Element(q('rPr'))
+                        run.insert(0, rpr)
+                    fonts = rpr.find('w:rFonts', ns)
+                    if fonts is None:
+                        fonts = ET.SubElement(rpr, q('rFonts'))
+                    fonts.set(q('ascii'), 'Inter')
+                    fonts.set(q('hAnsi'), 'Inter')
+                    size = rpr.find('w:sz', ns)
+                    if size is None:
+                        size = ET.SubElement(rpr, q('sz'))
+                    size.set(q('val'), '20')  # 10 pt tables remain readable without crowding.
+                    if row_index == 0:
+                        bold = rpr.find('w:b', ns)
+                        if bold is None:
+                            ET.SubElement(rpr, q('b'))
+                        color = rpr.find('w:color', ns)
+                        if color is None:
+                            color = ET.SubElement(rpr, q('color'))
+                        color.set(q('val'), 'FFFFFF')
+                    elif rpr.find('w:color', ns) is None:
+                        color = ET.SubElement(rpr, q('color'))
+                        color.set(q('val'), '243047')
+
+    files['word/document.xml'] = ET.tostring(document, encoding='utf-8', xml_declaration=True)
+
+
 def brand(src, dst, label):
     zin = zipfile.ZipFile(src)
     files = {n: zin.read(n) for n in zin.namelist()}
@@ -107,6 +269,8 @@ def brand(src, dst, label):
         f'<Relationship Id="rIdBrandLogo" Type="{R_NS}/image" Target="media/brand-header-logo.png"/>'
         '</Relationships>').encode()
     files['word/media/brand-header-logo.png'] = LOGO.read_bytes()
+
+    style_report_parts(files)
 
     ct = files['[Content_Types].xml'].decode()
     if 'Extension="png"' not in ct:
