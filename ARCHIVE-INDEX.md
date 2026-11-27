@@ -126,12 +126,12 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 
 1. Record the 17 Nov evidence gap as a genuine limitation. No further evidence search or reconstruction is required; do not create retrospective records.
 2. Keep the 26 Nov evidence gap explicit. Do not create backdated records or imply that evidence exists.
-3. Screen the PDFs and screenshots for personal data before final submission. The Git tree inventory cannot establish that image or document contents are free of names, IDs, phone numbers, email addresses or faces.
-4. Review the 23–25 Nov screenshot filenames whose embedded timestamps fall on the following calendar date. Retain the original paths unless there is a documented reason to change them; explain the date discrepancy in the report if relevant.
+3. Screen the PDFs and screenshots for personal data before final submission. The Git tree inventory cannot establish that image or document contents are free of names, IDs, phone numbers, email addresses or faces. The initial PDF text scan has identified possible personal-data exposures that need to be checked against the actual tracked files.
+4. The 23–25 Nov screenshot timestamps have been explained: the screenshots were captured after the relevant workday but relate to the earlier day's work. Their original paths are retained; this is a documented timing explanation, not an unresolved filing error.
 5. Complete the 27 Nov UAT sheets and summary only after the participants return feedback and regression evidence is captured. Do not treat blank replacement sheets as UAT results.
 6. Reconcile the evidence README's folder notes with the actual inventory. Its current folder note for 16 Nov does not fully describe the file placement and says the written go-ahead was recorded 17 Nov.
 
 ## 4. T48 completion status
 
-**Draft index created; T48 remains open.** The tracked-file inventory and known evidence gaps are recorded. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The privacy/content screen and the screenshot-date review remain outstanding. T48 must not be marked done until those checks are performed and the final evidence set is confirmed.
+**Draft index created; T48 remains open.** The tracked-file inventory and known evidence gaps are recorded. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The screenshot timing explanation is recorded. The privacy/content screen remains outstanding, including verification of possible personal-data matches from the initial PDF text scan. T48 must not be marked done until that check and the final evidence-set confirmation are complete.
 
