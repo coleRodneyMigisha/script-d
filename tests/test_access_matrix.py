@@ -43,6 +43,7 @@ STUDENT_OWN = row(LOGIN, OK, 404, 404, 403, 403)              # needs to own the
 
 EXPECTED = {
     "auth.login": PUBLIC, "auth.signup": PUBLIC, "auth.logout": row(LOGIN, LOGIN, LOGIN, LOGIN, LOGIN, LOGIN), "main.index": ANY_USER,
+    "main.unit_landing": ANY_USER, "student.enroll_unit": row(LOGIN, OK, OK, OK, 403, 403),
     "lecturer.home": LECTURER_OWN_UNIT, "lecturer.results_index": LECTURER_OWN_UNIT, "lecturer.units": LECTURER_OWN_UNIT, "lecturer.topics": LECTURER_OWN_UNIT, "lecturer.questions": LECTURER_OWN_UNIT,
     "lecturer.assessments": LECTURER_OWN_UNIT, "lecturer.new_assessment": LECTURER_OWN_UNIT,
     "lecturer.add_topic": LECTURER_OWN_UNIT, "lecturer.add_question": LECTURER_OWN_UNIT,
