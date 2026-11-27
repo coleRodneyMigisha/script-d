@@ -1,15 +1,83 @@
 {% extends "base.html" %}
 {% block title %}Calendar · script'd{% endblock %}
 {% block content %}
-<h1>Calendar</h1>
-<p class="lead">When each assessment opens and closes, in date order. All times are East Africa Time.</p>
-<ol class="cards">
-{% for a, state in rows %}
-  <li><h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="badge{{ ' ok' if state == 'Submitted' }}">{{ state }}</span></h2>
-    <p class="meta"><span>{{ a.course_unit.code }}</span><span>{{ a.type|capitalize }}</span></p>
-    <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p></li>
-{% else %}
-  <li class="pencil">No assessment has been published for your units yet.</li>
-{% endfor %}
-</ol>
+<div class="page-header calendar-heading">
+  <div>
+    <h1>Calendar</h1>
+    <p class="lead">Your assessment schedule, in East Africa Time.</p>
+  </div>
+  <a class="stamp secondary" href="{{ url_for('student.calendar') }}">Today</a>
+</div>
+
+<section class="calendar panel" aria-label="Assessment calendar">
+  <div class="calendar-toolbar">
+    <a class="calendar-nav" href="{{ url_for('student.calendar', month=previous_month.strftime('%Y-%m')) }}" aria-label="Previous month">‹</a>
+    <h2>{{ first.strftime('%B %Y') }}</h2>
+    <a class="calendar-nav" href="{{ url_for('student.calendar', month=next_month.strftime('%Y-%m')) }}" aria-label="Next month">›</a>
+  </div>
+
+  <div class="calendar-grid" role="grid" aria-label="{{ first.strftime('%B %Y') }}">
+    {% for weekday in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+      <div class="calendar-weekday" role="columnheader"><span class="weekday-long">{{ weekday }}</span><span class="weekday-short">{{ weekday[:3] }}</span></div>
+    {% endfor %}
+    {% for week in weeks %}
+      {% for day in week %}
+        {% set day_events = by_day.get(day, []) %}
+        <div class="calendar-day{{ ' outside' if day.month != first.month }}{{ ' today' if day == today }}{{ ' selected' if day == selected }}" role="gridcell" aria-selected="{{ 'true' if day == selected else 'false' }}">
+          <a class="calendar-date" href="{{ url_for('student.calendar', month=first.strftime('%Y-%m'), date=day.isoformat()) }}"{% if day == today %} aria-current="date"{% endif %}>
+            <span>{{ day.day }}</span>
+            {% if day == today %}<span class="sr">Today</span>{% endif %}
+          </a>
+          <div class="calendar-events">
+            {% for event in day_events[:3] %}
+              {% set a = event.assessment %}
+              <a class="calendar-event {{ event.state|lower|replace(' ', '-') }}" href="{{ url_for('student.assessment_page', assessment_id=a.id) }}" title="{{ a.title }}: {{ event.state }}">
+                <span>{{ a.title }}</span>
+              </a>
+            {% endfor %}
+            {% if day_events|length > 3 %}<span class="calendar-more">+{{ day_events|length - 3 }} more</span>{% endif %}
+          </div>
+          {% if day_events %}<span class="sr">{{ day_events|length }} assessment{{ 's' if day_events|length != 1 }}</span>{% endif %}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <div class="calendar-legend" aria-label="Assessment status legend">
+    <span><i class="legend-dot upcoming"></i> Upcoming</span>
+    <span><i class="legend-dot open"></i> Open</span>
+    <span><i class="legend-dot submitted"></i> Submitted</span>
+    <span><i class="legend-dot closed"></i> Closed</span>
+  </div>
+</section>
+
+<section class="calendar-details panel" aria-labelledby="selected-date-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Selected day</p>
+      <h2 id="selected-date-heading">{{ selected.strftime('%A, %-d %B %Y') }}</h2>
+    </div>
+    <span class="small">{{ selected_events|length }} assessment{{ 's' if selected_events|length != 1 else '' }}</span>
+  </div>
+  {% if selected_events %}
+    <ul class="calendar-agenda">
+      {% for event in selected_events %}
+        {% set a = event.assessment %}
+        <li>
+          <div>
+            <a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}"><strong>{{ a.title }}</strong></a>
+            <p class="meta">{{ a.course_unit.code }} · {{ a.type|capitalize }}</p>
+            <p class="small">Opens {{ event.opens.strftime('%-d %b, %H:%M') }} · Closes {{ event.closes.strftime('%-d %b, %H:%M') }}</p>
+          </div>
+          <span class="badge{{ ' ok' if event.state == 'Submitted' }}">{{ event.state }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="pencil">Nothing scheduled for this day.</p>
+  {% endif %}
+</section>
+{% if event_count == 0 %}
+  <p class="small pencil">No published assessments are scheduled for your course units yet.</p>
+{% endif %}
 {% endblock %}
