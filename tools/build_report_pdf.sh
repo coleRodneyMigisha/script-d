@@ -9,9 +9,9 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 {
   cat <<'COVER'
-**script'd**
+# script’d
 
-**Software Project Management Report**
+## Software Project Management Report
 
 **Course:** SYE3104 Software Project Management  
 **Institution:** Uganda Christian University  
@@ -22,9 +22,48 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 **Submission status:** Prepared for submission. The report, editable workbooks and evidence folder are not recorded as submitted until the submission is made.
 
-\newpage
+\\newpage
 
 COVER
+
+  cat <<'CONTENTS'
+# Table of Contents
+
+1. Introduction and project summary
+2. Project charter (part a)
+3. Stakeholders, engagement and roles (part b)
+4. WBS, schedule and budget (part c)
+   - 4.1 Work breakdown structure
+   - 4.2 Schedule
+   - 4.3 Budget
+5. Risk, communication and quality (part d)
+   - 5.1 Risk register
+   - 5.2 Communication plan
+   - 5.3 Quality plan and acceptance criteria
+6. Execution and control (part e)
+   - How the work was run
+   - Progress against the baseline
+   - Issues and corrective action
+   - Change control
+   - UAT, release and test evidence
+   - Evidence references
+7. Closing (part f)
+   - Acceptance
+   - Handover
+   - Planned versus actual
+   - Lessons learned
+   - Archive index
+8. Defence (part g)
+   - Project summary and key decisions
+   - Schedule and cost control
+   - Change control and learning
+   - Responses to examiner scenarios
+   - Evidence and defence integrity
+9. Appendices and supporting evidence
+
+\\newpage
+
+CONTENTS
 
   cat "$REPORT_DIR/sections_a-d.md"
   printf '\n\n'
