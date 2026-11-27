@@ -19,10 +19,12 @@
 \subsubsectionfont{\color{scriptNavy}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
-\renewcommand{\arraystretch}{0.88}
-\setlength{\tabcolsep}{3.5pt}
-\setlength{\LTpre}{3pt}
-\setlength{\LTpost}{6pt}
+% Give wrapped table cells room to breathe; avoid compressed adjacent rows.
+\renewcommand{\arraystretch}{1.15}
+\setlength{\extrarowheight}{2pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{8pt}
 \AtBeginEnvironment{longtable}{\small\rowcolors{2}{scriptPale}{white}}
 \setkeys{Gin}{width=\linewidth,height=0.28\textheight,keepaspectratio}
 \AtBeginDocument{\fontsize{10.5}{12.1}\selectfont}
