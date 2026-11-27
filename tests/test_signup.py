@@ -51,7 +51,7 @@ def test_username_is_the_normalised_number_and_can_sign_in_again(client, seeded,
     assert db.session.query(User).filter_by(username="S24B23/006").count() == 1
     logout(client)
     r = login(client, "S24B23/006", "long-enough-pw")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
 
 
 def test_password_is_hashed(client, seeded, db):
