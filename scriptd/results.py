@@ -2,7 +2,7 @@
 import csv
 import io
 
-from flask import Response, abort, g, redirect, render_template, request, url_for
+from flask import Response, abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
@@ -101,6 +101,14 @@ def performance_summaries(assessment, submissions):
         })
 
     return question_rows, topic_rows
+
+
+@lecturer.get("/results", endpoint="results_index")
+def results_index():
+    """CR-UI-07: the sidebar Results page, listing published assessments for the chosen unit."""
+    rows = (db.session.query(Assessment).filter_by(course_unit_id=g.unit.id, status="published")
+            .order_by(Assessment.deadline.desc(), Assessment.id.desc()).all())
+    return render_template("lecturer/results_index.html", rows=rows)
 
 
 @lecturer.get("/assessments/<int:assessment_id>/results")
@@ -207,6 +215,8 @@ def override_answer(answer_id):
     answer.overridden_at = utcnow()
     submission.recompute_total()  # DM-9: the only place a total changes
     db.session.commit()
+    flash(f"Saved: {submission.student.username}, mark {answer.override_marks} of {top} "
+          f"(automatic mark {answer.auto_marks} is kept). Total is now {submission.total_marks}.")
     return redirect(url_for("lecturer.script", submission_id=submission.id))
 
 
@@ -216,6 +226,7 @@ def release(assessment_id):
     assessment = in_unit(Assessment, assessment_id)
     assessment.results_released = True
     db.session.commit()
+    flash("Results released. Students can now see their marks and the correct answers.")
     return redirect(url_for("lecturer.results", assessment_id=assessment.id))
 
 
