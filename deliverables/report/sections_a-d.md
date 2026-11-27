@@ -1,10 +1,10 @@
 # Report sections 1–5: introduction and parts (a)–(d)
 
-*Draft for T19, written 21 Nov 2026 from PLAN.md (baseline v1.1), the logs in `docs/` and the schedule and budget workbooks. Figures are as at the close of 20 Nov. Check every number against the source before T49 (assemble final report).*
+**Project:** script'd  |  **Report date:** 27 November 2026  |  **Baseline:** v1.1
 
 ## 1. Introduction and project summary
 
-script'd is a small web application in which a lecturer records the topics covered in class, builds tests, assignments and exams from topic-tagged questions, and has every student submission marked automatically against one marking guide. I planned, built, controlled and closed it alone over 14 working days, Thursday 12 November to Friday 27 November 2026, Monday to Saturday. I do not work on Sundays, my Sabbath (D-14, CR-01).
+script'd is a small web application in which a lecturer records the topics covered in class, builds tests, assignments and exams from topic-tagged questions, and has every student submission marked automatically against one marking guide. I planned, built and controlled it alone over 14 working days, Thursday 12 November to Friday 27 November 2026, Monday to Saturday. I do not work on Sundays, my Sabbath (D-14, CR-01).
 
 The exam judges project management rather than the product, so I kept the product small (D-02) and spent the effort on planning, control and evidence. Every artefact this report cites is in the repository or in the dated `evidence/` folder; the decision log (D-01 to D-19) records why each management choice was made.
 
