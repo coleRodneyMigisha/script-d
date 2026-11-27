@@ -271,7 +271,11 @@ def brand(src, dst, label):
     refs = ('<w:headerReference w:type="first" r:id="rIdBrandCoverHdr"/>'
             '<w:headerReference w:type="default" r:id="rIdBrandHdr"/>'
             '<w:footerReference w:type="default" r:id="rIdBrandFtr"/>')
-    doc = re.sub(r'<w:sectPr([^>]*)>', lambda m: f'<w:sectPr{m.group(1)}>{refs}<w:titlePg/>', doc)
+    doc = re.sub(r'<w:sectPr([^>]*)>', lambda m: f'<w:sectPr{m.group(1)}>{refs}', doc)
+    if '<w:docGrid' in doc:
+        doc = doc.replace('<w:docGrid', '<w:titlePg/><w:docGrid', 1)
+    else:
+        doc = doc.replace('</w:sectPr>', '<w:titlePg/></w:sectPr>')
     doc = re.sub(r'<w:pgMar [^>]*/>',
                  '<w:pgMar w:top="1900" w:right="900" w:bottom="1200" w:left="900" '
                  'w:header="500" w:footer="500" w:gutter="0"/>', doc)
