@@ -13,7 +13,7 @@ The repository handover is scheduled to take place with final submission (T52). 
 ## 3. Planned versus actual
 
 - Effort: baseline v1.1 BAC **105.5 h**; final actual effort **67.7453 h**; CPI **1.45**; EAC **72.93 h**; VAC **32.57 h**. The final Progress sheet reports 98.0 h EV, 105.5 h PV, SPI 0.93 and one task late. The 27 November 13:49 EAT snapshot is retained as an interim reading, not the final result.
-- Cash: cost baseline **UGX 6,900** (including 15% contingency); recorded actual cash **UGX 1,950**. The expenditure statement identifies UGX 1,400 UAT printing and UGX 550 mobile data. The supporting filename for the UGX 550 entry remains to be added to `docs/expenditure-statement.md`.
+- Cash: cost baseline **UGX 6,900** (including 15% contingency); recorded actual cash **UGX 1,950**. The expenditure statement identifies UGX 1,400 UAT printing and UGX 550 mobile data. The UGX 550 mobile-data transaction dated 20 November is supported by the screenshot filed on 27 November at `evidence/2026-11-27/2026-11-27_receipt_mobile-data-UGX-550.jpeg`.
 - Schedule: M7 deliverable acceptance occurred **Fri 27 Nov 2026**, based on the project manager's confirmation of the lecturer's verbal decision. M8 has **not yet been achieved** because submission and repository handover are still pending. The planned project finish was **Fri 27 Nov 2026**; the submission deadline is **Wed 2 Dec 2026**.
 
 ## 4. Lessons learned
