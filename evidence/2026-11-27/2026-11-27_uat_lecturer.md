@@ -20,8 +20,8 @@ Use a separate private browser window. The project manager verifies the signed-i
 | L9 | Release results for the quiz. | Released state is clear, release action disappears, and students can see their own released results. | | | | |
 | L10 | Download the quiz CSV and open it in a spreadsheet. | CSV opens and contains one row per submitted student with username, final score, total, percentage, and submission time. | | | | |
 | L11 | Open Course units. Create a new unit with a unique code and name. | New unit appears in the list and its creator teaches it. | | | | |
-| L12 | Join an existing unit not already in the lecturer's list. | Lecturer joins it; duplicate join is prevented; interface explains that approval is not required. | | | | |
-| L13 | Return to lecturer dashboard. | Unit management is on its own page; dashboard retains course cards and setup guidance without Add/Join forms. | | | | |
+| L12 | Sign out of lecturer01. Sign in as lecturer02 / lecturer-demo, open Course units, and join CSC2205, which is not initially in this lecturer's list. | CSC2205 appears in lecturer02's list; duplicate join is prevented; interface explains that approval is not required. | | | | |
+| L13 | Sign back in as lecturer01 and return to the dashboard. | Unit management is on its own page; dashboard retains course cards and setup guidance without Add/Join forms. | | | | |
 | L14 | Switch course units. Open Topics, Question bank, and Assessments for each. | Unit-specific content follows the selected unit and is not mixed. | | | | |
 | L15 | Sign out and open student Gradebook and Calendar URLs directly. | Lecturer access to student-only pages is refused. | | | | |
 
