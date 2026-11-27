@@ -1677,6 +1677,10 @@ tbody tr:last-child td {
   margin-top: var(--space-3);
 }
 
+.unit-management-panels > .panel + .panel {
+  margin-top: var(--space-3);
+}
+
 .question-heading {
   display: flex;
   justify-content: space-between;
