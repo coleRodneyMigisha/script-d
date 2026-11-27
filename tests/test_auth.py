@@ -38,7 +38,7 @@ def get_rules(app, prefix):
 
 
 # ---------------------------------------------------------------- US-01 log in
-@pytest.mark.parametrize("who, home", [(LECTURER, "/lecturer/"), (STUDENT, "/student/")])
+@pytest.mark.parametrize("who, home", [(LECTURER, "/units"), (STUDENT, "/units")])
 def test_valid_login_goes_to_the_role_home(client, seeded, who, home):
     """US-01 AC1."""
     r = login(client, *who)
