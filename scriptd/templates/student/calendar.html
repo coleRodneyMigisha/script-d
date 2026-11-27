@@ -24,7 +24,7 @@
       {% for day in week %}
         {% set day_events = by_day.get(day, []) %}
         <div class="calendar-day{{ ' outside' if day.month != first.month }}{{ ' today' if day == today }}{{ ' selected' if day == selected }}" role="gridcell" aria-selected="{{ 'true' if day == selected else 'false' }}">
-          <a class="calendar-date" href="{{ url_for('student.calendar', month=first.strftime('%Y-%m'), date=day.isoformat()) }}"{% if day == today %} aria-current="date"{% endif %}>
+          <a class="calendar-date" href="{{ url_for('student.calendar', month=day.strftime('%Y-%m'), date=day.isoformat()) }}"{% if day == today %} aria-current="date"{% endif %}>
             <span>{{ day.day }}</span>
             {% if day == today %}<span class="sr">Today</span>{% endif %}
           </a>
