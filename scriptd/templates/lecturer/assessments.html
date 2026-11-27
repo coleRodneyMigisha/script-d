@@ -1,58 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Assessments · script'd{% endblock %}
-
 {% block content %}
-<header class="page-header">
-  <div>
-    <p class="eyebrow">Course management</p>
-    <h1>Assessments</h1>
-    <p class="helper">Create, manage and review your assessments.</p>
-  </div>
-
-  <a class="stamp" href="{{ url_for('lecturer.new_assessment') }}">+ New assessment</a>
-</header>
-
-<section class="panel">
-  <div class="table-wrap">
-    <table>
-      <caption class="sr">Assessments for this course unit</caption>
-      <thead>
-        <tr>
-          <th scope="col">Title</th>
-          <th scope="col">Set by</th>
-          <th scope="col">Type</th>
-          <th scope="col">Opens</th>
-          <th scope="col">Deadline</th>
-          <th scope="col">Marks</th>
-          <th scope="col">Status</th>
-          <th scope="col"><span class="sr">Actions</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for a in rows %}
-        <tr>
-          <td class="hand">
-            <a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a>
-          </td>
-          <td>{{ a.author.display_name }}</td>
-          <td>{{ type_labels[a.type] }}</td>
-          <td class="nowrap">{{ a.opens_at|eat }}</td>
-          <td class="nowrap">{{ a.deadline|eat }}</td>
-          <td>{{ a.total_marks }}</td>
-          <td><span class="badge">{{ a.status }}</span></td>
-          <td>
-            <a class="link" href="{{ url_for('lecturer.results', assessment_id=a.id) }}">Results</a>
-          </td>
-        </tr>
-        {% else %}
-        <tr>
-          <td class="pencil" colspan="8">No assessments yet.</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  <p class="small">Times are East Africa Time.</p>
-</section>
+<h1>Assessments</h1>
+<p class="lead">Every test, assignment and exam for this course unit. A draft can be edited. A published assessment is locked and visible to students.</p>
+<p><a class="stamp" href="{{ url_for('lecturer.new_assessment') }}">New assessment</a></p>
+<div class="table-wrap">
+<table>
+  <caption class="sr">Assessments for this course unit</caption>
+  <tr><th scope="col">Title</th><th scope="col">Set by</th><th scope="col">Type</th><th scope="col">Opens</th><th scope="col">Closes</th><th scope="col">Marks</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr>
+  {% for a in rows %}
+  <tr>
+    <td class="hand"><a href="{{ url_for('lecturer.view_assessment', assessment_id=a.id) }}">{{ a.title }}</a></td>
+    <td class="nowrap">{{ a.author.display_name }}</td><td class="nowrap">{{ type_labels[a.type] }}</td>
+    <td class="nowrap">{{ a.opens_at|eat }}</td><td class="nowrap">{{ a.deadline|eat }}</td>
+    <td>{{ a.total_marks }}</td><td>{{ a.status }}</td>
+    <td class="nowrap"><a class="link" href="{{ url_for('lecturer.results', assessment_id=a.id) }}">results</a>
+      {% if a.guide %} · <a class="link" href="{{ url_for('lecturer.view_guide', assessment_id=a.id) }}">marking guide</a>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td class="pencil" colspan="8">No assessments yet. Choose New assessment to build the first one.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="small">Times are East Africa Time.</p>
 {% endblock %}
