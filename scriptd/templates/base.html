@@ -15,8 +15,8 @@
     {% endfor %}
   {% endmacro %}
   {% set signed_in = current_user.is_authenticated %}
-  <div class="{{ 'shell' if signed_in else 'guest' }}">
-    {% if signed_in %}
+  <div class="{{ 'unit-landing-shell' if signed_in and hide_sidebar|default(false) else ('shell' if signed_in else 'guest') }}">
+    {% if signed_in and not hide_sidebar|default(false) %}
     <aside class="sidebar" aria-label="Account and menu">
       <a class="brand" href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd home"></a>
       <p class="identity">Signed in as <b>{{ current_user.display_name }}</b><br>{{ current_user.username }} · {{ current_user.role }}</p>
@@ -34,7 +34,7 @@
     </aside>
     {% endif %}
     <div class="content">
-      {% if signed_in and unit %}
+      {% if signed_in and unit and not hide_sidebar|default(false) %}
       <p class="context">Setting for <b>{{ unit.code }} · {{ unit.name }}</b>{% if units|length > 1 %} · <a href="{{ units_url }}">change</a>{% endif %}</p>
       {% endif %}
       {% block crumbs %}{% endblock %}
