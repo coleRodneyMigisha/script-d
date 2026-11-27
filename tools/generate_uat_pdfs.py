@@ -19,6 +19,7 @@ try:
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
     from reportlab.lib.units import mm
+    from reportlab.lib.utils import ImageReader
     from reportlab.pdfgen.canvas import Canvas
     from reportlab.platypus import (
         SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
@@ -172,10 +173,10 @@ def draw_letterhead(canvas, document):
 
     if LOGO.exists():
         logo = ImageReader(str(LOGO))
-        logo_width = 36 * mm
+        logo_width = 30 * mm
         logo_height = logo_width * 836 / 2000
         canvas.drawImage(
-            logo, document.leftMargin, page_height - 17 * mm - logo_height,
+            logo, document.leftMargin, page_height - 6 * mm - logo_height,
             width=logo_width, height=logo_height, preserveAspectRatio=True,
             mask="auto",
         )
