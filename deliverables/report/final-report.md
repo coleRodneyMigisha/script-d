@@ -1,5 +1,3 @@
-# script’d
-
 ## Software Project Management Report
 
 **Course:** SYE3104 Software Project Management  
