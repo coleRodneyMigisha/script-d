@@ -33,6 +33,7 @@
               {% set a = event.assessment %}
               <a class="calendar-event {{ event.state|lower|replace(' ', '-') }}" href="{{ url_for('student.assessment_page', assessment_id=a.id) }}" title="{{ a.title }}: {{ event.state }}">
                 <span>{{ a.title }}</span>
+                <span class="sr">{{ event.state }}</span>
               </a>
             {% endfor %}
             {% if day_events|length > 3 %}<span class="calendar-more">+{{ day_events|length - 3 }} more</span>{% endif %}
