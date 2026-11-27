@@ -24,7 +24,7 @@ try:
     )
 except ImportError:
     sys.exit(
-        "ReportLab is required. Install it in the project environment with:\\n"
+        "ReportLab is required. Install it in the project environment with:\n"
         "  spm_venv/bin/pip install reportlab"
     )
 
