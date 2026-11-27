@@ -193,16 +193,73 @@ CALENDAR_LABELS = {"not yet open": "Upcoming", "not started": "Open", "closed": 
 
 @student.get("/calendar")
 def calendar():
-    """CR-UI-09: show published assessments in the units the student takes, in opening-time order.
-    Each state is derived from status_of so the Calendar and unit page agree."""
+    """CR-UI-09: monthly calendar of published assessments in the student's own units."""
+    from calendar import monthrange
+    from datetime import date, datetime, timedelta
+    from zoneinfo import ZoneInfo
+
+    eat = ZoneInfo("Africa/Kampala")
+    now = utcnow()
+    today = now.replace(tzinfo=ZoneInfo("UTC")).astimezone(eat).date()
+
+    month_value = request.args.get("month", "")
+    try:
+        year, month = (int(part) for part in month_value.split("-", 1))
+        if not 1 <= month <= 12 or not 1 <= year <= 9998:
+            raise ValueError
+        first = date(year, month, 1)
+    except (TypeError, ValueError):
+        first = today.replace(day=1)
+
+    selected_value = request.args.get("date", "")
+    try:
+        selected = date.fromisoformat(selected_value)
+        if selected.year != first.year or selected.month != first.month:
+            raise ValueError
+    except (TypeError, ValueError):
+        selected = today if (today.year, today.month) == (first.year, first.month) else first
+
     unit_ids = [u.id for u in enrolled_units()]
     assessments = (db.session.query(Assessment).filter(Assessment.course_unit_id.in_(unit_ids),
                                                        Assessment.status == "published")
                    .order_by(Assessment.opens_at, Assessment.id).all()) if unit_ids else []
     submitted = {s.assessment_id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
-    now = utcnow()
-    rows = [(a, CALENDAR_LABELS[status_of(a, submitted, now)]) for a in assessments]
-    return render_template("student/calendar.html", rows=rows)
+
+    # Convert stored UTC timestamps to East Africa Time before assigning calendar dates.
+    events = []
+    by_day = {}
+    for assessment in assessments:
+        opens = assessment.opens_at.replace(tzinfo=ZoneInfo("UTC")).astimezone(eat)
+        closes = assessment.deadline.replace(tzinfo=ZoneInfo("UTC")).astimezone(eat)
+        event = {
+            "assessment": assessment,
+            "state": CALENDAR_LABELS[status_of(assessment, submitted, now)],
+            "opens": opens,
+            "closes": closes,
+        }
+        events.append(event)
+        day = opens.date()
+        while day <= closes.date():
+            by_day.setdefault(day, []).append(event)
+            day += timedelta(days=1)
+
+    # Build complete Monday-first weeks, including adjacent-month dates for a continuous grid.
+    offset = first.weekday()
+    days_in_month = monthrange(first.year, first.month)[1]
+    cell_count = ((offset + days_in_month + 6) // 7) * 7
+    grid_start = first - timedelta(days=offset)
+    weeks = []
+    for start in range(0, cell_count, 7):
+        weeks.append([grid_start + timedelta(days=start + i) for i in range(7)])
+
+    selected_events = by_day.get(selected, [])
+    previous_month = (first - timedelta(days=1)).replace(day=1)
+    next_month = (first.replace(day=28) + timedelta(days=4)).replace(day=1)
+    return render_template(
+        "student/calendar.html", weeks=weeks, by_day=by_day, selected=selected, today=today,
+        first=first, previous_month=previous_month, next_month=next_month,
+        selected_events=selected_events, event_count=len(events),
+    )
 
 
 @student.get("/units/<int:unit_id>")
