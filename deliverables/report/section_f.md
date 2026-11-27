@@ -14,7 +14,7 @@ The repository handover is scheduled to take place with final submission (T52). 
 
 - Effort: baseline v1.1 BAC **105.5 h**. Final actual effort and CPI remain to be reconciled from the Schedule workbook at close; do not substitute the interim 27 November EVM snapshot.
 - Cash: cost baseline **UGX 6,900** (including 15% contingency); recorded actual cash **UGX 1,950**. The expenditure statement identifies UGX 1,400 UAT printing and UGX 550 mobile data. The supporting filename for the UGX 550 entry remains to be added to `docs/expenditure-statement.md`.
-- Schedule: planned project finish **Fri 27 Nov 2026**; actual completion status and milestone M7/M8 dates must be reconciled against the final schedule workbook and genuine acceptance/submission evidence. The submission deadline is **Wed 2 Dec 2026**.
+- Schedule: M7 deliverable acceptance occurred **Fri 27 Nov 2026**, based on the project manager's confirmation of the lecturer's verbal decision. M8 has **not yet been achieved** because submission and repository handover are still pending. The planned project finish was **Fri 27 Nov 2026**; the submission deadline is **Wed 2 Dec 2026**.
 
 ## 4. Lessons learned
 
