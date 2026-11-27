@@ -44,7 +44,7 @@ Daily logging taught an important lesson about accountability. Recording what wa
 
 ## Final review still required
 
-- Revisit stakeholder engagement and acceptance only if a genuine acceptance decision and handover record are obtained; the replacement lecturer sheet is not a sign-off.
+- Record the lecturer's verbal deliverable acceptance from 27 Nov accurately, while retaining the limitation that the returned sheet has no written signature and the scenario outcomes are incomplete. Complete the separate GitHub repository handover at submission and record the actual transfer and acknowledgement.
 - Reproduce Tester B's pre-release Gradebook observation in a clean test state before assigning a confirmed defect cause or claiming it is resolved.
 - Check every evidence path and statement against the final archive before marking T47 complete.
 - Keep implementation frozen. Feedback is for evaluation and documentation only unless a separate change is explicitly approved.
