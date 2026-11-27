@@ -68,6 +68,7 @@ APPENDICES
 python3 tools/md_tables_for_pdf.py "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-tables.md" 105
 pandoc "$TMP_DIR/final-report-tables.md" \
   --standalone --toc --toc-depth=2 --columns=60 \
+  --variable fontsize=12pt \
   --resource-path="$REPORT_DIR:." \
   -o "$TMP_DIR/script-d-final-report.docx"
 
