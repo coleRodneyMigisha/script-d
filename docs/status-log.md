@@ -22,5 +22,8 @@ with the status date set to the relevant date. Cash is the UGX spent that day, r
 | 13 | Thu 26 Nov | T44: UAT-related fixes, final regression and v1.0 release work; closure documentation | 7.0 | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | 0 | No new issue raised. Substantial evidence was not captured for this day's work; the schedule workbook is the source for hours and EVM figures. T45 acceptance and handover remain outstanding. | R02 unchanged; SPI reached 0.90, exactly at the trigger boundary, so the below-0.90 trigger had not been crossed | Fri 27 Nov: continue closure records, review risks, prepare final report and archive index |
 | 14 | Fri 27 Nov | | | | | | | | | | | |
 
+
+**27 Nov interim EVM snapshot (13:49 EAT):** PV 105.5 h; EV 91.8 h; AC 56.7 h; SV −13.8 h; SPI 0.87; CV 35.0 h; CPI 1.62; EAC 65.2 h; ETC 8.5 h; VAC 40.3 h; 87% complete; 4 tasks late. Overall signal: AMBER. This is an interim snapshot, not the completed daily status row; tasks completed, hours worked today and cash spent today remain to be reconciled at the end of the working day.
+
 Example of a filled row (format only, not real data):
 `| 1 | Thu 12 Nov | T01, T02, T03 | 6.5 | 8.0 | 6.0 | 6.5 | 0.75 | 0.92 | 1,000 | I-01 lecturer meeting moved to 14:00 | R05 3→2 | T04–T06 |`
