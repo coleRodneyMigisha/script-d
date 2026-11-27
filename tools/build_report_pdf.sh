@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Assemble the report, move all main-body tables/figures to appendices,
-# and export editable DOCX plus a compact LuaLaTeX PDF.
+# Assemble the report with tables and figures kept beside their discussion.
+# Export an editable branded DOCX and a compact, colour-styled LuaLaTeX PDF.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,11 +10,6 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 {
   cat <<'COVER'
-\begin{center}
-\includegraphics[width=0.32\textwidth]{brand/header-logo.png}
-\end{center}
-\thispagestyle{empty}
-
 ## Software Project Management Report
 
 **Course:** SYE3104 Software Project Management  
@@ -108,15 +103,11 @@ Original unredacted email exports containing personal contact details are not in
 APPENDICES
 } > "$REPORT_DIR/final-report.md"
 
-# Keep the source report intact and relocate every standalone table and figure
-# from the assessed narrative to the supporting appendices.
-python3 tools/move_report_assets_to_appendix.py \
-  "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-curated.md"
-
-# Editable DOCX remains available as a full report with its tables and figures
-# in the appendix. Existing Word branding and table styling are retained.
+# Keep every table and figure in its original narrative position in the report.
+# The helper is retained in the repository for optional appendix-only exports,
+# but is deliberately not part of this build.
 python3 tools/md_tables_for_pdf.py \
-  "$TMP_DIR/final-report-curated.md" "$TMP_DIR/final-report-docx.md" 105
+  "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-docx.md" 105
 
 pandoc "$TMP_DIR/final-report-docx.md" \
   --standalone --columns=60 \
@@ -129,14 +120,48 @@ python3 brand/brand_docx.py \
   "$TMP_DIR/script-d-final-report-branded.docx" \
   "Final project report"
 
-# PDF is typeset independently with LuaLaTeX so page geometry and table/image
-# sizing are predictable. This does not require a separate XeLaTeX install.
-pandoc "$TMP_DIR/final-report-curated.md" \
-  --from=markdown+link_attributes+header_attributes \
+# Give the PDF a purpose-built centred title page. The DOCX keeps its Markdown
+# cover, which brand_docx.py formats and supplies with the centred logo header.
+python3 - "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-pdf.md" <<'PY'
+from pathlib import Path
+import sys
+
+source = Path(sys.argv[1]).read_text(encoding="utf-8")
+marker = "# Table of Contents"
+if marker not in source:
+    raise SystemExit("ERROR: could not find the report contents marker.")
+body = source.split(marker, 1)[1]
+cover = r"""
+\begin{titlepage}
+\centering
+\vspace*{12mm}
+\includegraphics[width=0.34\textwidth]{brand/header-logo.png}\par
+\vspace{22mm}
+{\Huge\bfseries\color{scriptNavy} Software Project Management Report\par}
+\vspace{10mm}
+{\Large\color{scriptBlue} SYE3104 Software Project Management\par}
+\vspace{8mm}
+{\large Uganda Christian University\par}
+\vfill
+{\large\bfseries Prepared by\par}
+{\large Cole Rodney Migisha\par}
+\vspace{7mm}
+{\normalsize Project period: 12–27 November 2026\par}
+{\normalsize Report date: 27 November 2026\par}
+{\normalsize Baseline: v1.1\par}
+\vfill
+{\small Prepared for submission\par}
+\end{titlepage}
+"""
+Path(sys.argv[2]).write_text(cover + "\n" + marker + body, encoding="utf-8")
+PY
+
+pandoc "$TMP_DIR/final-report-pdf.md" \
+  --from=markdown+raw_tex+link_attributes+header_attributes \
   --standalone --columns=60 \
   --pdf-engine=lualatex \
   --include-in-header=tools/report-lualatex-header.tex \
-  --variable fontsize=11pt \
+  --variable fontsize=10.5pt \
   --variable papersize=a4 \
   --resource-path="$REPORT_DIR:." \
   -o "$TMP_DIR/script-d-final-report.pdf"
@@ -181,7 +206,7 @@ print(
 if not 10 <= main_pages <= 15:
     print(
         "ERROR: main report must be 10–15 pages excluding appendices. "
-        "Review narrative length or layout; no content was automatically deleted.",
+        "Review the narrative and layout; no content was automatically deleted.",
         file=sys.stderr,
     )
     raise SystemExit(1)

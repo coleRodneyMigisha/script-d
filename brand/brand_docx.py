@@ -184,10 +184,11 @@ def style_report_parts(files):
             cover_style = ('40', True, INK)
         elif paragraph_text == 'Software Project Management Report':
             cover_style = ('30', True, INK)
-        elif paragraph_text.startswith('Course:'):
-            cover_style = ('24', False, GREY)
-        elif paragraph_text.startswith('Submission status:'):
+        elif paragraph_text.startswith(('Course:', 'Institution:', 'Prepared by:',
+                                         'Project period:', 'Report date:', 'Baseline:')):
             cover_style = ('22', False, GREY)
+        elif paragraph_text.startswith('Submission status:'):
+            cover_style = ('20', False, GREY)
         if cover_style:
             size, bold, color = cover_style
             ppr = paragraph.find('w:pPr', ns)
