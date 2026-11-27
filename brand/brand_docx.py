@@ -217,7 +217,7 @@ def style_report_parts(files):
                     size = rpr.find('w:sz', ns)
                     if size is None:
                         size = ET.SubElement(rpr, q('sz'))
-                    size.set(q('val'), '20')  # 10 pt tables remain readable without crowding.
+                    size.set(q('val'), '21')  # 10.5 pt tables remain readable without crowding.
                     if row_index == 0:
                         bold = rpr.find('w:b', ns)
                         if bold is None:
