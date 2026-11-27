@@ -432,7 +432,7 @@ The register is reviewed at the start of every working day and formally in each 
 | 23 Nov | R08 | **Triggered**: no push since Fri 20 Nov 00:36 (14 local commits) | 10 (unchanged) | Pushed 23 Nov, 08:10 |
 | 23 Nov | R02 | No change at the start of the day: SPI 0.97 at the close of 21 Nov. T36 (critical path) is moved from 09:00 to 00:10 because of the exam; re-check after today's status log | 12 (unchanged) | I-02 stays open: T36 did not start on its baseline date |
 | 24 Nov | R11 | Trigger check: testers confirmed = N (needed 2 by 23 Nov) | 2 (unchanged) or raised | Fallback: lecturer is a tester; UAT by screen-share if needed |
-| 27 Nov | R02 | **Triggered**: SPI fell to 0.85 at the 27 Nov status date (PV 105.5 h, EV 90.0 h); below the 0.90 trigger. The 26 Nov snapshot had SPI 0.90 (PV 100.0 h, EV 90.0 h), so the trigger is recorded against the current day's figures, not backdated. | 12 (unchanged) | Re-sequence remaining closure work; protect T48 and T49, review task lateness and available float, and report the amber status honestly. |
+| 27 Nov | R02 | **Triggered and still active**: the interim 27 Nov snapshot shows SPI 0.87 (PV 105.5 h, EV 91.8 h), below the 0.90 trigger. This is an improvement from the earlier 0.85 snapshot; the 26 Nov close was exactly 0.90, so the trigger is not backdated. | 12 (unchanged) | Re-sequence remaining closure work; protect T48 and T49, review task lateness and available float, and report the amber status honestly. Reassess at the end-of-day status update. |
 
 ---
 
