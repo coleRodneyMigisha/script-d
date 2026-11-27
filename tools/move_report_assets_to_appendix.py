@@ -101,6 +101,61 @@ def extract_assets(markdown: str) -> tuple[str, list[tuple[str, str, str]]]:
     return result, assets
 
 
+
+SECTION_LIMITS = {
+    "1. Introduction and project summary": 400,
+    "2. Project charter (part a)": 650,
+    "3. Stakeholders, engagement and roles (part b)": 550,
+    "4. WBS, schedule and budget (part c)": 850,
+    "5. Risk, communication and quality (part d)": 650,
+    "Section (e): Execution and control": 1500,
+    "Section (f): Closing": 650,
+    "Section (g): Defence": 1100,
+}
+
+
+def check_section_word_limits(lines: list[str]) -> None:
+    """Report narrative word counts; warn rather than silently deleting content."""
+    counts = {title: 0 for title in SECTION_LIMITS}
+    current: str | None = None
+    in_fence = False
+    for line in lines:
+        fence = re.match(r"^\s*(\`\`\`+|~~~+)", line)
+        if fence:
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+
+        heading_match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
+        if heading_match:
+            level, title = len(heading_match.group(1)), heading_match.group(2).strip()
+            if level == 1:
+                current = title if title in counts else None
+            elif level == 2 and title in counts:
+                current = title
+            elif level == 2 and current not in {
+                "Section (e): Execution and control",
+                "Section (f): Closing",
+                "Section (g): Defence",
+            }:
+                current = None
+            continue
+
+        if current:
+            counts[current] += len(re.findall(r"\b[\w’'-]+\b", line, flags=re.UNICODE))
+
+    for title, limit in SECTION_LIMITS.items():
+        count = counts[title]
+        status = "OK" if count <= limit else "OVER"
+        print(f"SECTION WORDS [{status}]: {title}: {count}/{limit}")
+        if count > limit:
+            print(
+                f"WARNING: condense this section by at least {count - limit} words; "
+                "content is not automatically deleted."
+            )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -111,6 +166,7 @@ def main() -> None:
 
     source = args.source.read_text(encoding="utf-8")
     transformed, assets = extract_assets(source)
+    check_section_word_limits(transformed.splitlines())
     if args.main_only:
         transformed = transformed.split(APPENDIX_HEADING, 1)[0].rstrip() + "\n"
 
