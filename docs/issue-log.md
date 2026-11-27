@@ -19,5 +19,7 @@ Type: defect · blocker · schedule · cost · stakeholder · other.
 | I-09 | 2026-11-24 | T41 review found that percentages in `scriptd/results.py` used Python `round`, which rounds exact halves to even (1 of 16 shows 6.2%), against the design rule in `docs/design.md` (rounded half-up to one decimal place). Also the true/false docstring said case-sensitive while the code ignores case (D-17) | defect | Low | R01 / T41 | Developer | Added `half_up()` and a test; corrected the docstring; noted in the user guide that CSV times are UTC. Full suite 468 passed | 2026-11-24 | Closed | 2026-11-24 | commit `887a33e`; `evidence/2026-11-24/2026-11-24_test-report_t41-regression.txt` |
 | | | | | | | | | | | | |
 
+**Review note, 26 Nov 2026:** The issue log was reviewed while completing the delayed status entry. No new issue requiring a separate record was identified for 26 Nov; no retrospective issue has been created.
+
 Example of a filled row (format only, not real data):
 `| I-XX | 2026-11-12 | Lecturer meeting moved from 11:00 to 14:00 | schedule | Medium | R05 / T03 | Student | Swap T03–T04 with T05; no change to end of day | 2026-11-12 | Closed | 2026-11-12 | evidence/2026-11-12/…email.pdf |`
