@@ -33,10 +33,5 @@ Date: ____________________
 - [ ] Repository access/ownership transfer is completed at T52 and recipient, method, date and acknowledgement are recorded from reality.
 - [ ] No signature or acceptance was fabricated.
 
-## Repository status when generated
-~~~text
-?? docs/change-request-pack/
-?? docs/review-fulfilment-guide.md
-?? scripts/
-?? tasks/
-~~~
+## Repository status at transfer
+Record the exact submitted commit SHA and confirm the working tree is clean when the repository is handed over at T52. The historical status snapshot from the original draft is not a current status record.
