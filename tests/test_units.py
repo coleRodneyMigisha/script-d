@@ -140,7 +140,7 @@ def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(clie
     quiz = html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
     assert "Set by Demo Lecturer" in quiz
     assignment = html.split("Assignment 1: ER design")[1].split("</p>")[0]
-    assert "Set by Second Lecturer" in assignment and '<span class="badge">not started</span>' in html.split("Assignment 1: ER design")[1]
+    assert "Set by Second Lecturer" in assignment and '<span class="badge"><b>not started</b></span>' in html.split("Assignment 1: ER design")[1]
 
 
 def test_unit_page_status_follows_submissions_and_the_clock(client, seeded, db):
@@ -151,7 +151,7 @@ def test_unit_page_status_follows_submissions_and_the_clock(client, seeded, db):
     db.session.add(Submission(assessment_id=quiz.id, student_id=student.id))
     db.session.commit()
     html = client.get(f"/student/units/{unit.id}").get_data(as_text=True)
-    assert '<span class="badge">submitted</span>' in html.split("Week 3 quiz: SQL basics")[1]
+    assert '<span class="badge"><b>submitted</b></span>' in html.split("Week 3 quiz: SQL basics")[1]
 
 
 def test_student_cannot_open_a_unit_they_do_not_take(client, seeded, db):
