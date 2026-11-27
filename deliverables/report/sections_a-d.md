@@ -207,7 +207,7 @@ Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9
 | UAT and acceptance | Lecturer | Evaluate UAT and decide whether to accept the deliverables | 25 Nov planned; verbal acceptance recorded 27 Nov | UAT session; verbal decision recorded with its evidence limitation |
 | Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of a trigger | Email or in person |
 | Daily status | Self | Control | Daily | Status log and workbook |
-| Repository handover | Lecturer | Receive GitHub repository access/ownership | At final submission (T52) | Actual transfer method and acknowledgement to be recorded | Student |
+| Repository handover | Lecturer | Receive GitHub repository access/ownership | At final submission (T52) | Actual transfer method and acknowledgement to be recorded |
 | Final submission | Examiner | Submit report, editable workbooks and evidence | Planned 27 Nov; official deadline 2 Dec | Exam submission channel |
 
 Every message sent or received is saved in that day's evidence folder, with names, numbers and addresses redacted (R10).
