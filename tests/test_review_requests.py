@@ -170,3 +170,22 @@ def test_student_sees_how_many_questions_the_quiz_has(client, seeded, db):
     assert "5 questions" in html and html.count("<fieldset") == 5 and "Question 1 of 5" in html
     unit_html = client.get(f"/student/units/{a.course_unit_id}").get_data(as_text=True)
     assert "5 questions" in unit_html and "3 questions" in unit_html
+
+
+# ---- CR-UI-10 course units
+def test_course_units_page_has_create_and_join_cards(client, seeded):
+    html = as_lecturer(client).get("/lecturer/units").get_data(as_text=True)
+    assert "Create a new course unit" in html and "You will become one of its lecturers." in html
+    assert "Join an existing course unit" in html and "do not need to approve" in html
+
+
+def test_student_cannot_post_to_unit_management(client, seeded):
+    login(client, *STUDENT)
+    for path in ("/lecturer/units/add", "/lecturer/units/join", "/lecturer/units"):
+        r = client.post(path, data={"code": "X", "name": "Y", "unit_id": "1", "_csrf": token(client, "/student/")})
+        assert r.status_code in (403, 405), path
+
+
+def test_the_course_units_menu_item_is_marked_current(client, seeded):
+    html = as_lecturer(client).get("/lecturer/units").get_data(as_text=True)
+    assert re.search(r'<a href="/lecturer/units" aria-current="page">Course units</a>', html)
