@@ -10,16 +10,16 @@ The application uses Flask, SQLite and server-rendered templates. Test data is s
 
 | Decision | Rationale and trade-off | Evidence |
 |---|---|---|
-| Keep the product deliberately small | Protect time for the full project life cycle and the assessed management artefacts rather than maximise product features | D-02; PLAN.md §1.5 |
-| Use a deliverable-based WBS and linked schedule | Make work packages, dependencies, milestones and the critical path visible and measurable | PLAN.md §§3–4; Schedule workbook |
-| Track effort separately from cash | Labour is unpaid but still consumes capacity; cash expenditure is separately budgeted in UGX | D-05; Budget workbook |
-| Keep a six-hour recovery/change window | Provide a defined response to schedule loss and approved changes; the window was committed to recovery after the lost working day | D-06, D-13; I-02, I-04 |
-| Retain the original baseline after the lost day | Preserve schedule variance instead of hiding it by shifting all baseline dates | D-13; I-02 |
-| Take Sundays off and extend the working calendar to 27 Nov | Respect the established non-working day while retaining 14 working days; the calendar change was submitted to the lecturer | D-14, CR-01, D-16 |
-| Add course units and lecturer add/join capability | Reflect the real multi-unit teaching model; the changes were recorded and later treated as approved | CR-03, CR-04, D-19 |
-| Gate registration-based sign-up with a pre-loaded list | Avoid unrestricted role self-selection and reduce access-control risk | CR-05, D-19; signup tests |
-| Keep results hidden until lecturer release | Protect result confidentiality until the lecturer chooses to release them | Results tests and UAT script |
-| Use a local, server-rendered stack | Reduce setup and integration overhead within the short individual-project window | D-07 |
+| Keep the product deliberately small | Prioritise full project delivery and PM evidence over extra features | D-02; PLAN.md §1.5 |
+| Use a deliverable-based WBS and linked schedule | Track packages, dependencies, milestones and critical path | PLAN.md §§3–4; Schedule workbook |
+| Track effort separately from cash | Track unpaid effort separately from UGX cash costs | D-05; Budget workbook |
+| Keep a six-hour recovery/change window | Provide recovery/change capacity; used for recovery after lost day | D-06, D-13; I-02, I-04 |
+| Retain the original baseline after the lost day | Retain baseline to expose schedule variance | D-13; I-02 |
+| Take Sundays off and extend the working calendar to 27 Nov | Keep Sundays free while retaining 14 working days; calendar change submitted | D-14, CR-01, D-16 |
+| Add course units and lecturer add/join capability | Support multi-unit teaching; changes recorded and treated as approved | CR-03, CR-04, D-19 |
+| Gate registration-based sign-up with a pre-loaded list | Prevent role self-selection and reduce access risk | CR-05, D-19; signup tests |
+| Keep results hidden until lecturer release | Keep results private until lecturer release | Results tests and UAT script |
+| Use a local, server-rendered stack | Reduce setup and integration time | D-07 |
 
 ## 3. Schedule and cost control
 
