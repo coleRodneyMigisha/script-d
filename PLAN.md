@@ -36,7 +36,7 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 | Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Submitted 27 Nov (M8) |
 
 ### 0.1 Integrity rules for this project
-1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and signs acceptance. Nothing is role-played or back-dated.
+1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and gives the deliverable-acceptance decision. Acceptance may be verbal when accurately recorded with its date, context and evidence limitation; never present it as a signature. Nothing is role-played or back-dated.
 2. **Changes are recorded as they actually happen**: who raised them, when and how. If no real change happens by Mon 23 Nov, a **clearly labelled HYPOTHETICAL** change analysis is written instead (T37) and never presents a planned scenario as a real event.
 3. **Pre-period work is disclosed.** This plan was first drafted on 11 Nov 2026, the day before the project period. The drafts are kept in `evidence/2026-11-11/` and the report says so.
 4. **AI assistance.** The project used an AI assistant (Claude), mainly to coordinate multiple tasks in parallel so that the individual project simulates working with a small team (planning support, drafting and reviewing documents, and keeping the plan, spreadsheets and logs consistent). All decisions and approvals are genuine, and reported work reflects the work actually completed. The report discloses the use of AI in line with the UCU examination guidelines (exam instruction 1).
@@ -260,14 +260,14 @@ path (★ Focus in the planner). Every working day starts with a **risk register
 |  |  | T42 | CLOSE | Report: draft sections (e) complete + (f) skeleton | 2 | PM | T39 | - |  |
 | 12 | Wed 25 Nov | T43 | EXEC | UAT with lecturer + 2-3 classmates; record results | 2 | QA; Lecturer + testers | T40,T41 | **Yes** |  |
 |  |  | T44 | EXEC | Fix UAT defects; final regression; tag v1.0 | 2.5 | Dev / QA | T43 | **Yes** |  |
-|  |  | T45 | CLOSE | Stakeholder acceptance sign-off + deliverable handover record | 1 | PM; Lecturer signs | T44 | **Yes** | **M7** |
+|  |  | T45 | CLOSE | Record stakeholder acceptance decision + prepare repository handover record | 1 | PM; lecturer acceptance recorded | T44 | **Yes** | **M7** |
 |  |  | T46 | CLOSE | Planned vs actual expenditure; payments/purchases/agreements statement | 1 | PM | T45 | **Yes** |  |
 | 13 | Thu 26 Nov | T47 | CLOSE | Lessons-learned register | 1 | PM | T45 | - |  |
 |  |  | T48 | CLOSE | Archive index + evidence folder check (dated, no personal data) | 1 | PM | T46 | **Yes** |  |
 |  |  | T49 | CLOSE | Assemble final report (10-15 pages) + appendices | 4 | PM | T47,T48,T42 | **Yes** |  |
 | 14 | Fri 27 Nov | T50 | CLOSE | Proofread; export report PDF; export schedule & budget files | 2 | PM | T49 | **Yes** |  |
 |  |  | T51 | CLOSE | Defence prep (g): key decisions + responses to delay, cost, scope change | 2 | PM | T49 | - |  |
-|  |  | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; close logs | 1 | PM | T50 | **Yes** | **M8** |
+|  |  | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; transfer repository access to lecturer; close logs | 1 | PM | T50 | **Yes** | **M8** |
 
 ### 4.1 Critical path
 T01 → T03 → T04 → T06 → T07 → T08 / T10 → T11 → T14 → T16 → T17 → T18 → T21 → T22 → T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52
@@ -343,8 +343,8 @@ T55 and T56 have float: they must finish before the system test (T36, Mon 23 Nov
 | M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | **Actual Thu 19 Nov**, sent 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | **Actual Sat 21 Nov** (D-13, D-19): CR-02 to CR-05 approved; baseline v1.1 issued |
 | M6 | Progress update #2 sent | Tue 24 Nov | As M4, plus system-test result | Forecast Tue 24 Nov |
-| M7 | UAT and deliverable acceptance | Wed 25 Nov | UAT outcomes recorded; lecturer acceptance recorded; handover documented | Lecturer verbally accepted the deliverables during UAT on Fri 27 Nov (project manager's confirmation); no written signature on returned sheet. Handover transfer details still require confirmation |
-| M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed | Forecast Fri 27 Nov |
+| M7 | UAT and deliverable acceptance | Wed 25 Nov | UAT outcomes recorded; lecturer acceptance recorded; handover plan documented | **Actual Fri 27 Nov:** lecturer verbally accepted the deliverables during UAT (project manager's confirmation); returned sheet has no written signature. Scenario outcomes remain incomplete. Repository handover is scheduled for submission, not yet completed |
+| M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed; repository handover completed | **Pending submission.** Planned 27 Nov; official submission deadline Wed 2 Dec 2026 |
 
 ---
 
@@ -478,10 +478,11 @@ regression after every change; scripted UAT with sign-off. Defects are logged in
 | Change request & decision | Lecturer | Decide on any real change | When raised; review Fri 20 Nov, decision Sat 21 Nov (D-13) | Email or meeting; recorded in change log | Student |
 | UAT invitation | Testers, lecturer | Book a slot; share script | By Sat 21 Nov | Message / email | Student |
 | Progress update #2 | Lecturer | As #1, plus test results | Tue 24 Nov | Email | Student |
-| UAT, acceptance & handover | Lecturer | Accept deliverables | Wed 25 Nov | Meeting (screen-share if lecturer is off campus, R05); signed form or written confirmation | Student |
+| UAT and acceptance | Lecturer | Evaluate UAT and decide whether to accept deliverables | Wed 25 Nov (actual acceptance 27 Nov) | UAT; verbal acceptance recorded with evidence limitation | Student |
+| Repository handover | Lecturer | Receive repository access | At final submission (T52) | GitHub access/ownership transfer; record actual method and acknowledgement | Student |
 | Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of trigger | Email / in person | Student |
 | Daily status | Self (record) | Control | Daily | Status log + spreadsheet | Student |
-| Final submission | Examiner | Submit | Fri 27 Nov | Exam submission channel | Student |
+| Final submission | Examiner | Submit report, editable workbooks and evidence | Planned Fri 27 Nov; official deadline Wed 2 Dec | Exam submission channel | Student |
 
 Every email or message sent or received is saved (PDF or screenshot) in that day's evidence folder.
 
@@ -640,8 +641,8 @@ The plan includes no purchases, contracts, licences or paid agreements. Printing
 ### 13.1 Closing records (T45–T48)
 | Record | Content | Evidence |
 |---|---|---|
-| Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision and signature/email, date | Signed form / email |
-| Handover record | What was handed over (source, README, user guide, demo data, spreadsheets), to whom, how, date, known issues | Handover form |
+| Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision, date and evidence limitations | UAT record and project-manager confirmation of verbal acceptance |
+| Repository handover | GitHub repository access/ownership transfer to lecturer at submission; record the actual method, date and acknowledgement after transfer | Handover record, completed at T52 |
 | Planned vs actual expenditure | Cash per budget line (planned, actual, variance, reason); effort BAC vs AC by work package; final SPI/CPI | `script-d_Budget.xlsx`, Progress sheet |
 | Payments, purchases & agreements | Status of each (expected: printing paid in cash, no purchases, no agreements) | Receipts or a statement |
 | Lessons learned | Register below | `docs/lessons-learned.md` |
