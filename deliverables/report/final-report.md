@@ -51,7 +51,10 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 | O4 | Lecturer reviews, overrides and exports results | Override and CSV export implemented and covered by automated checks; manual UAT outcomes incomplete | Built and tested 18–19 Nov |
 | O5 | The full PM life cycle is run and evidenced within time and budget | All closing artefacts complete; cash ≤ UGX 6,900; effort within +10% of BAC | 27 Nov |
 
-**Deliverables.** Project management: the charter, stakeholder register, WBS, schedule and Gantt, budget, risk register, communication plan, quality criteria, two progress updates, issue and change logs, acceptance and handover records, planned-versus-actual expenditure, lessons learned, archive index and this report. Product: script'd v1.0 (source and README), a user guide and UAT results.
+**Deliverables.**
+
+- **Project management:** the charter, stakeholder register, WBS, schedule and Gantt, budget, risk register, communication plan, quality criteria, two progress updates, issue and change logs, acceptance and handover records, planned-versus-actual expenditure, lessons learned, archive index and this report.
+- **Product:** script'd v1.0 (source and README), a user guide and UAT results.
 
 **Scope boundaries.** In scope, by MoSCoW priority:
 
@@ -66,11 +69,26 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 
 Out of scope: essay or AI marking, AI question generation, paper assessments (unless approved as a real change), OCR, LMS or single sign-on integration, plagiarism checks, notifications, production hosting and real student data. Three approved changes later widened the product scope: course units (CR-03), unit management by lecturers (CR-04) and self-registration against a list of registration numbers (CR-05). Section 6 reports them.
 
-**Success criteria.** (1) The lecturer approves the charter (M0) and accepts the deliverables at M7; acceptance may be verbal when accurately recorded with its date and evidence limitation. (2) All Must features are intended to pass UAT, with no open critical or high defects; the replacement sheets do not provide complete marked outcomes, so this criterion cannot be reported as fully demonstrated. (3) Marking agrees 100% with hand-marking on objective items and is deterministic. (4) Planned project finish Fri 27 Nov, with final submission no later than the lecturer's Wed 2 Dec deadline. (5) Cash within UGX 6,900 and effort within 107 h (+10% of the v1.0 BAC). (6) Both progress updates sent on time, and every change handled through the change process.
+**Success criteria.**
+
+1. The lecturer approves the charter (M0) and accepts the deliverables at M7. Acceptance may be verbal when accurately recorded with its date and evidence limitation.
+2. All Must features are intended to pass UAT, with no open critical or high defects. The replacement sheets do not provide complete marked outcomes, so this criterion cannot be reported as fully demonstrated.
+3. Marking agrees 100% with hand-marking on objective items and is deterministic.
+4. The planned project finish is Friday 27 November, with final submission no later than the lecturer's Wednesday 2 December deadline.
+5. Cash remains within UGX 6,900 and effort within 107 h (+10% of the v1.0 BAC).
+6. Both progress updates are sent on time, and every change is handled through the change process.
 
 **Sponsor and approving stakeholder.** The course lecturer. I am the accountable project manager.
 
-**Key assumptions.** I hold all four delivery roles. The lecturer is available for approval, a change decision and UAT, in person or remotely. I can work about 6–8.5 focused hours a day, Monday to Saturday. Printing costs UGX 200–500 a page, planned at 500; there are no data, transport or hosting costs. Only free tools are used, on one laptop. Two or three classmates can test on 25 Nov. Marking is rule-based, with no external AI service.
+**Key assumptions.**
+
+- I hold all four delivery roles.
+- The lecturer is available for approval, a change decision and UAT, in person or remotely.
+- I can work about 6–8.5 focused hours a day, Monday to Saturday.
+- Printing costs UGX 200–500 a page, planned at UGX 500.
+- There are no data, transport or hosting costs. Only free tools are used on one laptop.
+- Two or three classmates can test on 25 November.
+- Marking is rule-based, with no external AI service.
 
 **Approval.** The lecturer was off campus on the planned approval day (issue I-01), so I emailed the charter at 02:10 on Fri 13 Nov. He replied on WhatsApp at 04:22 that he had seen the documents and that I could proceed, with no changes. I treated this as approval of the charter as sent (D-12) and asked him to confirm it in writing in the baseline email. His email of 16 Nov 08:10, "Please go ahead. This has been approved.", gave that confirmation (D-16). M0 was therefore reached on 13 Nov, one day late.
 
@@ -96,7 +114,14 @@ Out of scope: essay or AI marking, AI question generation, paper assessments (un
 
 The lecturer engaged mostly remotely, by WhatsApp and email. His replies have been short and fast (13 Nov 04:22, 16 Nov 08:10, 20 Nov 08:32), so the communication plan now treats WhatsApp as a working channel, confirmed by email (R05).
 
-**Roles and responsibilities.** This is an individual project, so I hold four named roles and log hours against the role I am working in (PLAN.md section 6): project manager, business analyst, developer (40.5 h, 42% of the v1.0 BAC) and tester (9 h). The lecturer gives about 2 h for approvals, the change decision, UAT and acceptance; each tester gives about 30 minutes.
+**Roles and responsibilities.** This is an individual project, so I hold four named roles and log hours against the role I am working in (PLAN.md section 6):
+
+- **Project manager**
+- **Business analyst**
+- **Developer:** 40.5 h, 42% of the v1.0 BAC.
+- **Tester:** 9 h.
+- **Lecturer:** about 2 h for approvals, the change decision, UAT and acceptance.
+- **Each student tester:** about 30 minutes.
 
 | Activity | Student (PM) | Lecturer | HoD | Testers |
 |---|---|---|---|---|
@@ -250,7 +275,14 @@ Testing combined pytest unit tests for each marking rule, Flask test-client inte
 
 ---
 
-**Appendices referenced:** A charter and lecturer approval evidence (including the PM-prepared copy and the lecturer's approval messages); B WBS dictionary; C schedule and Gantt; D network diagram and CPM table; E budget workbook; F full risk register and risk-review log.
+**Appendices referenced:**
+
+- **A:** Charter and lecturer approval evidence, including the PM-prepared copy and the lecturer's approval messages.
+- **B:** WBS dictionary.
+- **C:** Schedule and Gantt.
+- **D:** Network diagram and CPM table.
+- **E:** Budget workbook.
+- **F:** Full risk register and risk-review log.
 
 
 # Section (e): Execution and control
@@ -299,7 +331,13 @@ I-03 was a transient test failure during T23 and was closed after subsequent tes
 
 ## 4. Change control
 
-Five real change requests were raised. CR-01 changed the working calendar to Monday–Saturday, retaining Sundays as non-working days and moving the project end date to 27 November. CR-02 added the activity-on-node network diagram. CR-03 introduced course units. CR-04 added lecturer ability to add and join units. CR-05 introduced registration-number sign-up against a pre-loaded list.
+Five real change requests were raised:
+
+1. **CR-01:** Changed the working calendar to Monday–Saturday, retaining Sundays as non-working days and moving the project end date to 27 November.
+2. **CR-02:** Added the activity-on-node network diagram.
+3. **CR-03:** Introduced course units.
+4. **CR-04:** Added lecturer ability to add and join units.
+5. **CR-05:** Introduced registration-number sign-up against a pre-loaded list.
 
 The lecturer's replies did not name each request individually. The project manager recorded the interpretation of the 16 November email for CR-01 in D-16 and the interpretation of the 20 November reply for CR-02 to CR-05 in D-19. These are documented interpretations, not represented as signed change forms. CR-02 and CR-03 were implemented before the decision was recorded, triggering R09. CR-04 and CR-05 were built after the decision. The approved changes added eight hours, increasing the effort baseline from 97.5 h to 105.5 h in baseline v1.1, issued on 21 November.
 
@@ -391,7 +429,13 @@ The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 co
 
 ## 4. Change control and learning
 
-Five change requests were raised. CR-01 changed the working calendar. CR-02 added the network diagram. CR-03 introduced course units. CR-04 added lecturer add/join capability. CR-05 introduced registration-number sign-up against a pre-loaded list.
+Five change requests were raised:
+
+1. **CR-01:** Changed the working calendar.
+2. **CR-02:** Added the network diagram.
+3. **CR-03:** Introduced course units.
+4. **CR-04:** Added lecturer add/join capability.
+5. **CR-05:** Introduced registration-number sign-up against a pre-loaded list.
 
 A process failure occurred when CR-02 and CR-03 were built before the lecturer's decision was recorded, triggering R09. CR-04 and CR-05 followed the decision-first process. The lecturer's 20 November reply was interpreted as approving the recommended options; that interpretation and its limits are recorded in D-19.
 
