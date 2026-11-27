@@ -104,7 +104,7 @@
 | 25 Nov | `evidence/2026-11-25/testerB.pdf` | Tester B UAT feedback sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_lecturer.md` | Replacement lecturer UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_lecturer.pdf` | Replacement lecturer UAT sheet |
-| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_results-summary.md` | Reconciled replacement UAT summary; records 8 marked Pass outcomes, 31 unmarked scenario rows, written observations and an Inconclusive acceptance assessment |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_results-summary.md` | Reconciled replacement UAT summary; records 8 marked Pass outcomes, 31 unmarked scenario rows and written observations. Lecturer's verbal deliverable acceptance is recorded separately; scenario outcomes remain incomplete |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.md` | Replacement Tester A UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.pdf` | Replacement Tester A UAT sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.md` | Replacement Tester B UAT sheet source |
@@ -120,7 +120,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 - **15 Nov and 22 Nov:** Sundays; no project work was scheduled, so no dated evidence folders are expected.
 - **17 Nov:** working-day folder is absent. Little or no substantial contemporaneous evidence was retained for this date. The status log remains the record of reported work; no supporting evidence is claimed.
 - **26 Nov:** working-day folder is absent. No substantial contemporaneous evidence was captured for this date. The schedule workbook is the source for hours and EVM figures; the status log records the evidence limitation. No retrospective evidence has been created.
-- **27 Nov:** the original replacement UAT sheets, a revised v2 PDF set for the lecturer and both student testers, and the reconciled results summary are tracked. The summary records only outcomes explicitly marked on the supplied sheets. Tester B's pre-release Gradebook observation remains unresolved pending controlled reproduction; the UAT acceptance assessment is Inconclusive.
+- **27 Nov:** the original replacement UAT sheets, a revised v2 PDF set for the lecturer and both student testers, and the reconciled results summary are tracked. The summary records only outcomes explicitly marked on the supplied sheets. The lecturer's verbal deliverable acceptance is recorded separately from the project manager's confirmation; it is not a written signature. Tester B's pre-release Gradebook observation remains unresolved pending controlled reproduction. Scenario-outcome completeness remains incomplete.
 
 ## 3. Items requiring attention before archive closure
 
@@ -128,7 +128,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 2. Keep the 26 Nov evidence gap explicit. Do not create backdated records or imply that evidence exists.
 3. Privacy/content review completed on 27 Nov. The tracked PDFs flagged by the initial text scan were inspected and confirmed not to contain real personal information or live credentials; the demo accounts and passwords are dummy test credentials. The screenshot collection was visually reviewed using a contact sheet. Sender profile photos remain visible in email screenshots by deliberate decision for correspondence context; this exception is documented in `evidence/README.md`. Original email exports remain outside Git and are covered by ignore rules.
 4. The 23–25 Nov screenshot timestamps have been explained: the screenshots were captured after the relevant workday but relate to the earlier day's work. Their original paths are retained; this is a documented timing explanation, not an unresolved filing error.
-5. The revised 27 Nov v2 PDF sheets have been transcribed into `evidence/2026-11-27/2026-11-27_uat_results-summary.md`. The summary preserves unmarked rows and records the acceptance assessment as Inconclusive. Tester B's pre-release Gradebook observation still requires controlled reproduction; no cause or fix is claimed.
+5. The revised 27 Nov v2 PDF sheets have been transcribed into `evidence/2026-11-27/2026-11-27_uat_results-summary.md`. The summary preserves unmarked rows and records the lecturer's verbal deliverable acceptance separately from the incomplete scenario outcomes. Tester B's pre-release Gradebook observation still requires controlled reproduction; no cause or fix is claimed.
 6. Reconcile the evidence README's folder notes with the actual inventory. Its current folder note for 16 Nov does not fully describe the file placement and says the written go-ahead was recorded 17 Nov.
 
 ## 4. T48 completion status
