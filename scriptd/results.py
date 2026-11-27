@@ -2,32 +2,154 @@
 import csv
 import io
 
-from flask import Response, abort, g, redirect, render_template, request, url_for
+from flask import Response, abort, flash, g, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from .extensions import db
 from .models import Answer, Assessment, Submission, User, utcnow
-from .scoping import in_unit
+from .scoping import in_unit, parse_uint
 from .views import lecturer, student
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def half_up(value, places: int = 1) -> float:
+    """Round half-up, as docs/design.md says (Python's round() sends exact halves to the even digit)."""
+    return float(Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
 
 
 def percentage(score: int, total: int) -> float:
-    """One decimal, as the wireframes show. A total of 0 gives 0.0 instead of dividing by zero."""
-    return round(100 * score / total, 1) if total else 0.0
+    """One decimal, rounded half-up, as the wireframes show. A total of 0 gives 0.0 instead of dividing by zero."""
+    return half_up(100 * score / total, 1) if total else 0.0
+
+
+def performance_summaries(assessment, submissions):
+    """
+    Calculate question-level and topic-level performance for an assessment.
+
+    Final marks use an override when one exists, otherwise the automatic mark.
+    Unmarked answers are excluded from averages.
+    """
+
+    # Collect all marked answers, grouped by question.
+    marks_by_question = {}
+
+    for submission in submissions:
+        for answer in submission.answers:
+            final_mark = answer.final_marks
+
+            # An answer without a final mark cannot contribute to an average.
+            if final_mark is None:
+                continue
+
+            marks_by_question.setdefault(answer.question_id, []).append(
+                final_mark
+            )
+
+    # Build one result row for every question in the assessment.
+    question_rows = []
+
+    for question in assessment.questions:
+        marks = marks_by_question.get(question.id, [])
+
+        if marks:
+            average_marks = sum(marks) / len(marks)
+            average_percent = round(
+                100 * average_marks / question.marks, 1
+            )
+        else:
+            average_marks = None
+            average_percent = None
+
+        question_rows.append({
+            "question": question,
+            "response_count": len(marks),
+            "average_marks": (
+                round(average_marks, 2)
+                if average_marks is not None else None
+            ),
+            "average_percent": average_percent,
+        })
+
+    # Group question percentages by topic.
+    percentages_by_topic = {}
+
+    for row in question_rows:
+        topic_id = row["question"].topic_id
+
+        if row["average_percent"] is not None:
+            percentages_by_topic.setdefault(topic_id, []).append(
+                row["average_percent"]
+            )
+
+    # Build one result row for every topic included in the assessment.
+    topic_rows = []
+
+    for topic in assessment.topics:
+        percentages = percentages_by_topic.get(topic.id, [])
+
+        average_percent = (
+            round(sum(percentages) / len(percentages), 1)
+            if percentages else None
+        )
+
+        topic_rows.append({
+            "topic": topic,
+            "question_count": len(
+                [q for q in assessment.questions if q.topic_id == topic.id]
+            ),
+            "average_percent": average_percent,
+        })
+
+    return question_rows, topic_rows
+
+
+@lecturer.get("/results", endpoint="results_index")
+def results_index():
+    """CR-UI-07: the sidebar Results page, listing published assessments for the chosen unit."""
+    rows = (db.session.query(Assessment).filter_by(course_unit_id=g.unit.id, status="published")
+            .order_by(Assessment.deadline.desc(), Assessment.id.desc()).all())
+    return render_template("lecturer/results_index.html", rows=rows)
 
 
 @lecturer.get("/assessments/<int:assessment_id>/results")
 def results(assessment_id):
-    assessment = in_unit(Assessment, assessment_id)  # 404 for an assessment of another unit
-    submissions = (db.session.query(Submission)
-                   .join(User, Submission.student_id == User.id)
-                   .filter(Submission.assessment_id == assessment.id)
-                   .order_by(User.username).all())
-    rows = [{"submission": s,
-             "percent": percentage(s.total_marks, assessment.total_marks),
-             "overridden": any(a.override_marks is not None for a in s.answers)}
-            for s in submissions]
-    return render_template("lecturer/results.html", assessment=assessment, rows=rows)
+    assessment = in_unit(Assessment, assessment_id)
+
+    submissions = (
+        db.session.query(Submission)
+        .join(User, Submission.student_id == User.id)
+        .filter(Submission.assessment_id == assessment.id)
+        .order_by(User.username)
+        .all()
+    )
+
+    rows = [
+        {
+            "submission": submission,
+            "percent": percentage(
+                submission.total_marks,
+                assessment.total_marks
+            ),
+            "overridden": any(
+                answer.override_marks is not None
+                for answer in submission.answers
+            ),
+        }
+        for submission in submissions
+    ]
+
+    question_rows, topic_rows = performance_summaries(
+        assessment,
+        submissions
+    )
+
+    return render_template(
+        "lecturer/results.html",
+        assessment=assessment,
+        rows=rows,
+        question_rows=question_rows,
+        topic_rows=topic_rows,
+    )
 
 
 def option_text(question, value):
@@ -78,7 +200,7 @@ def override_answer(answer_id):
     reason = request.form.get("reason", "").strip()
 
     error = None
-    if not (marks_text.isascii() and marks_text.isdigit()) or int(marks_text) > top:
+    if parse_uint(marks_text) is None or parse_uint(marks_text) > top:
         error = f"Marks must be a whole number from 0 to {top}."  # also rejects "-1", "abc" and blank
     elif not reason:
         error = "Give a reason for the override."
@@ -93,6 +215,8 @@ def override_answer(answer_id):
     answer.overridden_at = utcnow()
     submission.recompute_total()  # DM-9: the only place a total changes
     db.session.commit()
+    flash(f"Saved: {submission.student.username}, mark {answer.override_marks} of {top} "
+          f"(automatic mark {answer.auto_marks} is kept). Total is now {submission.total_marks}.")
     return redirect(url_for("lecturer.script", submission_id=submission.id))
 
 
@@ -102,6 +226,7 @@ def release(assessment_id):
     assessment = in_unit(Assessment, assessment_id)
     assessment.results_released = True
     db.session.commit()
+    flash("Results released. Students can now see their marks and the correct answers.")
     return redirect(url_for("lecturer.results", assessment_id=assessment.id))
 
 

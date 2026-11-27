@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Sign up · script'd{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+
+  <header class="auth-header">
+    <img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}"
+         alt="script'd" class="wordmark">
+    <p class="accent">Sign up with the registration number your institution gave you.</p>
+  </header>
+
+  <div class="auth-layout">
+    <section class="auth-card" aria-labelledby="signup-title">
+      <h1 id="signup-title">Sign up</h1>
+
+      <form method="post" class="auth-form" novalidate>
+        {{ csrf_field() }}
+
+        <div class="field">
+          <label for="reg_no">Registration number</label>
+          <input class="blank" id="reg_no" name="reg_no"
+                 value="{{ values.reg_no }}" autocomplete="username"
+                 autocapitalize="characters" spellcheck="false"
+                 placeholder="S24B23/006" required
+                 {% if errors.reg_no %}aria-invalid="true" aria-describedby="reg_no-error"{% endif %}
+                 autofocus>
+          {% if errors.reg_no %}
+            <p class="note-red" id="reg_no-error" role="alert">{{ errors.reg_no }}</p>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="display_name">Your name</label>
+          <input class="blank" id="display_name" name="display_name"
+                 value="{{ values.display_name }}" maxlength="200"
+                 autocomplete="name" required
+                 {% if errors.display_name %}aria-invalid="true" aria-describedby="display_name-error"{% endif %}>
+          {% if errors.display_name %}
+            <p class="note-red" id="display_name-error" role="alert">{{ errors.display_name }}</p>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="blank" id="password" name="password"
+                 type="password" autocomplete="new-password" required
+                 {% if errors.password %}aria-invalid="true" aria-describedby="password-error"{% endif %}>
+          {% if errors.password %}
+            <p class="note-red" id="password-error" role="alert">{{ errors.password }}</p>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input class="blank" id="confirm" name="confirm"
+                 type="password" autocomplete="new-password" required
+                 {% if errors.confirm %}aria-invalid="true" aria-describedby="confirm-error"{% endif %}>
+          {% if errors.confirm %}
+            <p class="note-red" id="confirm-error" role="alert">{{ errors.confirm }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="stamp block">Sign up</button>
+      </form>
+    </section>
+  </div>
+
+  <p class="centre">
+    Already have an account?
+    <a class="link" href="{{ url_for('auth.login') }}">Sign in</a>
+  </p>
+
+</div>
+{% endblock %}

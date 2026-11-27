@@ -22,7 +22,7 @@ def post(client, url, **data):
 def test_topics_listed_by_week(lecturer):
     """US-03 AC2."""
     html = lecturer.get("/lecturer/topics").get_data(as_text=True)
-    weeks = [int(w) for w in re.findall(r"<h2>Week (\d+)</h2>", html)]
+    weeks = [int(w) for w in re.findall(r"<h3>Week (\d+)</h3>", html)]
     assert weeks == sorted(weeks) == [1, 2, 3, 4, 5, 6]
     assert "SQL: SELECT, WHERE, ORDER BY" in html
 
@@ -31,7 +31,7 @@ def test_usage_count_shown(lecturer, db):
     html = lecturer.get("/lecturer/topics").get_data(as_text=True)
     week3 = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one()
     n = db.session.query(Question).filter_by(topic_id=week3.id).count()
-    assert f"(used by {n} questions)" in html
+    assert f"used by {n} question" in html
 
 
 def test_add_topic(lecturer, db):

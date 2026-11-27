@@ -1,0 +1,717 @@
+c1763ec  2026-11-24 01:28:13 +0300  day 10 done
+
+ docs/status-log.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ef63758  2026-11-24 01:18:39 +0300  day 10 done
+
+ deliverables/report/img/risk-heatmap.png | Bin 0 -> 106132 bytes
+ deliverables/report/sections_a-d.md      |   4 +++
+ docs/decision-log.md                     |   1 +
+ docs/issue-log.md                        |   1 +
+ tools/risk_heatmap.py                    |  42 +++++++++++++++++++++++++++++++
+ 5 files changed, 48 insertions(+)
+b668d1c  2026-11-24 01:04:43 +0300  T36
+
+ PLAN.md            |  7 +++++-
+ README.md          | 65 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/user-guide.md | 66 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 137 insertions(+), 1 deletion(-)
+9d479c0  2026-11-24 00:54:10 +0300  T36: re-mark submissions when a guide entry is corrected (I-06); add system tests
+
+ docs/issue-log.md                                  |   1 +
+ ...-11-23_test-report_t36-full-suite-after-fix.txt |   8 +
+ evidence/2026-11-23/comparison.txt                 |   5 +
+ evidence/2026-11-23/determinism.txt                |   8 +
+ evidence/2026-11-23/direct_invalid_marks.csv       |  11 +
+ evidence/2026-11-23/engine_marks.csv               | 301 +++++++++++++++++++++
+ evidence/2026-11-23/hand_marks.csv                 | 301 +++++++++++++++++++++
+ evidence/2026-11-23/submissions.csv                | 301 +++++++++++++++++++++
+ evidence/2026-11-23/t36_system_test_before_fix.txt |  73 +++++
+ scriptd/assessments.py                             |   1 +
+ tests/test_system.py                               | 109 ++++++++
+ 11 files changed, 1119 insertions(+)
+6d407cb  2026-11-23 22:41:37 +0300  docs: add baseline v1.1 plan PDF (T31, D-19)
+
+ docs/baseline-v1.1-plan.pdf | Bin 0 -> 1007668 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+307767b  2026-11-22 14:44:40 +0300  T33: stamp buttons lift on hover and thump with an ink pulse on press
+
+ scriptd/static/css/paper.css | 36 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 35 insertions(+), 1 deletion(-)
+037984b  2026-11-21 21:31:32 +0300  close day 9: status log, issue log (I-04, I-05 closed), CR-02 to CR-05 closed, workbook actuals (estimated)
+
+ PLAN.md                             |   9 +++++----
+ deliverables/script-d_Schedule.xlsx | Bin 34382 -> 34495 bytes
+ docs/change-log.md                  |   6 +++---
+ docs/issue-log.md                   |   3 ++-
+ docs/status-log.md                  |   2 +-
+ 5 files changed, 11 insertions(+), 9 deletions(-)
+bd6a321  2026-11-21 21:28:24 +0300  T33: UI polish and accessibility: skip link, landmarks, labels, contrast, error pages, phone layout, a11y tests
+
+ .../2026-11-21_screenshot_t33-assessments-1100.png | Bin 0 -> 126956 bytes
+ .../2026-11-21_screenshot_t33-assessments-360.png  | Bin 0 -> 69435 bytes
+ .../2026-11-21_screenshot_t33-builder-1100.png     | Bin 0 -> 159965 bytes
+ .../2026-11-21_screenshot_t33-builder-360.png      | Bin 0 -> 163621 bytes
+ .../2026-11-21_screenshot_t33-error404-1100.png    | Bin 0 -> 62621 bytes
+ .../2026-11-21_screenshot_t33-error404-360.png     | Bin 0 -> 52850 bytes
+ .../2026-11-21_screenshot_t33-guide-1100.png       | Bin 0 -> 253910 bytes
+ .../2026-11-21_screenshot_t33-guide-360.png        | Bin 0 -> 244158 bytes
+ ...026-11-21_screenshot_t33-lecturer-home-1100.png | Bin 0 -> 116210 bytes
+ ...2026-11-21_screenshot_t33-lecturer-home-360.png | Bin 0 -> 108288 bytes
+ .../2026-11-21_screenshot_t33-login-1100.png       | Bin 0 -> 58641 bytes
+ .../2026-11-21_screenshot_t33-login-360.png        | Bin 0 -> 53807 bytes
+ .../2026-11-21_screenshot_t33-questions-1100.png   | Bin 0 -> 350289 bytes
+ .../2026-11-21_screenshot_t33-questions-360.png    | Bin 0 -> 280519 bytes
+ .../2026-11-21_screenshot_t33-results-1100.png     | Bin 0 -> 254222 bytes
+ .../2026-11-21_screenshot_t33-results-360.png      | Bin 0 -> 201166 bytes
+ .../2026-11-21_screenshot_t33-signup-1100.png      | Bin 0 -> 69744 bytes
+ .../2026-11-21_screenshot_t33-signup-360.png       | Bin 0 -> 63930 bytes
+ ...1-21_screenshot_t33-student-assessment-1100.png | Bin 0 -> 115203 bytes
+ ...11-21_screenshot_t33-student-assessment-360.png | Bin 0 -> 108050 bytes
+ ...2026-11-21_screenshot_t33-student-home-1100.png | Bin 0 -> 74489 bytes
+ .../2026-11-21_screenshot_t33-student-home-360.png | Bin 0 -> 64845 bytes
+ .../2026-11-21_screenshot_t33-topics-1100.png      | Bin 0 -> 154054 bytes
+ .../2026-11-21_screenshot_t33-topics-360.png       | Bin 0 -> 152223 bytes
+ .../2026-11-21_test-report_t33-ui-a11y.txt         |  10 ++
+ scriptd/__init__.py                                |  10 +-
+ scriptd/static/css/paper.css                       |  51 ++++++
+ scriptd/templates/base.html                        |   9 +-
+ scriptd/templates/lecturer/assessments.html        |   3 +-
+ scriptd/templates/lecturer/builder.html            |  10 +-
+ scriptd/templates/lecturer/guide.html              |   7 +-
+ scriptd/templates/lecturer/home.html               |  35 +---
+ scriptd/templates/lecturer/questions.html          |   9 +-
+ scriptd/templates/lecturer/results.html            |  29 +--
+ scriptd/templates/lecturer/script.html             |   8 +-
+ scriptd/templates/lecturer/topics.html             |   4 +-
+ scriptd/templates/login.html                       |  13 +-
+ scriptd/templates/signup.html                      |  23 +--
+ scriptd/templates/student/assessment.html          |   2 +
+ scriptd/templates/student/home.html                |   2 +-
+ scriptd/templates/student/result.html              |   4 +-
+ tests/test_accessibility.py                        | 195 +++++++++++++++++++++
+ 42 files changed, 334 insertions(+), 90 deletions(-)
+af6d7c0  2026-11-21 18:12:27 +0300  T32: hardening: access-control matrix, validation and deadline tests, test report
+
+ .../2026-11-21_test-report_t32-hardening.txt       |  12 +
+ tests/test_access_matrix.py                        | 322 +++++++++++++++++
+ tests/test_hardening.py                            | 399 +++++++++++++++++++++
+ 3 files changed, 733 insertions(+)
+24a866e  2026-11-21 18:12:26 +0300  T32: hardening: plain-digit parsing, bounded ids, date range, security headers, password cap
+
+ scriptd/__init__.py    |  3 +++
+ scriptd/assessments.py | 27 ++++++++++++++++-----------
+ scriptd/auth.py        | 14 +++++++++++++-
+ scriptd/questions.py   | 17 +++++++++--------
+ scriptd/results.py     |  4 ++--
+ scriptd/scoping.py     | 29 +++++++++++++++++++++++++++++
+ scriptd/units.py       |  7 ++++---
+ scriptd/views.py       |  8 ++++----
+ 8 files changed, 80 insertions(+), 29 deletions(-)
+d662b48  2026-11-21 17:50:30 +0300  T19: draft report sections 1-5, parts (a)-(d), from baseline v1.1
+
+ deliverables/report/sections_a-d.md | 231 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 231 insertions(+)
+737cbd9  2026-11-21 17:48:43 +0300  T56: CR-05 sign-in / sign-up with pre-loaded registration numbers
+
+ docs/design.md                                     |   7 +-
+ docs/requirements.md                               |  25 +-
+ .../2026-11-21_test-report_cr04-cr05.txt           | 267 +++++++++++++++++++++
+ scriptd/__main__.py                                |   3 +-
+ scriptd/auth.py                                    |  87 ++++++-
+ scriptd/models.py                                  |  33 ++-
+ scriptd/seed.py                                    |  22 +-
+ scriptd/templates/login.html                       |   1 +
+ scriptd/templates/signup.html                      |  35 +++
+ tests/test_auth.py                                 |   2 +-
+ tests/test_seed_and_app.py                         |   2 +-
+ tests/test_signup.py                               | 170 +++++++++++++
+ 12 files changed, 641 insertions(+), 13 deletions(-)
+97695a6  2026-11-21 17:44:55 +0300  T55: CR-04 lecturers add and join course units
+
+ scriptd/templates/lecturer/home.html |  68 ++++++++++++++-
+ scriptd/units.py                     |  67 ++++++++++++++-
+ tests/test_unit_management.py        | 160 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 292 insertions(+), 3 deletions(-)
+798f338  2026-11-21 17:41:45 +0300  T31: CR-02 to CR-05 approved (D-19), baseline v1.1 issued; evidence of 19-20 Nov redacted, originals kept local
+
+ .gitignore                                         |   3 +
+ PLAN.md                                            |  66 +++++++++++++--------
+ deliverables/script-d_Schedule.xlsx                | Bin 41463 -> 34382 bytes
+ docs/change-log.md                                 |   8 +--
+ docs/decision-log.md                               |   1 +
+ docs/issue-log.md                                  |   1 +
+ .../Gmail - Week's progress report-01.pdf          | Bin 44397 -> 0 bytes
+ ...ecturer-reply-to-progress-update-1-file-note.md |  12 ++++
+ ...ecturer-reply-to-progress-update-1-redacted.pdf | Bin 0 -> 30777 bytes
+ ...ecturer-reply-to-progress-update-1-redacted.png | Bin 0 -> 25073 bytes
+ ...creenshot_from_2026-11-20_lecturer_approval.pdf | Bin 258125 -> 0 bytes
+ ...creenshot_from_2026-11-20_lecturer_approval.png | Bin 66724 -> 0 bytes
+ 12 files changed, 63 insertions(+), 28 deletions(-)
+e03bef6  2026-11-21 17:41:45 +0300  close day 8: S08 status/issue log actuals in schedule workbook
+
+ deliverables/script-d_Schedule.xlsx | Bin 41478 -> 41463 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+08aae75  2026-11-21 17:38:15 +0300  risk review 21 Nov: R04 occurred (CR-02 to CR-05 approved), R07 raised for self-registration
+
+ PLAN.md | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+1d4c3d6  2026-11-20 19:41:08 +0300  close day 8
+
+ deliverables/script-d_Schedule.xlsx | Bin 41416 -> 41478 bytes
+ docs/status-log.md                  |   2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+303f491  2026-11-20 19:14:18 +0300  T24: topic and question results
+
+ scriptd/results.py                      | 128 ++++++++++++++++++++++--
+ scriptd/templates/lecturer/results.html |  79 +++++++++++++++
+ tests/test_results.py                   | 171 ++++++++++++++++++++++++++++++--
+ 3 files changed, 361 insertions(+), 17 deletions(-)
+efecd10  2026-11-20 18:39:29 +0300  change log 2026-11-120
+
+ PLAN.md                                                |  14 ++++++++------
+ .../screenshot_from_2026-11-20_lecturer_approval.pdf   | Bin 0 -> 258125 bytes
+ .../screenshot_from_2026-11-20_lecturer_approval.png   | Bin 0 -> 66724 bytes
+ 3 files changed, 8 insertions(+), 6 deletions(-)
+94373ae  2026-11-20 00:36:28 +0300  end of day 2026-11-19 push
+
+ PLAN.md                             |   4 +--
+ deliverables/report/section_e.md    |  47 ++++++++++++++++++++++++++++++++++++
+ deliverables/script-d_Schedule.xlsx | Bin 41302 -> 41416 bytes
+ docs/issue-log.md                   |   1 +
+ docs/status-log.md                  |   2 +-
+ 5 files changed, 51 insertions(+), 3 deletions(-)
+6feff08  2026-11-19 17:42:18 +0300  T25: accuracy test, 300 hand-marked answers, 100% agreement, determinism passed
+
+ .../2026-11-19_test-report_t25-suite.txt           |   4 +
+ evidence/2026-11-19/comparison.txt                 |   5 +
+ evidence/2026-11-19/determinism.txt                |   8 +
+ evidence/2026-11-19/direct_invalid_marks.csv       |  11 +
+ evidence/2026-11-19/engine_marks.csv               | 301 +++++++++++++++++++++
+ evidence/2026-11-19/hand_marks.csv                 | 301 +++++++++++++++++++++
+ evidence/2026-11-19/submissions.csv                | 301 +++++++++++++++++++++
+ tools/accuracy_compare.py                          |  64 +++++
+ tools/accuracy_run.py                              | 176 ++++++++++++
+ tools/accuracy_set.py                              |  82 ++++++
+ 10 files changed, 1253 insertions(+)
+0acae68  2026-11-19 17:13:59 +0300  Evidence: T23 results-link and unit-link test reports, override and CSV screenshots
+
+ .../2026-11-19_screenshot_t23-csv-in-calc.png          | Bin 0 -> 318416 bytes
+ .../2026-11-19_screenshot_t23-override-flag.png        | Bin 0 -> 142065 bytes
+ .../2026-11-19_test-report_t23-results-link.txt        |   5 +++++
+ .../2026-11-19_test-report_t23-unit-link.txt           |   5 +++++
+ 4 files changed, 10 insertions(+)
+cbbeb18  2026-11-19 17:05:20 +0300  T23: link a submitted assessment to its result on the unit page (US-12)
+
+ scriptd/templates/student/submission_confirmation.html |  7 ++++++-
+ scriptd/templates/student/unit.html                    |  4 +++-
+ scriptd/units.py                                       |  5 ++++-
+ tests/test_results.py                                  | 11 ++++++++++-
+ 4 files changed, 23 insertions(+), 4 deletions(-)
+9ac1c7b  2026-11-19 16:34:15 +0300  T23: link to results from the assessments list (US-09)
+
+ scriptd/templates/lecturer/assessments.html | 11 +++++++----
+ tests/test_results.py                       |  8 +++++++-
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+3cff68e  2026-11-19 16:30:27 +0300  Evidence: T23 test reports for steps 5 to 7
+
+ .../2026-11-19_test-report_t23-step5.txt           | 62 ++++++++++++++++++++++
+ .../2026-11-19_test-report_t23-step6.txt           |  5 ++
+ .../2026-11-19_test-report_t23-step7.txt           |  5 ++
+ 3 files changed, 72 insertions(+)
+5b32b14  2026-11-19 16:24:12 +0300  T23: access-control tests for results, release and override routes
+
+ tests/test_results.py | 64 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 63 insertions(+), 1 deletion(-)
+38ea996  2026-11-19 16:17:40 +0300  T23: student result page behind the release flag (US-12)
+
+ scriptd/results.py                                 | 19 +++++++++++--
+ scriptd/templates/student/result.html              | 26 +++++++++++++++++
+ .../templates/student/submission_confirmation.html |  2 ++
+ tests/test_results.py                              | 33 ++++++++++++++--------
+ 4 files changed, 66 insertions(+), 14 deletions(-)
+94a39d9  2026-11-19 16:05:18 +0300  T23: CSV export with quoting and formula guard (US-11)
+
+ scriptd/results.py                      | 42 +++++++++++++++++++++++++++++++--
+ scriptd/templates/lecturer/results.html | 12 ++++++++++
+ 2 files changed, 52 insertions(+), 2 deletions(-)
+d9071b0  2026-11-19 15:44:43 +0300  T23: script page and override with reason (US-09 AC2, US-10)
+
+ scriptd/results.py                      | 72 +++++++++++++++++++++++++++++++--
+ scriptd/templates/lecturer/results.html | 15 ++++---
+ scriptd/templates/lecturer/script.html  | 38 +++++++++++++++++
+ 3 files changed, 116 insertions(+), 9 deletions(-)
+0079b90  2026-11-19 15:37:32 +0300  T23: lecturer results table and percentage helper (US-09 AC1)
+
+ scriptd/__init__.py                     |   2 +-
+ scriptd/results.py                      |  26 +++++
+ scriptd/templates/lecturer/results.html |  18 +++
+ tests/test_results.py                   | 189 ++++++++++++++++++++++++++++++++
+ 4 files changed, 234 insertions(+), 1 deletion(-)
+443b5bb  2026-11-19 15:32:59 +0300  Tests: seed relative to today so open assessments stay open (D-18)
+
+ docs/decision-log.md                               |   1 +
+ ...2026-11-19_email_progress-update-1_redacted.pdf | Bin 0 -> 178565 bytes
+ .../2026-11-19/2026-11-19_progress-update-1.md     |  43 +++++++++++++++++++++
+ .../2026-11-19_test-report_t23-step0-green.txt     |   5 +++
+ .../Gmail - Week's progress report-01.pdf          | Bin 0 -> 44397 bytes
+ tests/conftest.py                                  |   3 +-
+ tests/test_results.py                              |   0
+ tests/test_seed_and_app.py                         |   3 +-
+ 8 files changed, 53 insertions(+), 2 deletions(-)
+153a629  2026-11-19 12:48:21 +0300  Risk review 19 Nov: R02 rescored P 1→3; workbook actuals for T20-T22; spm_venv ignored
+
+ .gitignore                          |   1 +
+ PLAN.md                             |   3 ++-
+ deliverables/script-d_Schedule.xlsx | Bin 32969 -> 41302 bytes
+ 3 files changed, 3 insertions(+), 1 deletion(-)
+67450fc  2026-11-18 23:06:59 +0300  Risk review 18 Nov: R02, R06, R11 rescored, R07 response added; D-17 and status row 6 completed
+
+ PLAN.md              | 12 ++++++++----
+ docs/decision-log.md |  2 +-
+ docs/status-log.md   |  2 +-
+ 3 files changed, 10 insertions(+), 6 deletions(-)
+988a27c  2026-11-18 16:41:14 +0300  T21-T22: validated marking guides and deterministic auto-marking
+
+ docs/decision-log.md                              |   1 +
+ docs/status-log.md                                |   2 +-
+ evidence/2026-11-18/2026-11-18_t20-t21_pytest.txt |   4 +
+ evidence/2026-11-18/2026-11-18_t20-t22_pytest.txt |   4 +
+ scriptd/assessments.py                            | 180 ++++++++-
+ scriptd/marking.py                                | 119 ++++++
+ scriptd/templates/lecturer/guide.html             | 100 +++++
+ scriptd/units.py                                  |  14 +-
+ tests/test_marking.py                             | 120 ++++++
+ tests/test_marking_guide.py                       | 427 ++++++++++++++++++++++
+ tests/test_submission.py                          |  47 ++-
+ 11 files changed, 1008 insertions(+), 10 deletions(-)
+d80e6da  2026-11-18 13:03:56 +0300  T20: done
+
+ spm_guides/README.md                  | 32 -----------------------
+ spm_guides/T19_report_sections.md     | 41 -----------------------------
+ spm_guides/T20_student_submission.md  | 49 -----------------------------------
+ spm_guides/T21_marking_guide.md       | 43 ------------------------------
+ spm_guides/T22_auto_marking_engine.md | 48 ----------------------------------
+ 5 files changed, 213 deletions(-)
+24956a2  2026-11-18 13:02:02 +0300  T20: student submission with deadline and ownership checks (US-06)
+
+ .gitignore                                         |   2 +
+ docs/status-log.md                                 |   2 +-
+ evidence/2026-11-18/2026-11-18_t20_pytest.txt      |   3 +
+ scriptd/templates/student/assessment.html          |  94 ++++++
+ .../templates/student/submission_confirmation.html |  28 ++
+ scriptd/templates/student/unit.html                |   2 +-
+ scriptd/units.py                                   | 132 ++++++++-
+ spm_guides/README.md                               |  32 +++
+ spm_guides/T19_report_sections.md                  |  41 +++
+ spm_guides/T20_student_submission.md               |  49 ++++
+ spm_guides/T21_marking_guide.md                    |  43 +++
+ spm_guides/T22_auto_marking_engine.md              |  48 ++++
+ tests/test_submission.py                           | 314 +++++++++++++++++++++
+ tests/test_units.py                                |   2 +-
+ 14 files changed, 786 insertions(+), 6 deletions(-)
+36fffb3  2026-11-17 17:05:54 +0300  Risk review 17 Nov: R13 resolved (CR-01 approved, D-16), R06 and R09 triggered, R03 report start planned for 18 Nov
+
+ PLAN.md | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+0949dc4  2026-11-17 16:58:31 +0300  Evidence 16 Nov: redacted copy of the lecturer's reply
+
+ ...pproval_lecturer-reply-to-charter-email-redacted.pdf | Bin 0 -> 72565 bytes
+ ...1-16_approval_lecturer-written-go-ahead-file-note.md |   2 +-
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+6c85314  2026-11-17 16:51:29 +0300  D-16: lecturer's 16 Nov reply read as approving the baseline and CR-01 (PM's reading; confirm 19 Nov); CR-01 approved, v1.0 stands
+
+ PLAN.md                                                              | 2 +-
+ docs/change-log.md                                                   | 2 +-
+ docs/decision-log.md                                                 | 1 +
+ docs/status-log.md                                                   | 2 +-
+ .../2026-11-16_approval_lecturer-written-go-ahead-file-note.md       | 5 +++--
+ 5 files changed, 7 insertions(+), 5 deletions(-)
+a584273  2026-11-17 16:48:51 +0300  Day 5 close: lecturer's written go-ahead recorded (16 Nov email, file note in evidence/2026-11-16); actuals for T17-T18; status log day 5 (SPI 0.74, CPI 2.19)
+
+ deliverables/script-d_Schedule.xlsx                 | Bin 32959 -> 32969 bytes
+ docs/change-log.md                                  |   2 +-
+ docs/status-log.md                                  |   2 +-
+ ..._approval_lecturer-written-go-ahead-file-note.md |  12 ++++++++++++
+ evidence/README.md                                  |   1 +
+ 5 files changed, 15 insertions(+), 2 deletions(-)
+a96dc94  2026-11-17 16:39:15 +0300  CR-04 and CR-05 logged (not built): lecturers add and join course units; sign in / sign up by registration number
+
+ PLAN.md             | 2 ++
+ docs/change-log.md  | 2 ++
+ scriptd/__main__.py | 4 ++--
+ 3 files changed, 6 insertions(+), 2 deletions(-)
+0a0e073  2026-11-17 16:31:51 +0300  CR-03: course units (built before the lecturer's decision)
+
+ scriptd/__init__.py                         |   6 +-
+ scriptd/assessments.py                      |  18 +--
+ scriptd/models.py                           |  38 ++++++-
+ scriptd/questions.py                        |   8 +-
+ scriptd/scoping.py                          |  16 +++
+ scriptd/seed.py                             |  98 +++++++++++-----
+ scriptd/static/css/paper.css                |   6 +
+ scriptd/templates/base.html                 |   3 +
+ scriptd/templates/lecturer/assessments.html |   6 +-
+ scriptd/templates/lecturer/builder.html     |   6 +-
+ scriptd/templates/lecturer/home.html        |  22 +++-
+ scriptd/templates/student/home.html         |  10 +-
+ scriptd/templates/student/unit.html         |  13 +++
+ scriptd/units.py                            |  92 +++++++++++++++
+ scriptd/views.py                            |  26 ++---
+ tests/test_assessments.py                   |  13 ++-
+ tests/test_auth.py                          |   8 ++
+ tests/test_models.py                        |  33 +++---
+ tests/test_questions.py                     |  11 +-
+ tests/test_seed_and_app.py                  |  10 +-
+ tests/test_topics.py                        |  13 ++-
+ tests/test_units.py                         | 169 ++++++++++++++++++++++++++++
+ 22 files changed, 515 insertions(+), 110 deletions(-)
+014ef48  2026-11-17 16:20:25 +0300  CR-03 logged: course units (built before the lecturer's decision, R09)
+
+ PLAN.md            | 1 +
+ docs/change-log.md | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+efaf2e3  2026-11-17 16:18:34 +0300  requirements: add openpyxl (tools/trello_board.py)
+
+ requirements.txt | 1 +
+ 1 file changed, 1 insertion(+)
+2a669b1  2026-11-17 16:04:07 +0300  T18 done: assessment builder, draft and publish (US-05)
+
+ scriptd/__init__.py                         |   3 +-
+ scriptd/assessments.py                      | 169 +++++++++++++++++++++++++++
+ scriptd/models.py                           |  10 ++
+ scriptd/seed.py                             |  12 +-
+ scriptd/static/css/paper.css                |   7 +-
+ scriptd/templates/lecturer/assessments.html |  21 ++++
+ scriptd/templates/lecturer/builder.html     |  74 ++++++++++++
+ scriptd/templates/lecturer/home.html        |   2 +-
+ scriptd/views.py                            |   3 +-
+ tests/test_assessments.py                   | 173 ++++++++++++++++++++++++++++
+ 10 files changed, 459 insertions(+), 15 deletions(-)
+b2a4fae  2026-11-17 16:01:40 +0300  T17 done: question bank tagged by topic (US-04)
+
+ scriptd/__init__.py                       |   1 +
+ scriptd/questions.py                      | 134 ++++++++++++++++++++++++++++++
+ scriptd/static/css/paper.css              |  11 +++
+ scriptd/templates/lecturer/questions.html |  98 ++++++++++++++++++++++
+ scriptd/views.py                          |   3 +-
+ tests/test_questions.py                   | 133 +++++++++++++++++++++++++++++
+ 6 files changed, 379 insertions(+), 1 deletion(-)
+82843a8  2026-11-16 23:00:40 +0300  Spiral binding: one coil every two ruled lines
+
+ scriptd/static/css/paper.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+91a32af  2026-11-16 22:53:44 +0300  Spiral binding: one coil every three ruled lines (--coil-every)
+
+ scriptd/static/css/paper.css | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+107ab67  2026-11-16 22:51:44 +0300  Paper stylesheet: sheet fills the window, spiral binding, phone layout
+
+ scriptd/static/css/paper.css | 39 ++++++++++++++++++++++++++++++---------
+ scriptd/templates/base.html  |  2 +-
+ 2 files changed, 31 insertions(+), 10 deletions(-)
+640a912  2026-11-16 22:46:55 +0300  Paper stylesheet: keep every line exactly one rule tall
+
+ scriptd/static/css/paper.css | 5 +++++
+ 1 file changed, 5 insertions(+)
+a60f779  2026-11-16 22:45:07 +0300  Day 4 close: risk review 16 Nov; CR-02 (network diagram) logged; actuals for T14-T16; status log day 4 (SPI 0.76, CPI 2.09)
+
+ PLAN.md                             |   7 +++++++
+ deliverables/script-d_Schedule.xlsx | Bin 32943 -> 32959 bytes
+ docs/change-log.md                  |   1 +
+ docs/status-log.md                  |   2 +-
+ 4 files changed, 9 insertions(+), 1 deletion(-)
+dc4ab05  2026-11-16 22:36:08 +0300  T16 done: course content, topics covered per week (US-03)
+
+ scriptd/static/css/paper.css           |  15 +++++
+ scriptd/templates/base.html            |   3 +-
+ scriptd/templates/lecturer/home.html   |   3 +-
+ scriptd/templates/lecturer/topics.html |  51 +++++++++++++++
+ scriptd/views.py                       |  88 +++++++++++++++++++++++++-
+ tests/test_topics.py                   | 111 +++++++++++++++++++++++++++++++++
+ 6 files changed, 267 insertions(+), 4 deletions(-)
+47e8446  2026-11-16 22:29:40 +0300  T15 done: sign-in and role-based access (US-01, US-02)
+
+ scriptd/__init__.py                  |  33 ++++++++-
+ scriptd/auth.py                      | 121 +++++++++++++++++++++++++++++++
+ scriptd/static/css/paper.css         |  12 ++++
+ scriptd/templates/base.html          |  15 ++++
+ scriptd/templates/error.html         |   8 +++
+ scriptd/templates/index.html         |  11 ---
+ scriptd/templates/lecturer/home.html |   7 ++
+ scriptd/templates/login.html         |  24 +++++++
+ scriptd/templates/student/home.html  |   7 ++
+ scriptd/views.py                     |  43 +++++++----
+ tests/test_auth.py                   | 133 +++++++++++++++++++++++++++++++++++
+ tests/test_seed_and_app.py           |   8 +--
+ 12 files changed, 390 insertions(+), 32 deletions(-)
+a7d4f6a  2026-11-16 22:29:28 +0300  T14 done: Flask skeleton, database models and synthetic seed data
+
+ requirements.txt                         |   7 +
+ scriptd/__init__.py                      |  73 ++++++++
+ scriptd/__main__.py                      |  22 +++
+ scriptd/extensions.py                    |  23 +++
+ scriptd/models.py                        | 305 +++++++++++++++++++++++++++++++
+ scriptd/seed.py                          | 138 ++++++++++++++
+ scriptd/static/css/paper.css             | 115 ++++++++++++
+ scriptd/static/fonts/OFL-Caveat.txt      |  93 ++++++++++
+ scriptd/static/fonts/OFL-Lora.txt        |  93 ++++++++++
+ scriptd/static/fonts/caveat-400.woff2    | Bin 0 -> 48876 bytes
+ scriptd/static/fonts/caveat-600.woff2    | Bin 0 -> 51280 bytes
+ scriptd/static/fonts/caveat-700.woff2    | Bin 0 -> 51104 bytes
+ scriptd/static/fonts/lora-400.woff2      | Bin 0 -> 21108 bytes
+ scriptd/static/fonts/lora-600.woff2      | Bin 0 -> 21776 bytes
+ scriptd/static/img/favicon-32.png        | Bin 0 -> 954 bytes
+ scriptd/static/img/script-d-wordmark.svg |   1 +
+ scriptd/templates/base.html              |  15 ++
+ scriptd/templates/index.html             |  11 ++
+ scriptd/views.py                         |  18 ++
+ tests/__init__.py                        |   0
+ tests/conftest.py                        |  38 ++++
+ tests/test_models.py                     | 150 +++++++++++++++
+ tests/test_seed_and_app.py               | 109 +++++++++++
+ 23 files changed, 1211 insertions(+)
+7019616  2026-11-16 22:29:04 +0300  Network diagram (activity on node) from baseline v1.0: CPM values per task, critical path 53 h; generator docs/network/build.py
+
+ docs/network/build.py     |  427 ++++++++++++++++
+ docs/network/cpm-table.md |   76 +++
+ docs/network/network.html | 1187 +++++++++++++++++++++++++++++++++++++++++++++
+ docs/network/network.pdf  |  Bin 0 -> 572516 bytes
+ docs/network/network.png  |  Bin 0 -> 1344653 bytes
+ docs/network/render.sh    |   12 +
+ 6 files changed, 1702 insertions(+)
+b983ad7  2026-11-14 20:53:36 +0300  D-15: custom paper stylesheet instead of Bootstrap; fonts stored locally
+
+ PLAN.md                     |   2 +-
+ docs/baseline-v1.0-plan.pdf | Bin 894316 -> 894465 bytes
+ docs/decision-log.md        |   1 +
+ 3 files changed, 2 insertions(+), 1 deletion(-)
+8073977  2026-11-14 20:20:25 +0300  Day 3 close: actuals for 12-14 Nov in schedule; status log days 1-3 (SPI 0.68, CPI 2.00); EV correction for 13 Nov
+
+ deliverables/script-d_Schedule.xlsx | Bin 32854 -> 32943 bytes
+ docs/status-log.md                  |   6 +++---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+61140e1  2026-11-14 20:07:21 +0300  T13 done: wireframes in one handwriting face (weight and colour only; stamps printed); visual style recorded in design.md
+
+ docs/design.md                           |  15 +++++++++++++++
+ docs/wireframes/paper.css                |  27 ++++++++++++++-------------
+ docs/wireframes/png/01-login.png         | Bin 51884 -> 53369 bytes
+ docs/wireframes/png/02-lecturer-home.png | Bin 103025 -> 112118 bytes
+ docs/wireframes/png/03-topics.png        | Bin 95452 -> 101762 bytes
+ docs/wireframes/png/04-questions.png     | Bin 142054 -> 154373 bytes
+ docs/wireframes/png/05-builder.png       | Bin 149572 -> 161353 bytes
+ docs/wireframes/png/06-guide.png         | Bin 111285 -> 121163 bytes
+ docs/wireframes/png/07-results.png       | Bin 95650 -> 100546 bytes
+ docs/wireframes/png/08-script.png        | Bin 115868 -> 126175 bytes
+ docs/wireframes/png/09-dashboard.png     | Bin 103054 -> 111527 bytes
+ docs/wireframes/png/10-student-home.png  | Bin 80502 -> 86939 bytes
+ docs/wireframes/png/11-take.png          | Bin 98167 -> 105572 bytes
+ docs/wireframes/png/12-submitted.png     | Bin 72586 -> 76061 bytes
+ docs/wireframes/png/13-my-result.png     | Bin 81949 -> 95424 bytes
+ 15 files changed, 29 insertions(+), 13 deletions(-)
+3afe3b0  2026-11-14 19:56:13 +0300  T13 draft: 13 paper-style wireframes (HTML + PNG), generator and render script
+
+ docs/wireframes/01-login.html            |  16 +++
+ docs/wireframes/02-lecturer-home.html    |  16 +++
+ docs/wireframes/03-topics.html           |  21 +++
+ docs/wireframes/04-questions.html        |  22 +++
+ docs/wireframes/05-builder.html          |  24 ++++
+ docs/wireframes/06-guide.html            |  17 +++
+ docs/wireframes/07-results.html          |  15 ++
+ docs/wireframes/08-script.html           |  20 +++
+ docs/wireframes/09-dashboard.html        |  23 +++
+ docs/wireframes/10-student-home.html     |  14 ++
+ docs/wireframes/11-take.html             |  17 +++
+ docs/wireframes/12-submitted.html        |  15 ++
+ docs/wireframes/13-my-result.html        |  13 ++
+ docs/wireframes/build.py                 | 235 +++++++++++++++++++++++++++++++
+ docs/wireframes/index.html               |   4 +
+ docs/wireframes/paper.css                | 108 ++++++++++++++
+ docs/wireframes/png/01-login.png         | Bin 0 -> 51884 bytes
+ docs/wireframes/png/02-lecturer-home.png | Bin 0 -> 103025 bytes
+ docs/wireframes/png/03-topics.png        | Bin 0 -> 95452 bytes
+ docs/wireframes/png/04-questions.png     | Bin 0 -> 142054 bytes
+ docs/wireframes/png/05-builder.png       | Bin 0 -> 149572 bytes
+ docs/wireframes/png/06-guide.png         | Bin 0 -> 111285 bytes
+ docs/wireframes/png/07-results.png       | Bin 0 -> 95650 bytes
+ docs/wireframes/png/08-script.png        | Bin 0 -> 115868 bytes
+ docs/wireframes/png/09-dashboard.png     | Bin 0 -> 103054 bytes
+ docs/wireframes/png/10-student-home.png  | Bin 0 -> 80502 bytes
+ docs/wireframes/png/11-take.png          | Bin 0 -> 98167 bytes
+ docs/wireframes/png/12-submitted.png     | Bin 0 -> 72586 bytes
+ docs/wireframes/png/13-my-result.png     | Bin 0 -> 81949 bytes
+ docs/wireframes/render.sh                |  12 ++
+ 30 files changed, 592 insertions(+)
+cdd2ee1  2026-11-14 19:40:56 +0300  trello_board.py: match task IDs whose names contain a colon
+
+ tools/trello_board.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+c702843  2026-11-14 19:40:12 +0300  T12 done: design confirmed
+
+ docs/design.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+0e14dbc  2026-11-14 19:29:05 +0300  T12 draft: data model (ERD) and marking rules with test cases
+
+ docs/design.md | 207 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 207 insertions(+)
+6f83c0a  2026-11-14 19:19:45 +0300  T11 done: baseline v1.0 sent to lecturer 14 Nov 19:16 (M1); CR-01 requested; redacted email in evidence/2026-11-14
+
+ PLAN.md                                            |   6 +++---
+ docs/baseline-v1.0-plan.pdf                        | Bin 893772 -> 894316 bytes
+ docs/change-log.md                                 |   2 +-
+ ...6-11-14_baseline_email-to-lecturer-redacted.pdf | Bin 0 -> 77516 bytes
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+c5b8f7a  2026-11-14 18:58:17 +0300  Style edit (writing_with_style): plan, requirements, logs, READMEs and file note in plain active English; A3 matches Mon-Sat calendar; PDF rebuilt
+
+ PLAN.md                                            |  86 ++++++++++-----------
+ brand/README.md                                    |   4 +-
+ docs/baseline-v1.0-plan.pdf                        | Bin 893156 -> 893772 bytes
+ docs/change-log.md                                 |  14 ++--
+ docs/decision-log.md                               |   8 +-
+ docs/issue-log.md                                  |   6 +-
+ docs/requirements.md                               |  43 +++++------
+ docs/status-log.md                                 |   7 +-
+ ...6-11-13_approval_lecturer-go-ahead-file-note.md |   6 +-
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 893156 -> 893772 bytes
+ .../2026-11-14_baseline_v1.0-requirements.md       |  43 +++++------
+ evidence/README.md                                 |   4 +-
+ 12 files changed, 110 insertions(+), 111 deletions(-)
+33f6bdf  2026-11-14 16:57:00 +0300  Plan: Trello WBS board recorded as tracker (header, section 12.3)
+
+ PLAN.md                                            |   2 ++
+ docs/baseline-v1.0-plan.pdf                        | Bin 889449 -> 893156 bytes
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 889449 -> 893156 bytes
+ 3 files changed, 2 insertions(+)
+e63a103  2026-11-14 16:56:36 +0300  Trello WBS board: tools/trello_board.py (create / tick / move); board id in tools/trello-board.json
+
+ tools/trello-board.json |  12 ++++
+ tools/trello_board.py   | 161 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 173 insertions(+)
+1b18924  2026-11-14 16:23:27 +0300  Plan rewritten as a factual third-person document; AI-use statement; schedule without clock times; PDF tables without split words; tools/build_plan_pdf.sh
+
+ PLAN.md                                            | 155 ++++++++++-----------
+ docs/baseline-v1.0-plan.pdf                        | Bin 928338 -> 889449 bytes
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 928338 -> 889449 bytes
+ tools/build_plan_pdf.sh                            |  12 ++
+ tools/docx_landscape.py                            |  17 +++
+ tools/md_tables_for_pdf.py                         |  26 ++++
+ 6 files changed, 131 insertions(+), 79 deletions(-)
+d3e85d1  2026-11-14 13:15:33 +0300  D-14 / CR-01: Mon-Sat working calendar (no Sundays), 14 working days to Fri 27 Nov; baseline v1.0 re-frozen; recovery plan moved to section 4.3; R13 added
+
+ PLAN.md                                            | 187 +++++++++++----------
+ deliverables/script-d_Budget.xlsx                  | Bin 11353 -> 11390 bytes
+ deliverables/script-d_Schedule.xlsx                | Bin 32814 -> 32854 bytes
+ docs/baseline-v1.0-plan.pdf                        | Bin 905574 -> 928338 bytes
+ docs/change-log.md                                 |   3 +-
+ docs/decision-log.md                               |   1 +
+ docs/issue-log.md                                  |   2 +-
+ docs/requirements.md                               |   2 +-
+ docs/status-log.md                                 |  24 +--
+ .../2026-11-14_baseline_v1.0-budget.xlsx           | Bin 11353 -> 11390 bytes
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 905574 -> 928338 bytes
+ .../2026-11-14_baseline_v1.0-requirements.md       |   2 +-
+ .../2026-11-14_baseline_v1.0-schedule.xlsx         | Bin 32814 -> 32854 bytes
+ 13 files changed, 118 insertions(+), 103 deletions(-)
+a4f96e3  2026-11-14 12:32:53 +0300  Wording: '§' replaced with 'section'; plan title without file name; PDF rebuilt
+
+ PLAN.md                                            |  42 ++++++++++-----------
+ docs/baseline-v1.0-plan.pdf                        | Bin 905271 -> 905574 bytes
+ docs/change-log.md                                 |   2 +-
+ docs/decision-log.md                               |  12 +++---
+ docs/issue-log.md                                  |   2 +-
+ docs/requirements.md                               |  10 ++---
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 905271 -> 905574 bytes
+ .../2026-11-14_baseline_v1.0-requirements.md       |  10 ++---
+ 8 files changed, 39 insertions(+), 39 deletions(-)
+75727ec  2026-11-14 12:24:24 +0300  T11: baseline v1.0 frozen (M1); plan PDF and baseline snapshot in evidence/2026-11-14
+
+ PLAN.md                                            |  27 ++--
+ docs/baseline-v1.0-plan.pdf                        | Bin 0 -> 905271 bytes
+ .../2026-11-14_baseline_v1.0-budget.xlsx           | Bin 0 -> 11353 bytes
+ .../2026-11-14/2026-11-14_baseline_v1.0-plan.pdf   | Bin 0 -> 905271 bytes
+ .../2026-11-14_baseline_v1.0-requirements.md       | 148 +++++++++++++++++++++
+ .../2026-11-14_baseline_v1.0-schedule.xlsx         | Bin 0 -> 32814 bytes
+ 6 files changed, 162 insertions(+), 13 deletions(-)
+43f1a56  2026-11-14 12:21:56 +0300  T10: comms plan updated to actuals (I-01, I-02, D-13, WhatsApp); requirements-coverage quality criterion
+
+ PLAN.md | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+1a3c729  2026-11-14 12:16:35 +0300  T09: budget confirmed; B01 actual 0 (charter not printed, D-08)
+
+ deliverables/script-d_Budget.xlsx | Bin 13370 -> 11353 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+195eff1  2026-11-14 12:13:16 +0300  T08: recovery plan D-13 (baseline kept, reserve used, T28 dropped); schedule cols R-S
+
+ PLAN.md                             |  23 ++++++++++++++++++++++-
+ deliverables/script-d_Schedule.xlsx | Bin 40204 -> 32814 bytes
+ docs/decision-log.md                |   1 +
+ docs/issue-log.md                   |   2 +-
+ 4 files changed, 24 insertions(+), 2 deletions(-)
+fa1a437  2026-11-14 12:03:14 +0300  T07: WBS reviewed; dictionary wording updated (1.1, 2.1, 2.5)
+
+ PLAN.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+9a91fda  2026-11-14 11:51:44 +0300  T06: requirements (15 user stories, acceptance criteria, NFRs, traceability)
+
+ docs/requirements.md | 148 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+dba3d2b  2026-11-14 11:38:16 +0300  Day 3 (14 Nov): rename to script'd, brand assets, charter approval (WhatsApp 13 Nov) recorded, I-01 closed, I-02 opened, risk review
+
+ PLAN.md                                            |  49 ++++----
+ brand/FONT-LICENSE-OFL.txt                         |  94 +++++++++++++++
+ brand/README.md                                    |  24 ++++
+ brand/brand_docx.py                                | 131 +++++++++++++++++++++
+ brand/favicon-32.png                               | Bin 0 -> 954 bytes
+ brand/header-logo.png                              | Bin 0 -> 98359 bytes
+ brand/script-d-icon.png                            | Bin 0 -> 20652 bytes
+ brand/script-d-icon.svg                            |   1 +
+ brand/script-d-logo-on-paper.png                   | Bin 0 -> 94961 bytes
+ brand/script-d-logo-on-paper.svg                   |   1 +
+ brand/script-d-logo-white.svg                      |   1 +
+ brand/script-d-logo.png                            | Bin 0 -> 98746 bytes
+ brand/script-d-logo.svg                            |   1 +
+ brand/script-d-wordmark-white.svg                  |   1 +
+ brand/script-d-wordmark.png                        | Bin 0 -> 98646 bytes
+ brand/script-d-wordmark.svg                        |   1 +
+ .../{Scripted_Budget.xlsx => script-d_Budget.xlsx} | Bin 13577 -> 13370 bytes
+ ...ripted_Schedule.xlsx => script-d_Schedule.xlsx} | Bin 40456 -> 40204 bytes
+ docs/change-log.md                                 |   4 +-
+ docs/charter-for-approval.docx                     | Bin 13534 -> 121846 bytes
+ docs/charter-for-approval.md                       |  16 +--
+ docs/charter-for-approval.pdf                      | Bin 79744 -> 94658 bytes
+ docs/decision-log.md                               |   7 +-
+ docs/img/pm-signature.png                          | Bin 0 -> 15197 bytes
+ docs/issue-log.md                                  |   6 +-
+ docs/status-log.md                                 |   6 +-
+ ...approval_charter-email-to-lecturer-redacted.pdf | Bin 0 -> 59476 bytes
+ .../2026-11-13_approval_charter-signed-by-pm.pdf   | Bin 0 -> 94658 bytes
+ ...6-11-13_approval_lecturer-go-ahead-file-note.md |  12 ++
+ ...3_planning_charter-before-rename-12nov-1137.pdf | Bin 0 -> 82155 bytes
+ evidence/README.md                                 |   2 +-
+ 31 files changed, 320 insertions(+), 37 deletions(-)
+f2b5de6  2026-11-12 11:30:31 +0300  Evidence: export git log without author names/emails (confidentiality)
+
+ PLAN.md            | 2 +-
+ evidence/README.md | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+4ea4eef  2026-11-12 11:30:22 +0300  Initial commit: Scripted project plan, schedule & budget, charter, logs and evidence folder
+
+ .gitignore                                         |  25 +
+ ...GEMENT-EXAMS(HALF-PRACTICAL(40 marks)).docx.pdf | Bin 0 -> 344461 bytes
+ PLAN.md                                            | 633 +++++++++++++++++++++
+ deliverables/Scripted_Budget.xlsx                  | Bin 0 -> 13577 bytes
+ deliverables/Scripted_Schedule.xlsx                | Bin 0 -> 40456 bytes
+ docs/change-log.md                                 |  25 +
+ docs/charter-for-approval.docx                     | Bin 0 -> 13534 bytes
+ docs/charter-for-approval.md                       |  67 +++
+ docs/charter-for-approval.pdf                      | Bin 0 -> 79744 bytes
+ docs/decision-log.md                               |  15 +
+ docs/issue-log.md                                  |  14 +
+ docs/status-log.md                                 |  25 +
+ .../2026-11-11_planning_PLAN-v0.95-draft.md        | 633 +++++++++++++++++++++
+ .../2026-11-11_planning_budget-draft.xlsx          | Bin 0 -> 13577 bytes
+ .../2026-11-11_planning_charter-for-approval.pdf   | Bin 0 -> 79744 bytes
+ .../2026-11-11_planning_schedule-draft.xlsx        | Bin 0 -> 40456 bytes
+ evidence/2026-11-12/.gitkeep                       |   0
+ evidence/README.md                                 |  14 +
+ 18 files changed, 1451 insertions(+)

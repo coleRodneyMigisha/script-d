@@ -1,17 +1,30 @@
 """T17: question bank tagged by topic (US-04). Four question types; every check runs on the server (US-14 AC1)."""
+import re
 from decimal import Decimal, InvalidOperation
 
 from flask import flash, g, redirect, render_template, request, url_for
+from markupsafe import Markup, escape
 from flask_login import current_user
 
 from .extensions import db
 from .models import QUESTION_TYPES, Option, Question, Topic
+from .scoping import parse_uint
 from .views import lecturer
 
 TYPE_LABELS = {"mcq": "Multiple choice", "true_false": "True / false", "exact_text": "Exact text",
                "numeric": "Numeric ± tolerance"}
 BODY_MAX, OPTION_MAX, ANSWER_MAX, MARKS_MAX = 500, 255, 255, 100
 MIN_OPTIONS, MAX_OPTIONS = 2, 6
+
+
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITALIC = re.compile(r"(?<![*])\*(?![*\s])(.+?)(?<![*\s])\*(?![*])")
+
+
+def rich(text) -> Markup:
+    """**bold** and *italic* in question text. The text is HTML-escaped first, so nothing else can get through."""
+    html = str(escape(text or ""))
+    return Markup(_ITALIC.sub(r"<em>\1</em>", _BOLD.sub(r"<strong>\1</strong>", html)))
 
 
 def clean(text: str) -> str:
@@ -52,9 +65,9 @@ def read_question_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
         errors["body"] = "Write the question."
     elif len(values["body"]) > BODY_MAX:
         errors["body"] = f"Keep the question to {BODY_MAX} characters (this one has {len(values['body'])})."
-    if not values["topic"].isdigit() or int(values["topic"]) not in topic_ids:
-        errors["topic"] = "Choose a topic."
-    if not values["marks"].isdigit() or not 1 <= int(values["marks"]) <= MARKS_MAX:
+    if parse_uint(values["topic"]) not in topic_ids:
+        errors["topic"] = "Choose the topic this question belongs to."
+    if not 1 <= (parse_uint(values["marks"]) or 0) <= MARKS_MAX:
         errors["marks"] = f"Marks must be a whole number from 1 to {MARKS_MAX}."
 
     if qtype == "mcq":
@@ -63,7 +76,7 @@ def read_question_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
             errors["options"] = f"Give at least {MIN_OPTIONS} options."
         elif any(len(values["options"][i - 1]) > OPTION_MAX for i in filled):
             errors["options"] = f"Keep each option to {OPTION_MAX} characters."
-        elif not values["correct"].isdigit() or int(values["correct"]) not in filled:
+        elif parse_uint(values["correct"]) not in filled:
             errors["options"] = "Mark exactly one of the options as correct."
     elif qtype == "true_false":
         if values["tf"] not in ("true", "false"):
@@ -74,11 +87,11 @@ def read_question_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
         elif len(values["text_answer"]) > ANSWER_MAX:
             errors["text_answer"] = f"Keep the answer to {ANSWER_MAX} characters."
     elif qtype == "numeric":
-        if parse_decimal(values["number"]) is None:
-            errors["number"] = "The answer must be a number, such as 7, -3 or 2.67."
+        if parse_decimal(values["number"]) is None or len(values["number"]) > ANSWER_MAX:
+            errors["number"] = "The answer must be a number, such as 7, -3 or 2.67 (at most 255 characters)."
         if values["tolerance"]:
             tolerance = parse_decimal(values["tolerance"])
-            if tolerance is None or tolerance < 0:
+            if tolerance is None or tolerance < 0 or len(values["tolerance"]) > ANSWER_MAX:
                 errors["tolerance"] = "The tolerance must be a number that is 0 or more."
     return values, errors
 
@@ -108,8 +121,8 @@ def questions_page(values=None, errors=None, status=200):
     topics = db.session.query(Topic).filter_by(course_unit_id=g.unit.id).order_by(Topic.week, Topic.id).all()
     query = db.session.query(Question).join(Topic).filter(Topic.course_unit_id == g.unit.id).order_by(Topic.week, Question.id)
     topic_filter, type_filter = request.args.get("topic", ""), request.args.get("type", "")
-    if topic_filter.isdigit():
-        query = query.filter(Question.topic_id == int(topic_filter))
+    if parse_uint(topic_filter) is not None:
+        query = query.filter(Question.topic_id == parse_uint(topic_filter))
     if type_filter in QUESTION_TYPES:
         query = query.filter(Question.type == type_filter)
     return render_template("lecturer/questions.html", questions=query.all(), topics=topics, labels=TYPE_LABELS,

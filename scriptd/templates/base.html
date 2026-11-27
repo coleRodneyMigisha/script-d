@@ -8,27 +8,47 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/paper.css') }}">
 </head>
 <body>
-  <main class="sheet">
-    {% if current_user.is_authenticated %}
-    <header class="head">
-      <a href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd home"></a>
-      <form class="who" method="post" action="{{ url_for('auth.logout') }}">
+  <a class="skip" href="#main">Skip to main content</a>
+  {% macro flashes() %}
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash{{ ' error' if kind == 'error' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+  {% endmacro %}
+  {% set signed_in = current_user.is_authenticated %}
+  <div class="{{ 'shell' if signed_in else 'guest' }}">
+    {% if signed_in %}
+    <aside class="sidebar" aria-label="Account and menu">
+      <a class="brand" href="{{ url_for('main.index') }}"><img src="{{ url_for('static', filename='img/script-d-wordmark.svg') }}" alt="script'd home"></a>
+      <p class="identity">Signed in as <b>{{ current_user.display_name }}</b><br>{{ current_user.username }} · {{ current_user.role }}</p>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          {% for endpoint, label, group in tabs %}
+          <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint in group %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <form method="post" action="{{ url_for('auth.logout') }}">
         {{ csrf_field() }}
-        Signed in as <b>{{ current_user.display_name }}</b> ·<span class="role"> {{ current_user.role }} ·</span>
-        <button type="submit" class="link">sign out</button>
+        <button type="submit" class="stamp secondary block">Sign out</button>
       </form>
-    </header>
-    <nav class="tabs" aria-label="Pages">
-      {% for endpoint, label in tabs %}
-      {% set url = url_for(endpoint) %}
-      <a href="{{ url }}"{% if request.path == url or (not loop.first and request.path.startswith(url)) %} class="on" aria-current="page"{% endif %}>{{ label }}</a>
-      {% endfor %}
-    </nav>
-    {% if unit %}
-    <p class="small unit-line">Setting for <b>{{ unit.code }} · {{ unit.name }}</b>{% if units|length > 1 %} · <a class="link small" href="{{ url_for('lecturer.home') }}">change</a>{% endif %}</p>
+    </aside>
     {% endif %}
-    {% endif %}
-    {% block content %}{% endblock %}
-  </main>
+    <div class="content">
+      {% if signed_in and unit %}
+      <p class="context">Setting for <b>{{ unit.code }} · {{ unit.name }}</b>{% if units|length > 1 %} · <a href="{{ units_url }}">change</a>{% endif %}</p>
+      {% endif %}
+      {% block crumbs %}{% endblock %}
+      <main id="main" tabindex="-1">
+        <div class="dashboard">
+          {{ flashes() }}
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    // Move keyboard and screen-reader focus to a confirmation or error so it is noticed.
+    (function () { var f = document.querySelector("main .flash"); if (f) { f.setAttribute("tabindex", "-1"); f.focus({preventScroll: false}); } })();
+  </script>
 </body>
 </html>

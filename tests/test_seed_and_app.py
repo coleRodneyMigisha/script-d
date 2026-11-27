@@ -10,7 +10,7 @@ from .conftest import SEED_DAY
 
 
 def test_seed_counts(seeded):
-    assert seeded == {"users": 22, "units": 2, "topics": 9, "questions": 21, "assessments": 4, "guides": 3}
+    assert seeded == {"users": 22, "units": 2, "registration numbers": 8, "topics": 9, "questions": 21, "assessments": 4, "guides": 3}
 
 
 def test_seed_refuses_a_database_with_data(db, seeded):
@@ -96,6 +96,14 @@ def test_stylesheet_and_fonts_are_served_locally(client):
         assert r.status_code == 200 and r.data[:4] == b"wOF2"
         r.close()
     css.close()
+
+
+def test_login_layout_uses_fluid_auth_classes(client):
+    page = client.get("/login")
+    css = client.get("/static/css/paper.css")
+    assert b'class="auth-form"' in page.data
+    assert b"inline-size: min(100%, 60ch)" not in css.data
+    assert b"inline-size: min(100%, 480px)" in css.data
 
 
 def test_seed_command_with_reset(app):

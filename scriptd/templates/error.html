@@ -1,8 +1,17 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · script'd{% endblock %}
+
 {% block content %}
-<h1>{{ title }}</h1>
-{% if detail %}<p>{{ detail }}</p>{% endif %}
-<p><a class="link" href="{{ url_for('main.index') }}">back to your home page</a></p>
-<p class="pencil">Error {{ code }}</p>
+<section class="card message-card" aria-labelledby="error-title">
+  <p class="eyebrow">Something went wrong · Error {{ code }}</p>
+  <h1 id="error-title">{{ title }}</h1>
+
+  {% if detail %}
+    <p>{{ detail }}</p>
+  {% endif %}
+
+  <div class="toolbar">
+    <a class="stamp" href="{{ url_for('main.index') }}">Back to your home page</a>
+  </div>
+</section>
 {% endblock %}

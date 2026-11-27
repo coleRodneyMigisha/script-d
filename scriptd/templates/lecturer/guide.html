@@ -1,98 +1,48 @@
 {% extends "base.html" %}
-
 {% block title %}Marking guide · {{ assessment.title }} · script'd{% endblock %}
-
+{% block crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="{{ url_for('lecturer.results_index') }}">Results</a></li>
+  <li><a href="{{ url_for('lecturer.results', assessment_id=assessment.id) }}">{{ assessment.title }}</a></li>
+  <li aria-current="page">Marking guide</li>
+</ol></nav>
+{% endblock %}
 {% block content %}
 <h1>Marking guide</h1>
-
-<p>
-  <span class="hand">{{ assessment.title }}</span><br>
-  {{ assessment.type|capitalize }} ·
-  {{ assessment.total_marks }} marks ·
-  Version {{ guide.version }}
-</p>
-
-<p>
-  <a class="link small"
-     href="{{ url_for('lecturer.assessments') }}">
-    back to assessments
-  </a>
-</p>
-
+<p><span class="hand">{{ assessment.title }}</span><br>{{ assessment.type|capitalize }} · {{ assessment.total_marks }} marks · Version {{ guide.version }}</p>
+<p><a class="link" href="{{ url_for('lecturer.results', assessment_id=assessment.id) }}">Back to results</a></p>
+<aside class="sticky-note" aria-labelledby="guide-help">
+  <h2 id="guide-help">Before you correct an entry</h2>
+  <p>This assessment has {{ assessment.submissions|length }} submitted attempt{{ 's' if assessment.submissions|length != 1 }}. Saving an entry re-marks all of them against the corrected guide. Marks you set by hand (overrides) are kept; the automatic mark beside them is refreshed.</p>
+  <p>Students never see this page.</p>
+</aside>
 {% for entry in guide.entries %}
 {% set question = entry.question %}
 <section class="guide-entry">
-  <h2>{{ loop.index }}. {{ question.body }}</h2>
-  <p class="small">
-    Type: {{ question.type }} · Maximum marks: {{ question.marks }}
-  </p>
-
-  {% if errors.get(entry.id) %}
-  <p class="note-red small" role="alert">
-    {{ errors[entry.id] }}
-  </p>
-  {% endif %}
-
-  <form method="post"
-        action="{{ url_for('lecturer.correct_guide_entry',
-                          assessment_id=assessment.id,
-                          entry_id=entry.id) }}"
-        novalidate>
+  <h2>{{ loop.index }}. {{ question.body|rich }}</h2>
+  <p class="small">Type: {{ question.type }} · Maximum marks: {{ question.marks }}</p>
+  {% if errors.get(entry.id) %}<p class="note-red small" role="alert">{{ errors[entry.id] }}</p>{% endif %}
+  <form method="post" action="{{ url_for('lecturer.correct_guide_entry', assessment_id=assessment.id, entry_id=entry.id) }}" novalidate>
     {{ csrf_field() }}
-
     <div class="field">
       <label for="correct-answer-{{ entry.id }}">Correct answer</label>
-
       {% if question.type == "mcq" %}
-      <select id="correct-answer-{{ entry.id }}" name="correct_answer">
-        {% for option in question.options %}
-        <option value="{{ option.id }}"
-          {% if entry.correct_answer == option.id|string %}selected{% endif %}>
-          {{ option.text }}
-        </option>
-        {% endfor %}
+      <select class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer">
+        {% for option in question.options %}<option value="{{ option.id }}"{% if entry.correct_answer == option.id|string %} selected{% endif %}>{{ option.text }}</option>{% endfor %}
       </select>
-
       {% elif question.type == "true_false" %}
-      <select id="correct-answer-{{ entry.id }}" name="correct_answer">
-        <option value="true"
-          {% if entry.correct_answer == "true" %}selected{% endif %}>
-          True
-        </option>
-        <option value="false"
-          {% if entry.correct_answer == "false" %}selected{% endif %}>
-          False
-        </option>
+      <select class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer">
+        <option value="true"{% if entry.correct_answer == "true" %} selected{% endif %}>True</option>
+        <option value="false"{% if entry.correct_answer == "false" %} selected{% endif %}>False</option>
       </select>
-
       {% else %}
-      <input
-        id="correct-answer-{{ entry.id }}"
-        name="correct_answer"
-        value="{{ entry.correct_answer }}"
-        maxlength="255">
+      <input class="blank" id="correct-answer-{{ entry.id }}" name="correct_answer" value="{{ entry.correct_answer }}" maxlength="255">
       {% endif %}
     </div>
-
-    <div class="field">
-      <label for="tolerance-{{ entry.id }}">Tolerance</label>
-      <input
-        id="tolerance-{{ entry.id }}"
-        name="tolerance"
-        value="{{ entry.tolerance or '' }}"
-        {% if question.type != "numeric" %}disabled{% endif %}>
-    </div>
-
-    <div class="field">
-      <label for="marks-{{ entry.id }}">Marks</label>
-      <input
-        id="marks-{{ entry.id }}"
-        name="marks"
-        type="number"
-        min="1"
-        value="{{ entry.marks }}">
-    </div>
-
+    <div class="field"><label for="tolerance-{{ entry.id }}">Tolerance</label>
+      <input class="blank short" id="tolerance-{{ entry.id }}" name="tolerance" value="{{ entry.tolerance or '' }}" {% if question.type != "numeric" %}disabled{% endif %}></div>
+    <div class="field"><label for="marks-{{ entry.id }}">Marks</label>
+      <input class="blank short" id="marks-{{ entry.id }}" name="marks" type="number" min="1" value="{{ entry.marks }}"></div>
     <button type="submit" class="stamp">Save guide entry</button>
   </form>
 </section>

@@ -1,15 +1,23 @@
 {% extends "base.html" %}
 {% block title %}{{ unit.code }} · script'd{% endblock %}
+{% block crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="{{ url_for('student.home') }}">Your course units</a></li>
+  <li aria-current="page">{{ unit.code }}</li>
+</ol></nav>
+{% endblock %}
 {% block content %}
 <h1>{{ unit.code }} · {{ unit.name }}</h1>
-<p><a class="link small" href="{{ url_for('student.home') }}">back to your course units</a></p>
+<p class="lead">Open an assessment to answer it. You can submit each one once.</p>
+<ul class="cards">
 {% for a, status in rows %}
-<p class="assessment"><a class="hand" href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="small">({{ a.type }}, {{ a.total_marks }} marks)</span><br>
-  <span class="small">Set by {{ a.author.display_name }} · opens {{ a.opens_at|eat }} · deadline {{ a.deadline|eat }} · <b>{{ status }}</b>
-  {% if a.id in mine %} · <a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">view my result</a>{% endif %}
-  </span></p>
+  <li><h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="badge"><b>{{ status }}</b></span></h2>
+    <p class="meta"><span>{{ a.type|capitalize }}</span><span>{{ a.questions|length }} question{{ 's' if a.questions|length != 1 }}</span><span>{{ a.total_marks }} marks</span><span>Set by {{ a.author.display_name }}</span></p>
+    <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p>
+    {% if a.id in mine %}<p><a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">View my result</a></p>{% endif %}</li>
 {% else %}
-<p class="pencil">No tests or assignments have been published for this unit yet.</p>
+  <li class="pencil">No tests or assignments have been published for this unit yet.</li>
 {% endfor %}
+</ul>
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}

@@ -112,12 +112,17 @@ erDiagram
 `ASSESSMENT_TOPIC` (assessment_id, topic_id) is the link table behind the many-to-many relation between assessments and
 topics.
 
+Course units and registration numbers (CR-03, CR-04, CR-05): `COURSE_UNIT` (`code` unique, `name`) with link tables
+`LECTURER_UNIT` and `ENROLMENT` (user, unit). `REGISTRATION_NUMBER` (`number` unique, `role`, `claimed_by_id` unique
+FK to `USER`, null until claimed) is the pre-loaded list; link table `REGISTRATION_UNIT` gives the units a student
+number enrols in on sign-up. The new user's `username` is the number.
+
 ### 1.2 Design decisions
 
 | # | Decision | Reason | Story |
 |---|---|---|---|
 | DM-1 | One `USER` table with a `role` column | Two roles share login; role checks guard every route | US-01, US-02 |
-| DM-2 | No `COURSE` table | v1.0 serves one course | A-04 |
+| DM-2 | No `COURSE` table (**reversed by CR-03**: `COURSE_UNIT` exists) | v1.0 served one course | A-04 |
 | DM-3 | MCQ options in their own table; the correct option carries `is_correct` | Holds 2–6 options and lets the engine compare option ids, not text | US-04 |
 | DM-4 | The marking guide copies each question's answer, tolerance and marks when the lecturer publishes | The lecturer can correct the guide without changing the question bank, and every submission is marked against one fixed guide | US-07 |
 | DM-5 | `MARKING_GUIDE.version` rises by one at each correction; each answer records the version that marked it | Shows which answers a correction re-marked | US-07 AC3 |

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Course units · script'd{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Lecturer workspace</p>
+    <h1>Course units</h1>
+    <p class="helper">Manage the course units you teach, or join another unit.</p>
+  </div>
+</header>
+
+<div class="topic-layout">
+  <section class="panel" aria-label="Your course units">
+    <h2>Your course units</h2>
+    {% if units %}
+      <div class="course-grid">
+        {% for u in units %}
+        <article class="course-card{% if unit and unit.id == u.id %} selected{% endif %}">
+          <form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="unit-choice">
+            {{ csrf_field() }}
+            <input type="hidden" name="unit_id" value="{{ u.id }}">
+            <button type="submit" class="course-card-button">
+              <span class="course-code">{{ u.code }}</span>
+              <span class="course-name">{{ u.name }}</span>
+              {% if unit and unit.id == u.id %}
+                <span class="course-selected">Currently selected</span>
+              {% else %}
+                <span class="course-action">Select course unit →</span>
+              {% endif %}
+            </button>
+          </form>
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="pencil">You are not teaching any course unit yet. Add a unit or join one below.</p>
+    {% endif %}
+  </section>
+
+  <div class="unit-management-panels">
+    <section class="panel" aria-label="Add a course unit">
+      <h2>Create a new course unit</h2>
+      <p class="helper">You will become one of its lecturers.</p>
+      <form method="post" action="{{ url_for('lecturer.add_unit') }}" novalidate>
+        {{ csrf_field() }}
+        <div class="field">
+          <label for="code">Code</label>
+          <input class="blank" id="code" name="code" maxlength="20"
+                 value="{{ (add_values or {}).get('code', '') }}"
+                 {% if add_errors and add_errors.code %}aria-invalid="true" aria-describedby="code-error"{% endif %} required>
+        </div>
+        {% if add_errors and add_errors.code %}
+          <p class="note-red small" id="code-error" role="alert">{{ add_errors.code }}</p>
+        {% endif %}
+        <div class="field">
+          <label for="name">Name</label>
+          <input class="blank" id="name" name="name" maxlength="100"
+                 value="{{ (add_values or {}).get('name', '') }}"
+                 {% if add_errors and add_errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %} required>
+        </div>
+        {% if add_errors and add_errors.name %}
+          <p class="note-red small" id="name-error" role="alert">{{ add_errors.name }}</p>
+        {% endif %}
+        <div class="toolbar">
+          <button type="submit" class="stamp">Add unit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-label="Join a course unit">
+      <h2>Join an existing course unit</h2>
+      <p class="helper">Its current lecturers do not need to approve your request.</p>
+      {% if joinable %}
+      <form method="post" action="{{ url_for('lecturer.join_unit') }}" novalidate>
+        {{ csrf_field() }}
+        <div class="field">
+          <label for="join_unit_id">Course unit</label>
+          <select class="blank" id="join_unit_id" name="unit_id" required
+                  {% if join_error %}aria-invalid="true" aria-describedby="join-error"{% endif %}>
+            <option value="">Choose a course unit</option>
+            {% for u in joinable %}
+              <option value="{{ u.id }}"{% if join_value|default('')|string == u.id|string %} selected{% endif %}>{{ u.code }} · {{ u.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% if join_error %}
+          <p class="note-red small" id="join-error" role="alert">{{ join_error }}</p>
+        {% endif %}
+        <div class="toolbar">
+          <button type="submit" class="stamp">Join unit</button>
+        </div>
+      </form>
+      {% else %}
+        <p class="pencil">There is no other course unit to join.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

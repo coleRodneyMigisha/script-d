@@ -1,73 +1,116 @@
 {% extends "base.html" %}
 {% set locked = assessment and (assessment.status == 'published' or assessment.created_by != current_user.id) %}
-{% block title %}{{ 'New assessment' if not assessment else assessment.title }} · script'd{% endblock %}
+{% block title %}{{ 'New assessment' if not assessment else 'Assessment setup · ' ~ assessment.title }} · script'd{% endblock %}
 {% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% block crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="{{ url_for('lecturer.assessments') }}">Assessments</a></li>
+  <li aria-current="page">{{ assessment.title if assessment else 'New assessment' }}</li>
+</ol></nav>
+{% endblock %}
 {% block content %}
 {% if locked %}
 <h1>{{ assessment.title }}</h1>
 <p class="pencil">{% if assessment.status == 'published' %}Published. The topics and questions are locked.{% else %}Draft set by {{ assessment.author.display_name }}. Only they can change it.{% endif %}</p>
-<p>{{ type_labels[assessment.type] }} · set by {{ assessment.author.display_name }} · opens {{ assessment.opens_at|eat }} · deadline {{ assessment.deadline|eat }} (East Africa Time)</p>
+<p>{{ type_labels[assessment.type] }} · set by {{ assessment.author.display_name }} · opens {{ assessment.opens_at|eat }} · closes {{ assessment.deadline|eat }} (East Africa Time)</p>
 <p class="small">Topics: {% for t in assessment.topics %}W{{ t.week }} {{ t.title }}{{ '; ' if not loop.last }}{% endfor %}</p>
+<div class="table-wrap">
 <table>
-  <tr><th>Question</th><th>Type</th><th>Marks</th></tr>
+  <caption class="sr">Questions in this assessment</caption>
+  <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Marks</th></tr>
   {% for q in assessment.questions %}
-  <tr><td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
+  <tr><td class="rich">{{ q.body|rich }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
   {% endfor %}
 </table>
+</div>
 <p class="right"><b>Total: {{ assessment.total_marks }} marks</b></p>
-<p><a class="link" href="{{ url_for('lecturer.assessments') }}">back to assessments</a></p>
+<p><a class="stamp secondary" href="{{ url_for('lecturer.assessments') }}">Back to assessments</a></p>
 {% else %}
 <h1>{{ 'Edit draft' if assessment else 'New assessment' }}</h1>
+<ol class="stepper" aria-label="Steps">
+  <li><a href="#step-details">Details</a></li>
+  <li><a href="#step-questions">Questions</a></li>
+  <li><a href="#step-publish">Review and publish</a></li>
+</ol>
 <form method="post" novalidate id="builder"
       action="{{ url_for('lecturer.update_assessment', assessment_id=assessment.id) if assessment else url_for('lecturer.create_assessment') }}">
   {{ csrf_field() }}
-  <div class="field"><label>Type</label>
-    <div>{% for key, label in type_labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div></div>
-  {{ err('type') }}
-  <div class="field"><label for="title">Title</label>
-    <input class="blank" id="title" name="title" value="{{ values.title }}" maxlength="{{ title_max + 50 }}"{% if errors.title %} aria-invalid="true" aria-describedby="title-error"{% endif %}></div>
-  {{ err('title') }}
-  <div class="field"><label for="opens">Opens</label>
-    <input class="blank when" id="opens" name="opens" type="datetime-local" value="{{ values.opens }}"{% if errors.opens %} aria-invalid="true" aria-describedby="opens-error"{% endif %}>
-    <label for="deadline">Deadline</label>
-    <input class="blank when" id="deadline" name="deadline" type="datetime-local" value="{{ values.deadline }}"{% if errors.deadline %} aria-invalid="true" aria-describedby="deadline-error"{% endif %}></div>
-  {{ err('opens') }}{{ err('deadline') }}
-  <p class="small">Times are East Africa Time.</p>
-
-  <h2>1. Choose topics</h2>
-  <p class="hand">{% for t in topics %}<label class="choice"><input type="checkbox" name="topics" value="{{ t.id }}"{% if t.id|string in values.topics %} checked{% endif %}> W{{ t.week }} {{ t.title }}</label> {% endfor %}</p>
-  {{ err('topics') }}
-  <p><button type="submit" class="link" name="action" value="show" id="show">show the questions for these topics</button></p>
-
-  <h2>2. Pick questions from those topics</h2>
-  <table>
-    <tr><th></th><th>Question</th><th>Type</th><th>Marks</th></tr>
-    {% for q in offered %}
-    <tr><td><input type="checkbox" name="questions" value="{{ q.id }}" data-marks="{{ q.marks }}" aria-label="Include: {{ q.body }}"{% if q.id|string in values.questions %} checked{% endif %}></td>
-      <td class="hand">{{ q.body }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
-    {% else %}
-    <tr><td></td><td class="pencil" colspan="3">Choose a topic, then show its questions.</td></tr>
-    {% endfor %}
-  </table>
-  {{ err('questions') }}
-  <p class="right"><b>Total: <span id="total">{{ offered|selectattr('id', 'in', values.questions|map('int')|list)|sum(attribute='marks') }}</span> marks</b></p>
-  <p><button type="submit" class="stamp" name="action" value="save">Save draft</button>
+  <section class="form-card" id="step-details" aria-labelledby="details-title">
+    <h2 id="details-title">1. Details</h2>
+    <div class="field" role="group" aria-labelledby="type-lbl"><span class="lbl" id="type-lbl">Assessment type</span>
+      <div>{% for key, label in type_labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div>
+      {{ err('type') }}</div>
+    <div class="field"><label for="title">Title</label>
+      <input class="blank" id="title" name="title" value="{{ values.title }}" maxlength="{{ title_max + 50 }}"{% if errors.title %} aria-invalid="true" aria-describedby="title-error"{% endif %}>
+      {{ err('title') }}</div>
+    <div class="field row">
+      <div><label for="opens">Opens on</label>
+        <input class="blank when" id="opens" name="opens" type="datetime-local" value="{{ values.opens }}"{% if errors.opens %} aria-invalid="true" aria-describedby="opens-error"{% endif %}>
+        {{ err('opens') }}</div>
+      <div><label for="deadline">Closes on</label>
+        <input class="blank when" id="deadline" name="deadline" type="datetime-local" value="{{ values.deadline }}" aria-describedby="schedule-help{% if errors.deadline %} deadline-error{% endif %}"{% if errors.deadline %} aria-invalid="true"{% endif %}>
+        {{ err('deadline') }}</div>
+    </div>
+    <p class="sticky-note small" id="schedule-help">Students can start at the opening time and submit up to and including the closing time. All times are East Africa Time (Africa/Kampala).</p>
+    <p class="small" id="schedule-summary" aria-live="polite"></p>
+  </section>
+  <section class="form-card" id="step-questions" aria-labelledby="questions-title">
+    <h2 id="questions-title">2. Questions</h2>
+    <fieldset>
+      <legend>Topics to draw questions from</legend>
+      <p>{% for t in topics %}<label class="choice"><input type="checkbox" name="topics" value="{{ t.id }}"{% if t.id|string in values.topics %} checked{% endif %}> W{{ t.week }} {{ t.title }}</label> {% endfor %}</p>
+      {{ err('topics') }}
+    </fieldset>
+    <p><button type="submit" class="stamp secondary" name="action" value="show" id="show">Show the questions for these topics</button></p>
+    <div class="table-wrap">
+    <table>
+      <caption class="sr">Questions you can include</caption>
+      <tr><th scope="col"><span class="sr">Include</span></th><th scope="col">Question</th><th scope="col">Topic</th><th scope="col">Type</th><th scope="col">Marks</th></tr>
+      {% for q in offered %}
+      <tr><td><input type="checkbox" name="questions" value="{{ q.id }}" data-marks="{{ q.marks }}" aria-label="Include: {{ q.body }}"{% if q.id|string in values.questions %} checked{% endif %}></td>
+        <td class="rich">{{ q.body|rich }}</td><td class="nowrap">W{{ q.topic.week }}</td><td class="nowrap">{{ type_names[q.type] }}</td><td>{{ q.marks }}</td></tr>
+      {% else %}
+      <tr><td></td><td class="pencil" colspan="4">Tick a topic above, then show its questions.</td></tr>
+      {% endfor %}
+    </table>
+    </div>
+    {{ err('questions') }}
+    <p class="right"><b><span id="count">{{ offered|selectattr('id', 'in', values.questions|map('int')|list)|list|length }}</span> selected · Total: <span id="total">{{ offered|selectattr('id', 'in', values.questions|map('int')|list)|sum(attribute='marks') }}</span> marks</b></p>
+  </section>
+  <section class="form-card" id="step-publish" aria-labelledby="publish-title">
+    <h2 id="publish-title">3. Review and publish</h2>
+    <p>Save a draft to keep working later. Publish when you are ready for students.</p>
+    <ul>
+      <li>Publishing locks the topics and questions and creates the marking guide.</li>
+      <li>Publishing does <b>not</b> release results. Students see their marks only after you choose Release results on the Results page.</li>
+    </ul>
+    <button type="submit" class="stamp secondary" name="action" value="save">Save draft</button>
     <button type="submit" class="stamp red" name="action" value="publish"
             onclick="return confirm('Publish? The questions are locked and the marking guide is created.')">Publish</button>
-    <span class="small">Publishing locks the questions and creates the marking guide.</span></p>
+  </section>
 </form>
 <script>
-  // Progressive extras: the total follows the ticks, and choosing a topic lists its questions at once.
   (function () {
     var form = document.getElementById("builder");
     function total() {
-      var sum = 0;
-      form.querySelectorAll('input[name="questions"]:checked').forEach(function (b) { sum += +b.dataset.marks; });
-      document.getElementById("total").textContent = sum;
+      var sum = 0, n = 0;
+      form.querySelectorAll('input[name="questions"]:checked').forEach(function (b) { sum += +b.dataset.marks; n += 1; });
+      document.getElementById("total").textContent = sum; document.getElementById("count").textContent = n;
+    }
+    function words(v) {
+      var d = new Date(v + ":00Z");
+      return isNaN(d) ? "" : d.toLocaleString("en-GB", {timeZone: "UTC", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+    }
+    function summary() {
+      var o = form.elements["opens"].value, c = form.elements["deadline"].value, out = document.getElementById("schedule-summary");
+      if (!o || !c) { out.textContent = ""; return; }
+      out.textContent = c <= o ? "The closing time must be later than the opening time."
+        : "Students can start at " + words(o) + " and submit up to and including " + words(c) + " (East Africa Time).";
     }
     form.addEventListener("change", function (e) {
-      if (e.target.name === "topics") { document.getElementById("show").click(); } else { total(); }
+      if (e.target.name === "topics") { document.getElementById("show").click(); } else { total(); summary(); }
     });
+    form.addEventListener("input", summary); summary();
   })();
 </script>
 {% endif %}

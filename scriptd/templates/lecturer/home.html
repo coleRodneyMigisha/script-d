@@ -1,24 +1,68 @@
 {% extends "base.html" %}
-{% block title %}Home · script'd{% endblock %}
+{% block title %}Lecturer home · script'd{% endblock %}
+
 {% block content %}
-<h1>Welcome, {{ current_user.display_name }}</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
-<h2>Which course unit are you setting for?</h2>
-{% for u in units %}
-<form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="unit-choice">
-  {{ csrf_field() }}<input type="hidden" name="unit_id" value="{{ u.id }}">
-  <span class="hand">{{ u.code }} · {{ u.name }}</span>
-  {% if unit and unit.id == u.id %}<span class="note-red small">chosen</span>
-  {% else %}<button type="submit" class="link small">set for this unit</button>{% endif %}
-</form>
-{% else %}
-<p class="pencil">You are not teaching any course unit yet.</p>
-{% endfor %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Lecturer workspace</p>
+    <h1>Welcome, {{ current_user.display_name }}</h1>
+  </div>
+</header>
+
+<section class="course-section" aria-labelledby="courses-title">
+  <div class="section-heading">
+    <h2 id="courses-title">Your course units</h2>
+
+  </div>
+
+  <div class="course-grid">
+    {% for u in units %}
+    <article class="course-card{% if unit and unit.id == u.id %} selected{% endif %}">
+      <form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="unit-choice">
+        {{ csrf_field() }}
+        <input type="hidden" name="unit_id" value="{{ u.id }}">
+
+        <button type="submit" class="course-card-button">
+          <span class="course-code">{{ u.code }}</span>
+          <span class="course-name">{{ u.name }}</span>
+
+          {% if unit and unit.id == u.id %}
+            <span class="course-selected">Currently selected</span>
+          {% else %}
+            <span class="course-action">Select course unit →</span>
+          {% endif %}
+        </button>
+      </form>
+    </article>
+    {% else %}
+      <p class="pencil">You are not teaching any course unit yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
 {% if unit %}
-<p><a class="link" href="{{ url_for('lecturer.topics') }}">topics</a> ·
-   <a class="link" href="{{ url_for('lecturer.questions') }}">question bank</a> ·
-   <a class="link" href="{{ url_for('lecturer.assessments') }}">assessments</a></p>
+<section class="panel setup-panel" aria-labelledby="setup-title">
+  <p class="eyebrow">Course setup</p>
+  <h2 id="setup-title">Set up {{ unit.code }}</h2>
+  <p class="helper">Follow these steps before publishing an assessment.</p>
+
+  <div class="task-steps">
+    <a class="setup-step" href="{{ url_for('lecturer.topics') }}">
+      <span class="step-number">1</span>
+      <span><b>Add topics</b><small>Organise the course content by week.</small></span>
+    </a>
+
+    <a class="setup-step" href="{{ url_for('lecturer.questions') }}">
+      <span class="step-number">2</span>
+      <span><b>Create questions</b><small>Build your course question bank.</small></span>
+    </a>
+
+    <a class="setup-step" href="{{ url_for('lecturer.assessments') }}">
+      <span class="step-number">3</span>
+      <span><b>Build an assessment</b><small>Choose topics and questions to assess.</small></span>
+    </a>
+  </div>
+</section>
 {% endif %}
+
 {% endblock %}

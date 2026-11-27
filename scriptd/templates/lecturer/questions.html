@@ -1,97 +1,131 @@
 {% extends "base.html" %}
 {% block title %}Questions · script'd{% endblock %}
-{% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro err(name) %}{% if errors.get(name) %}<p class="note-red small" id="{{ name }}-error" role="alert">{{ errors[name] }}</p>{% endif %}{% endmacro %}
 {% block content %}
 <h1>Question bank</h1>
-{% for kind, message in get_flashed_messages(with_categories=true) %}
-<p class="{{ 'note-red' if kind == 'error' else 'pencil' }}" role="{{ 'alert' if kind == 'error' else 'status' }}">{{ message }}</p>
-{% endfor %}
-<form method="get" action="{{ url_for('lecturer.questions') }}" class="filter">
-  <label class="small" for="f-topic">Topic</label>
-  <select class="blank" id="f-topic" name="topic">
-    <option value="">all</option>
-    {% for t in topics %}<option value="{{ t.id }}"{% if topic_filter == t.id|string %} selected{% endif %}>W{{ t.week }} · {{ t.title }}</option>{% endfor %}
-  </select>
-  <label class="small" for="f-type">Type</label>
-  <select class="blank" id="f-type" name="type">
-    <option value="">all</option>
-    {% for key, label in labels.items() %}<option value="{{ key }}"{% if type_filter == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
-  </select>
-  <button type="submit" class="link">filter</button>
-  {% if topic_filter or type_filter %}<a class="link small" href="{{ url_for('lecturer.questions') }}">clear</a>{% endif %}
-</form>
-<table>
-  <tr><th>Question</th><th>Type</th><th>Topic</th><th>Marks</th></tr>
-  {% for q in questions %}
-  <tr><td class="hand">{{ q.body }}</td>
-    <td class="nowrap">{% if q.type == 'numeric' %}Numeric ± {{ q.tolerance }}{% else %}{{ labels[q.type] }}{% endif %}</td>
-    <td>W{{ q.topic.week }}</td><td>{{ q.marks }}</td></tr>
-  {% else %}
-  <tr><td class="pencil" colspan="4">No questions match.</td></tr>
-  {% endfor %}
-</table>
+<p class="lead">Write a question on the left. The questions already in the bank are on the right.</p>
 
-<h2>Add a question</h2>
-<form method="post" novalidate action="{{ url_for('lecturer.add_question') }}" id="qform">
-  {{ csrf_field() }}
-  <div class="field"><label>Type</label>
-    <div>{% for key, label in labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div>
-  </div>
-  {{ err('type') }}
-  <div class="field"><label for="body">Question</label>
-    <input class="blank" id="body" name="body" value="{{ values.body }}" maxlength="{{ body_max + 100 }}"{% if errors.body %} aria-invalid="true" aria-describedby="body-error"{% endif %}></div>
-  {{ err('body') }}
+<div class="split">
+  <section class="form-card" aria-labelledby="add-q-title">
+    <h2 id="add-q-title">Add a question</h2>
+    <aside class="sticky-note small" aria-labelledby="q-help">
+      <h3 id="q-help">Before you start</h3>
+      <p>Choose the topic first. A question cannot be saved without one. Use <b>**bold**</b> and <i>*italic*</i> in the question text if you need emphasis.</p>
+    </aside>
+    <form method="post" novalidate action="{{ url_for('lecturer.add_question') }}" id="qform">
+      {{ csrf_field() }}
+      <fieldset>
+        <legend>Details</legend>
+        <div class="field"><label for="topic">Topic</label>
+          <select class="blank" id="topic" name="topic" required{% if errors.topic %} aria-invalid="true" aria-describedby="topic-error"{% endif %}>
+            <option value="">Choose a topic</option>
+            {% for t in topics %}<option value="{{ t.id }}"{% if values.topic == t.id|string %} selected{% endif %}>W{{ t.week }} · {{ t.title }}</option>{% endfor %}
+          </select>
+          {{ err('topic') }}
+          {% if not topics %}<p class="helper">This unit has no topics yet. <a href="{{ url_for('lecturer.topics') }}">Add a topic first</a>.</p>{% endif %}
+        </div>
+        <div class="field" role="group" aria-labelledby="type-lbl"><span class="lbl" id="type-lbl">Type</span>
+          <div>{% for key, label in labels.items() %}<label class="choice"><input type="radio" name="type" value="{{ key }}"{% if values.type == key %} checked{% endif %}> {{ label }}</label>{% endfor %}</div>
+          {{ err('type') }}
+        </div>
+        <div class="field"><label for="body">Question</label>
+          <input class="blank" id="body" name="body" value="{{ values.body }}" maxlength="{{ body_max + 100 }}"{% if errors.body %} aria-invalid="true" aria-describedby="body-error"{% endif %}>
+          {{ err('body') }}
+        </div>
+        <div class="field"><label for="marks">Marks</label>
+          <input class="blank short" id="marks" name="marks" value="{{ values.marks }}" inputmode="numeric"{% if errors.marks %} aria-invalid="true" aria-describedby="marks-error"{% endif %}>
+          {{ err('marks') }}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Answer and marking</legend>
+        <div data-for="mcq">
+          <p class="helper">Tick the one correct option. Leave unused lines empty (2 to {{ max_options }} options).</p>
+          {% for i in range(1, max_options + 1) %}
+          <div class="field row"><label class="choice"><input type="radio" name="correct" value="{{ i }}"{% if values.correct == i|string %} checked{% endif %} aria-label="Option {{ i }} is correct"> {{ i }}</label>
+            <input class="blank" name="option{{ i }}" value="{{ values.options[i - 1] }}" aria-label="Option {{ i }}"></div>
+          {% endfor %}
+          {{ err('options') }}
+        </div>
+        <div data-for="true_false">
+          <div class="field" role="group" aria-labelledby="tf-lbl"><span class="lbl" id="tf-lbl">Correct answer</span>
+            <div><label class="choice"><input type="radio" name="tf" value="true"{% if values.tf == 'true' %} checked{% endif %}> True</label>
+            <label class="choice"><input type="radio" name="tf" value="false"{% if values.tf == 'false' %} checked{% endif %}> False</label></div>
+            {{ err('tf') }}</div>
+        </div>
+        <div data-for="exact_text">
+          <div class="field"><label for="text_answer">Correct answer</label>
+            <input class="blank" id="text_answer" name="text_answer" value="{{ values.text_answer }}"{% if errors.text_answer %} aria-invalid="true" aria-describedby="text_answer-error"{% endif %}>
+            <p class="helper">Capital letters and extra spaces are ignored when marking.</p>
+            {{ err('text_answer') }}</div>
+        </div>
+        <div data-for="numeric">
+          <div class="field row"><div><label for="number">Correct answer</label>
+            <input class="blank short" id="number" name="number" value="{{ values.number }}" inputmode="decimal"{% if errors.number %} aria-invalid="true" aria-describedby="number-error"{% endif %}></div>
+            <div><label for="tolerance">Tolerance (±)</label>
+            <input class="blank short" id="tolerance" name="tolerance" value="{{ values.tolerance }}" inputmode="decimal" placeholder="0"{% if errors.tolerance %} aria-invalid="true" aria-describedby="tolerance-error"{% endif %}></div></div>
+          {{ err('number') }}{{ err('tolerance') }}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Preview</legend>
+        <div class="preview" id="preview" aria-live="polite"><p class="pencil">Your question appears here as a student will see it. The answer is never shown.</p></div>
+      </fieldset>
+      <button type="submit" class="stamp">Save question</button>
+    </form>
+  </section>
 
-  <div data-for="mcq">
-    <p class="small">Options: tick the correct one. Leave unused lines empty (2 to {{ max_options }} options).</p>
-    {% for i in range(1, max_options + 1) %}
-    <div class="field tight"><label class="choice"><input type="radio" name="correct" value="{{ i }}"{% if values.correct == i|string %} checked{% endif %} aria-label="Option {{ i }} is correct"> {{ i }}</label>
-      <input class="blank" name="option{{ i }}" value="{{ values.options[i - 1] }}" aria-label="Option {{ i }}"></div>
-    {% endfor %}
-    {{ err('options') }}
-    <p class="gap"></p>
-  </div>
-  <div data-for="true_false">
-    <div class="field"><label>Answer</label>
-      <div><label class="choice"><input type="radio" name="tf" value="true"{% if values.tf == 'true' %} checked{% endif %}> True</label>
-      <label class="choice"><input type="radio" name="tf" value="false"{% if values.tf == 'false' %} checked{% endif %}> False</label></div></div>
-    {{ err('tf') }}
-  </div>
-  <div data-for="exact_text">
-    <div class="field"><label for="text_answer">Answer</label>
-      <input class="blank" id="text_answer" name="text_answer" value="{{ values.text_answer }}"></div>
-    <p class="small">Capital letters and extra spaces are ignored when marking.</p>
-    {{ err('text_answer') }}
-  </div>
-  <div data-for="numeric">
-    <div class="field"><label for="number">Answer</label>
-      <input class="blank short" id="number" name="number" value="{{ values.number }}" inputmode="decimal">
-      <label for="tolerance">±</label>
-      <input class="blank short" id="tolerance" name="tolerance" value="{{ values.tolerance }}" inputmode="decimal" placeholder="0"></div>
-    {{ err('number') }}{{ err('tolerance') }}
-  </div>
-
-  <div class="field"><label for="topic">Topic</label>
-    <select class="blank" id="topic" name="topic">
-      <option value="">–</option>
-      {% for t in topics %}<option value="{{ t.id }}"{% if values.topic == t.id|string %} selected{% endif %}>W{{ t.week }} · {{ t.title }}</option>{% endfor %}
-    </select>
-    <label for="marks">Marks</label>
-    <input class="blank short" id="marks" name="marks" value="{{ values.marks }}" inputmode="numeric"></div>
-  {{ err('topic') }}{{ err('marks') }}
-  <p><button type="submit" class="stamp">Save question</button></p>
-</form>
+  <section class="list-card" aria-labelledby="bank-title">
+    <h2 id="bank-title">Questions in the bank</h2>
+    <form method="get" action="{{ url_for('lecturer.questions') }}" class="field row">
+      <div><label for="f-topic">Topic</label>
+        <select class="blank" id="f-topic" name="topic">
+          <option value="">all</option>
+          {% for t in topics %}<option value="{{ t.id }}"{% if topic_filter == t.id|string %} selected{% endif %}>W{{ t.week }} · {{ t.title }}</option>{% endfor %}
+        </select></div>
+      <div><label for="f-type">Type</label>
+        <select class="blank" id="f-type" name="type">
+          <option value="">all</option>
+          {% for key, label in labels.items() %}<option value="{{ key }}"{% if type_filter == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></div>
+      <div><button type="submit" class="stamp secondary">Filter</button>
+      {% if topic_filter or type_filter %}<a class="link" href="{{ url_for('lecturer.questions') }}">clear</a>{% endif %}</div>
+    </form>
+    <div class="table-wrap">
+    <table>
+      <caption class="sr">Questions in the bank</caption>
+      <tr><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Topic</th><th scope="col">Marks</th></tr>
+      {% for q in questions %}
+      <tr><td class="rich">{{ q.body|rich }}</td>
+        <td>{% if q.type == 'numeric' %}Numeric ± {{ q.tolerance }}{% else %}{{ labels[q.type] }}{% endif %}</td>
+        <td>W{{ q.topic.week }}</td><td>{{ q.marks }}</td></tr>
+      {% else %}
+      <tr><td class="pencil" colspan="4">No questions match.</td></tr>
+      {% endfor %}
+    </table>
+    </div>
+  </section>
+</div>
 <script>
-  // Show only the answer fields for the chosen type. Without scripts every block stays visible and the server checks the chosen type.
   (function () {
-    var form = document.getElementById("qform");
+    var form = document.getElementById("qform"), preview = document.getElementById("preview"), empty = preview.innerHTML;
+    function rich(text) {
+      var d = document.createElement("div"); d.textContent = text;
+      return d.innerHTML.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*]+?)\*(?!\*)/g, "$1<em>$2</em>");
+    }
     function show() {
       var chosen = form.querySelector('input[name="type"]:checked');
-      form.querySelectorAll("[data-for]").forEach(function (el) {
-        el.hidden = !!chosen && el.dataset["for"] !== chosen.value;
-      });
+      form.querySelectorAll("[data-for]").forEach(function (el) { el.hidden = !!chosen && el.dataset["for"] !== chosen.value; });
+      var body = form.elements["body"].value.trim(), html = "";
+      if (!body) { preview.innerHTML = empty; return; }
+      html = '<p class="rich">' + rich(body) + " <span class='small'>(" + (form.elements["marks"].value || "?") + " marks)</span></p>";
+      if (chosen && chosen.value === "mcq") {
+        for (var i = 1; i <= {{ max_options }}; i++) { var t = form.elements["option" + i].value.trim(); if (t) { html += "<p>◯ " + rich(t) + "</p>"; } }
+      } else if (chosen && chosen.value === "true_false") { html += "<p>◯ True &nbsp; ◯ False</p>"; }
+      else if (chosen) { html += "<p>Answer: ____________</p>"; }
+      preview.innerHTML = html;
     }
-    form.addEventListener("change", show);
+    form.addEventListener("change", show); form.addEventListener("input", show);
     show();
   })();
 </script>

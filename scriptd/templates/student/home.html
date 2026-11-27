@@ -1,11 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Home · script'd{% endblock %}
+{% block title %}Your course units · script'd{% endblock %}
 {% block content %}
 <h1>Your course units</h1>
+<p class="lead">Open a unit to see its tests and assignments. Your marks are in the Gradebook and your dates are in the Calendar.</p>
+<ul class="cards">
 {% for u in units %}
-<p><a class="hand" href="{{ url_for('student.unit_page', unit_id=u.id) }}">{{ u.code }} · {{ u.name }}</a><br>
-  <span class="small">{{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }} · taught by {% for l in u.lecturers %}{{ l.display_name }}{{ ', ' if not loop.last }}{% endfor %}</span></p>
+  <li><h2><a href="{{ url_for('student.unit_page', unit_id=u.id) }}">{{ u.code }} · {{ u.name }}</a></h2>
+    <p class="meta"><span>{{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }}</span><span>Taught by {% for l in u.lecturers %}{{ l.display_name }}{{ ', ' if not loop.last }}{% endfor %}</span></p></li>
 {% else %}
-<p class="pencil">You are not enrolled in any course unit yet.</p>
+  <li class="pencil">You are not enrolled in any course unit yet.</li>
 {% endfor %}
+</ul>
 {% endblock %}

@@ -46,7 +46,7 @@ class ExactDecimal(TypeDecorator):
 
 # ---------------------------------------------------------------- people
 class User(UserMixin, db.Model):
-    """Lecturers and students share one table (DM-1); there is no self-registration (A-01)."""
+    """Lecturers and students share one table (DM-1); self-registration needs a number on the pre-loaded list (CR-05, RegistrationNumber)."""
 
     __tablename__ = "user"
     __table_args__ = (one_of("role", ROLES, "ck_user_role"),)
@@ -101,6 +101,37 @@ class CourseUnit(db.Model):
 
     def __repr__(self):
         return f"<CourseUnit {self.code}>"
+
+
+# ---------------------------------------------------------------- pre-loaded registration numbers (CR-05)
+registration_unit = sa.Table(
+    "registration_unit",
+    db.metadata,
+    sa.Column("registration_number_id", sa.ForeignKey("registration_number.id", ondelete="CASCADE"), primary_key=True),
+    sa.Column("course_unit_id", sa.ForeignKey("course_unit.id", ondelete="CASCADE"), primary_key=True),
+)
+
+
+class RegistrationNumber(db.Model):
+    """A number that may sign up, loaded before anyone registers (CR-05). Claimed once: `claimed_by_id` is then set.
+
+    `role` is stored on the list and must agree with the number's format. `units` are the course units a student
+    is enrolled in on sign-up (empty for lecturers, who add or join units themselves, CR-04).
+    """
+
+    __tablename__ = "registration_number"
+    __table_args__ = (one_of("role", ROLES, "ck_registration_number_role"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    number: Mapped[str] = mapped_column(sa.String(20), unique=True)
+    role: Mapped[str] = mapped_column(sa.String(10))
+    claimed_by_id: Mapped[int | None] = mapped_column(sa.ForeignKey("user.id", ondelete="SET NULL"), unique=True)
+
+    claimed_by: Mapped[User | None] = relationship()
+    units: Mapped[list[CourseUnit]] = relationship(secondary=registration_unit, order_by="CourseUnit.code")
+
+    def __repr__(self):
+        return f"<RegistrationNumber {self.number} ({self.role})>"
 
 
 # ---------------------------------------------------------------- course content and question bank

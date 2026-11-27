@@ -35,18 +35,18 @@ def last_id(db):
 def test_bank_lists_every_seeded_question(lecturer):
     html = lecturer.get("/lecturer/questions").get_data(as_text=True)
     assert "Which clause filters rows?" in html
-    assert html.count('<td class="hand">') == 17
+    assert html.count('<td class="rich">') == 17
 
 
 def test_filter_by_topic_and_type(lecturer, db):
     """US-04 AC4."""
     week3 = db.session.query(Topic).filter_by(course_unit_id=1, week=3).one().id
     html = lecturer.get(f"/lecturer/questions?topic={week3}").get_data(as_text=True)
-    assert html.count('<td class="hand">') == 4
+    assert html.count('<td class="rich">') == 4
     html = lecturer.get(f"/lecturer/questions?topic={week3}&type=numeric").get_data(as_text=True)
-    assert html.count('<td class="hand">') == 1 and "How many rows does" in html
+    assert html.count('<td class="rich">') == 1 and "How many rows does" in html
     html = lecturer.get("/lecturer/questions?type=mcq").get_data(as_text=True)
-    assert html.count('<td class="hand">') == 5
+    assert html.count('<td class="rich">') == 5
 
 
 def test_add_mcq(lecturer, db, week3):

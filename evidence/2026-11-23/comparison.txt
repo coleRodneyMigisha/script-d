@@ -1,0 +1,5 @@
+T25 marking accuracy: hand marks vs stored auto_marks
+submissions: 30, answers hand marked: 300, answers in engine export: 300
+agreement: 300 of 300 = 100.0%
+disagreements: none
+invalid numeric responses (hand mark 0 for all, design 2.2): 10 of 10 agree

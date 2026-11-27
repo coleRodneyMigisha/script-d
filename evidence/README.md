@@ -7,7 +7,7 @@ Types: approval · email · meeting · screenshot · commit-log · test-report �
 
 Rules
 - Save evidence on the day it happens. Never back-date or edit it afterwards; add a new dated note instead.
-- Include no personal data: no student numbers, phone numbers, third-party emails or faces. Testers are "Tester A/B/C".
+- Avoid personal data: no student numbers, phone numbers or unnecessary third-party contact details. Testers are "Tester A/B/C". Email screenshots intentionally retain the sender profile photos visible in the captured correspondence as a documented exception for evidential context; no separate profile images are included.
 - Export the git log at each progress update **without names or emails**:
   `git log --date=iso --format='%h  %ad  %s' --stat > evidence/<date>/<date>_commit-log_progress.txt`
 

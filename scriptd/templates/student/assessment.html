@@ -1,93 +1,48 @@
 {% extends "base.html" %}
-
 {% block title %}{{ assessment.title }} · script'd{% endblock %}
-
+{% block crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="{{ url_for('student.home') }}">Your course units</a></li>
+  <li><a href="{{ url_for('student.unit_page', unit_id=assessment.course_unit_id) }}">{{ assessment.course_unit.code }}</a></li>
+  <li aria-current="page">{{ assessment.title }}</li>
+</ol></nav>
+{% endblock %}
 {% block content %}
 <h1>{{ assessment.title }}</h1>
-
-<p>
-  {{ assessment.type|capitalize }} ·
-  {{ assessment.total_marks }} marks<br>
-  Opens {{ assessment.opens_at|eat }} ·
-  deadline {{ assessment.deadline|eat }}
-</p>
-
-<p>
-  <a class="link small"
-     href="{{ url_for('student.unit_page', unit_id=assessment.course_unit_id) }}">
-    back to the course unit
-  </a>
-</p>
-
+<div class="status-bar">
+  <p style="margin:0" class="grow"><b>{{ assessment.type|capitalize }}</b> · <b>{{ assessment.questions|length }} question{{ 's' if assessment.questions|length != 1 }}</b> · <b>{{ assessment.total_marks }} marks</b><br>
+  Opens {{ assessment.opens_at|eat }} · closes {{ assessment.deadline|eat }} (East Africa Time)</p>
+  <a class="stamp secondary" href="{{ url_for('student.unit_page', unit_id=assessment.course_unit_id) }}">Back to the course unit</a>
+</div>
 {% if already_submitted %}
-<p class="pencil">You have already submitted this assessment. Your answers are read-only.</p>
-
+<p class="flash">You have already submitted this assessment. Your answers are read-only.</p>
 {% elif not is_open %}
 <p class="pencil">This assessment is closed and cannot be answered.</p>
-
 {% else %}
-<form method="post"
-      action="{{ url_for('student.submit_assessment', assessment_id=assessment.id) }}"
-      novalidate>
+<form method="post" action="{{ url_for('student.submit_assessment', assessment_id=assessment.id) }}" novalidate>
   {{ csrf_field() }}
-
   {% for question in assessment.questions %}
-  <fieldset>
-    <legend>
-      {{ loop.index }}. {{ question.body }}
-      <span class="small">({{ question.marks }} marks)</span>
+  <fieldset class="q-block">
+    <legend>Question {{ loop.index }} of {{ assessment.questions|length }}: <span class="rich">{{ question.body|rich }}</span>
+      <span class="small">({{ question.marks }} mark{{ 's' if question.marks != 1 }})</span>
     </legend>
-
     {% if question.type == "mcq" %}
       {% for option in question.options %}
-      <label class="choice" for="q_{{ question.id }}_{{ option.id }}">
-        <input
-          id="q_{{ question.id }}_{{ option.id }}"
-          type="radio"
-          name="q_{{ question.id }}"
-          value="{{ option.id }}">
-        {{ option.text }}
-      </label>
+      <label class="choice" for="q_{{ question.id }}_{{ option.id }}"><input id="q_{{ question.id }}_{{ option.id }}" type="radio" name="q_{{ question.id }}" value="{{ option.id }}"> {{ option.text }}</label>
       {% endfor %}
-
     {% elif question.type == "true_false" %}
-      <label class="choice" for="q_{{ question.id }}_true">
-        <input
-          id="q_{{ question.id }}_true"
-          type="radio"
-          name="q_{{ question.id }}"
-          value="true">
-        True
-      </label>
-
-      <label class="choice" for="q_{{ question.id }}_false">
-        <input
-          id="q_{{ question.id }}_false"
-          type="radio"
-          name="q_{{ question.id }}"
-          value="false">
-        False
-      </label>
-
+      <label class="choice" for="q_{{ question.id }}_true"><input id="q_{{ question.id }}_true" type="radio" name="q_{{ question.id }}" value="true"> True</label>
+      <label class="choice" for="q_{{ question.id }}_false"><input id="q_{{ question.id }}_false" type="radio" name="q_{{ question.id }}" value="false"> False</label>
     {% elif question.type == "exact_text" %}
       <label for="q_{{ question.id }}">Answer</label>
-      <input
-        id="q_{{ question.id }}"
-        name="q_{{ question.id }}"
-        type="text"
-        maxlength="1000">
-
+      <input class="blank" id="q_{{ question.id }}" name="q_{{ question.id }}" type="text" maxlength="1000">
     {% elif question.type == "numeric" %}
       <label for="q_{{ question.id }}">Answer</label>
-      <input
-        id="q_{{ question.id }}"
-        name="q_{{ question.id }}"
-        type="number"
-        step="any">
+      <input class="blank" id="q_{{ question.id }}" name="q_{{ question.id }}" type="number" step="any">
     {% endif %}
   </fieldset>
   {% endfor %}
-
+  <p class="helper">Check every answer. You cannot change them after you submit.</p>
   <button type="submit" class="stamp">Submit assessment</button>
 </form>
 {% endif %}

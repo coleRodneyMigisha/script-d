@@ -53,7 +53,7 @@ def mark_mcq(response, entry) -> int:
 
 def mark_true_false(response, entry) -> int:
     """
-    True or False responses compare case-sensitivity.
+    True or False responses ignore case (D-17).
     """
 
     if response is None:

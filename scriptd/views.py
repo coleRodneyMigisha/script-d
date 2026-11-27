@@ -11,7 +11,7 @@ from sqlalchemy import func
 from .auth import home_url, role_required
 from .extensions import db
 from .models import Question, Topic, assessment_topic
-from .scoping import in_unit
+from .scoping import in_unit, parse_uint
 
 main = Blueprint("main", __name__)
 lecturer = Blueprint("lecturer", __name__, url_prefix="/lecturer")
@@ -19,11 +19,30 @@ student = Blueprint("student", __name__, url_prefix="/student")
 lecturer.before_request(role_required("lecturer"))
 student.before_request(role_required("student"))
 
+# Sidebar menu. Each entry is (endpoint, label, endpoints that count as "this section", so the right link is marked
+# current on its sub-pages and on a form that was sent back with errors).
 TABS = {
-    "lecturer": [("lecturer.home", "Home"), ("lecturer.topics", "Topics"),
-                 ("lecturer.questions", "Questions"),
-                 ("lecturer.assessments", "Assessments")],
-    "student": [("student.home", "Home")],
+    "lecturer": [
+        ("lecturer.home", "Dashboard", {"lecturer.home"}),
+        ("lecturer.topics", "Topics", {"lecturer.topics", "lecturer.add_topic", "lecturer.edit_topic",
+                                       "lecturer.delete_topic"}),
+        ("lecturer.questions", "Question bank", {"lecturer.questions", "lecturer.add_question"}),
+        ("lecturer.assessments", "Assessments", {"lecturer.assessments", "lecturer.new_assessment",
+                                                 "lecturer.view_assessment", "lecturer.create_assessment",
+                                                 "lecturer.update_assessment"}),
+        ("lecturer.results_index", "Results", {"lecturer.results_index", "lecturer.results", "lecturer.release",
+                                               "lecturer.script", "lecturer.override_answer", "lecturer.view_guide",
+                                               "lecturer.correct_guide_entry"}),
+        ("lecturer.units", "Course units", {"lecturer.units", "lecturer.add_unit", "lecturer.join_unit",
+                                            "lecturer.choose_unit"}),
+    ],
+    "student": [
+        ("student.home", "Home", {"student.home", "student.unit_page", "student.assessment_page",
+                                  "student.submit_assessment", "student.submission_confirmation",
+                                  "student.my_result"}),
+        ("student.gradebook", "Gradebook", {"student.gradebook"}),
+        ("student.calendar", "Calendar", {"student.calendar"}),
+    ],
 }
 
 
@@ -41,7 +60,7 @@ def read_topic_form(form) -> tuple[dict, dict]:
     """Server-side checks for the topic form (US-03 AC1, US-14 AC1). Returns (values, errors by field)."""
     values = {"week": form.get("week", "").strip(), "title": " ".join(form.get("title", "").split())}
     errors = {}
-    if not values["week"].isdigit() or int(values["week"]) not in WEEKS:
+    if parse_uint(values["week"]) not in WEEKS:
         errors["week"] = "Choose a week from 1 to 15."
     if not values["title"]:
         errors["title"] = "Write the topic."
@@ -64,8 +83,8 @@ def topics_page(form_values=None, errors=None, editing=None, status=200):
 @lecturer.get("/topics")
 def topics():
     editing = None
-    if request.args.get("edit", "").isdigit():
-        editing = in_unit(Topic, int(request.args["edit"]))
+    if request.args.get("edit", "").strip():
+        editing = in_unit(Topic, parse_uint(request.args["edit"]) or 0)  # junk or 0 is "no such topic": 404
     return topics_page(editing=editing)
 
 

@@ -32,11 +32,23 @@ The supplied T23 test reports show two test failures at step 5, followed by a pa
 
 ## 4. Changes
 
-Five change requests, CR-01 to CR-05, are recorded in the change log. CR-01 concerns the move to a Monday–Saturday working calendar, with the project end date moving from 25 to 27 November so that Sundays remain non-working days. The PM treated the lecturer’s email of 16 November at 08:10 as approval of the baseline and CR-01, as recorded in D-16. Because the email did not name CR-01 explicitly, progress update #1 asked the lecturer to confirm that interpretation. The existing v1.0 baseline remains in use.
+Five change requests, CR-01 to CR-05, were raised after the charter was approved on 13 November. All five are in `docs/change-log.md`, and the lecturer’s replies and my readings of them are in the decision log (D-14, D-16, D-19). The table gives each request, its impact and its decision. The impact columns are copied from the change log.
 
-CR-02 requested an activity-on-node network diagram for the report. CR-03 requested course-unit functionality. Both were built before the lecturer’s decision, so the required decision-before-build step was missed and R09 was triggered. Both requests remain pending. CR-04, for lecturer-managed creation and joining of course units, and CR-05, for user sign-up and role assignment using registration numbers, were logged but not built. Both also remain pending a lecturer decision. No new baseline has been issued.
+| CR | Raised | Request | Impact (schedule, cost, risk) | Decision | Implemented and verified |
+|---|---|---|---|---|---|
+| CR-01 | 14 Nov | Mon–Sat working calendar, so the end date moves from 25 to 27 Nov and Sundays stay non-working | End date +2 days; cost 0 h; risk R13 (the lecturer may read “14 calendar days” strictly) | Approved by my reading of the lecturer’s email of 16 Nov 08:10 (D-16). v1.0 stands | In force from 14 Nov |
+| CR-02 | 16 Nov | Activity-on-node network diagram with float and critical path | None on schedule; 0.5 h, outside the baseline; corrects the critical-path column; risk R09 | Approved (option a), by my reading of the reply of 20 Nov 08:32 (D-19) | Built 16 Nov, before the decision; verified 21 Nov against `docs/network/cpm-table.md` |
+| CR-03 | 17 Nov | Course units (a lecturer teaches several units; students see the units they are enrolled in) | None on schedule; estimate 3 h; risk R09; tests rewritten for unit scoping | Approved (option a), as above | Built 17 Nov, before the decision; verified 21 Nov by the T32 regression (457 tests) |
+| CR-04 | 17 Nov | Lecturers add and join course units | Estimate 1.5 h; joining needs no approval from the unit’s other lecturers (a known limitation) | Approved (option a), as above | Built 21 Nov (commit `97695a6`); 17 tests; full suite 260 |
+| CR-05 | 17 Nov | Sign in or sign up by registration number, which decides the role | Estimate 3 h; risk R07 (access control) | Approved (option c: a pre-loaded list of registration numbers), as above | Built 21 Nov (commit `737cbd9`); 20 tests; full suite 260 |
 
-**[TO COMPLETE T30: add the impact analysis and the lecturer’s decisions for CR-02 to CR-05. Update the status of CR-01 if the lecturer confirms or corrects the PM’s interpretation.]**
+**Process failures.** CR-02 and CR-03 were built before the lecturer decided, so step 3 of the change process (decide before building) was skipped and risk R09 was triggered on both occasions. CR-04 and CR-05 were logged first and built only after the decision. The change log records both facts as they happened.
+
+**How the decisions were read.** The lecturer’s replies did not name each change. His email of 16 November (“Please go ahead. This has been approved.”) was read as approving the baseline and CR-01. His reply of 20 November to progress update #1 (“This is very good.”) was read as approving CR-02 to CR-05 with the options I recommended. Both readings are mine and are recorded as such (D-16, D-19). Progress update #1 asked the lecturer to confirm CR-01 by name.
+
+**New baseline.** The approved changes added four tasks (T53 to T56, 8 h in total). The effort baseline moved from 97.5 h to 105.5 h, and baseline v1.1 was issued on 21 November (D-19). The v1.1 plan also corrected the critical-path column from the computed float. Milestone M5 was recorded the same day. The hours were added to the baseline because the 6 h change reserve was already committed to the recovery plan (I-04, D-13).
+
+**Hypothetical change.** Because four real changes occurred and were approved, the hypothetical change analysis (T37) was not needed. It was released on 23 November (D-20), so no invented scenario sits beside the real log.
 
 ## 5. Evidence references
 
