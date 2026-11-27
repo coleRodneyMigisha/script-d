@@ -1626,6 +1626,53 @@ tbody tr:last-child td {
   }
 }
 
+/* ---------------------------------------------------------------- subtle interface motion */
+
+/* Keep page changes calm and brief. The unit landing page has its own entrance. */
+.shell .content main,
+.guest .content main {
+  animation: page-arrive .24s ease-out both;
+}
+
+.nav-list a,
+.setup-step,
+.calendar-nav,
+.calendar-event,
+.stamp,
+.btn,
+button.link {
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 120ms ease;
+}
+
+.setup-step:hover {
+  border-color: var(--sticky-edge);
+}
+
+.stamp:active:not(:disabled),
+.btn:active:not(:disabled),
+button.link:active:not(:disabled),
+.course-card-button:active,
+.calendar-nav:active,
+.landing-unit:active {
+  transform: scale(.985);
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ---------------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
