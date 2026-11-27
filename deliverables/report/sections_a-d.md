@@ -138,7 +138,7 @@ The schedule is a linked activity list of 52 tasks plus 28 recurring control tas
 | M3 | Auto-marking end to end | Wed 18 Nov | Thu 19 Nov (D-13) |
 | M4 | Progress update #1 sent | Thu 19 Nov | Thu 19 Nov, 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Sat 21 Nov (D-19; baseline v1.1) |
-| M6 | Progress update #2 sent | Tue 24 Nov | forecast Tue 24 Nov |
+| M6 | Progress update #2 sent | Tue 24 Nov | Tue 24 Nov |
 | M7 | UAT and deliverable acceptance | Wed 25 Nov | Actual Fri 27 Nov: lecturer verbally accepted deliverables (project manager's confirmation); scenario outcomes remain incomplete; repository handover is scheduled for submission |
 | M8 | Project closed and submitted | Fri 27 Nov | Pending submission; planned 27 Nov, official deadline Wed 2 Dec 2026 |
 
