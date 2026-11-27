@@ -449,6 +449,7 @@ summary:focus-visible {
 /* ---------------------------------------------------------------- cards and sticky notes */
 
 .sticky-note {
+  color: #1B2A4A;
   margin: 0 0 var(--space-2);
   padding: var(--space-2) 20px;
   background: var(--sticky);
