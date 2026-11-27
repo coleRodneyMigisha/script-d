@@ -8,7 +8,7 @@ The project manager confirms that the lecturer gave **verbal acceptance of the d
 
 ## 2. Handover
 
-The handover record remains a draft pending confirmation of what was actually transferred, to whom, by which method and when. Verbal acceptance is not itself proof that source code, documentation, spreadsheets and the closure pack were handed over. No transfer or recipient acknowledgement is claimed without that evidence. See `docs/handover-record.md`.
+The repository handover is scheduled to take place with final submission (T52). The GitHub repository has not yet been transferred to the lecturer, and no recipient acknowledgement is claimed. At submission, the actual access/ownership-transfer method, date, final repository revision and acknowledgement must be entered in `docs/handover-record.md`. The verbal acceptance recorded above is separate from this transfer.
 
 ## 3. Planned versus actual
 
