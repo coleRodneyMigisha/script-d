@@ -1,36 +1,14 @@
 {% extends "base.html" %}
 {% block title %}Your course units · script'd{% endblock %}
-
 {% block content %}
-<header class="page-header">
-  <div>
-    <p class="eyebrow">Student workspace</p>
-    <h1>Your course units</h1>
-    <p class="helper">Choose a course unit to view its assessments.</p>
-  </div>
-</header>
-
-<div class="student-unit-grid">
-  {% for u in units %}
-  <a class="student-unit-card" href="{{ url_for('student.unit_page', unit_id=u.id) }}">
-    <span class="course-code">{{ u.code }}</span>
-    <span class="course-name">{{ u.name }}</span>
-
-    <span class="unit-meta">
-      {{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }}
-    </span>
-
-    <span class="unit-lecturers">
-      Taught by
-      {% for l in u.lecturers %}
-        {{ l.display_name }}{{ ', ' if not loop.last }}
-      {% endfor %}
-    </span>
-
-    <span class="course-action">View course unit →</span>
-  </a>
-  {% else %}
-  <p class="pencil">You are not enrolled in any course unit yet.</p>
-  {% endfor %}
-</div>
+<h1>Your course units</h1>
+<p class="lead">Open a unit to see its tests and assignments. Your marks are in the Gradebook and your dates are in the Calendar.</p>
+<ul class="cards">
+{% for u in units %}
+  <li><h2><a href="{{ url_for('student.unit_page', unit_id=u.id) }}">{{ u.code }} · {{ u.name }}</a></h2>
+    <p class="meta"><span>{{ counts[u.id] }} assessment{{ 's' if counts[u.id] != 1 }}</span><span>Taught by {% for l in u.lecturers %}{{ l.display_name }}{{ ', ' if not loop.last }}{% endfor %}</span></p></li>
+{% else %}
+  <li class="pencil">You are not enrolled in any course unit yet.</li>
+{% endfor %}
+</ul>
 {% endblock %}
