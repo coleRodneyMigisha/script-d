@@ -84,8 +84,27 @@ cp "$TMP_DIR/script-d-final-report-branded.docx" \
 cp "$TMP_DIR/script-d-final-report-branded.pdf" \
   "$REPORT_DIR/script-d-final-report.pdf"
 
-PAGES=$(pdfinfo "$REPORT_DIR/script-d-final-report.pdf" | awk '/^Pages:/{print $2}')
-echo "$REPORT_DIR/script-d-final-report.pdf: $PAGES pages"
-if [ "$PAGES" -lt 10 ] || [ "$PAGES" -gt 15 ]; then
-  echo "CHECK: the main report target is 10–15 pages, excluding appendices." >&2
-fi
+PDF="$REPORT_DIR/script-d-final-report.pdf"
+TOTAL_PAGES=$(pdfinfo "$PDF" | awk '/^Pages:/{print $2}')
+pdftotext -layout "$PDF" "$TMP_DIR/final-report.txt"
+python3 - "$TMP_DIR/final-report.txt" "$TOTAL_PAGES" "$PDF" <<'PY'
+from pathlib import Path
+import sys
+
+text_path, total_text, pdf_path = sys.argv[1:]
+pages = [page for page in Path(text_path).read_text(encoding="utf-8").split("\\f") if page.strip()]
+appendix_pages = [
+    index + 1
+    for index, page in enumerate(pages)
+    if "Appendices and supporting evidence" in page
+]
+total_pages = int(total_text)
+if appendix_pages:
+    main_pages = appendix_pages[-1] - 1
+else:
+    main_pages = total_pages
+print(f"{pdf_path}: {main_pages} main-report pages; {total_pages} pages including appendices")
+if not 10 <= main_pages <= 15:
+    print("CHECK: the main report target is 10–15 pages, excluding appendices.", file=sys.stderr)
+    raise SystemExit(1)
+PY
