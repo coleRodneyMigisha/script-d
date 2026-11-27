@@ -1,94 +1,58 @@
 {% extends "base.html" %}
 {% block title %}Topics · script'd{% endblock %}
-
 {% block content %}
-<header class="page-header">
-  <div>
-    <p class="eyebrow">Course content</p>
-    <h1>Topics covered</h1>
-    <p class="helper">Organise your course content by teaching week.</p>
+<h1>Topics covered</h1>
+<p class="lead">List what is taught in each week of this unit.</p>
+
+<aside class="sticky-note" aria-labelledby="topic-help">
+  <h2 id="topic-help">Before you start</h2>
+  <ul>
+    <li>Add the topics taught in this unit, one at a time.</li>
+    <li>Every question is tagged to one topic, so add a topic before you write questions.</li>
+    <li>A topic that questions use cannot be deleted.</li>
+  </ul>
+</aside>
+
+<section class="form-card" aria-labelledby="topic-form-title">
+  <h2 id="topic-form-title">{{ 'Edit topic' if editing else 'Add a topic' }}</h2>
+  <form method="post" novalidate
+        action="{{ url_for('lecturer.edit_topic', topic_id=editing.id) if editing else url_for('lecturer.add_topic') }}">
+    {{ csrf_field() }}
+    <div class="field">
+      <label for="week">Week</label>
+      <select class="blank short" id="week" name="week" required {% if errors.week %}aria-invalid="true" aria-describedby="week-error"{% endif %}>
+        <option value="">Choose a week</option>
+        {% for w in weeks %}<option value="{{ w }}"{% if values.week == w|string %} selected{% endif %}>{{ w }}</option>{% endfor %}
+      </select>
+      {% if errors.week %}<p class="note-red small" id="week-error" role="alert">{{ errors.week }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="title">Topic title</label>
+      <input class="blank" id="title" name="title" value="{{ values.title }}" maxlength="{{ title_max + 50 }}" required
+             {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
+      {% if errors.title %}<p class="note-red small" id="title-error" role="alert">{{ errors.title }}</p>{% endif %}
+    </div>
+    <button type="submit" class="stamp">{{ 'Save topic' if editing else 'Add topic' }}</button>
+    {% if editing %}<a class="stamp secondary" href="{{ url_for('lecturer.topics') }}">Cancel</a>{% endif %}
+  </form>
+</section>
+
+<section class="list-card" aria-labelledby="topic-list-title">
+  <h2 id="topic-list-title">Topics in this unit</h2>
+  {% for week, topics in by_week.items() %}
+  <h3>Week {{ week }}</h3>
+  {% for t in topics %}
+  <div class="topic toolbar"><span class="hand">{{ t.title }}</span>
+    {% if usage.get(t.id) %}<span class="small">(used by {{ usage[t.id] }} question{{ 's' if usage[t.id] != 1 }})</span>{% endif %}
+    <span class="actions"><a class="link small" href="{{ url_for('lecturer.topics', edit=t.id) }}">edit</a>
+    <form class="inline" method="post" action="{{ url_for('lecturer.delete_topic', topic_id=t.id) }}"
+          onsubmit="return confirm('Delete this topic? This cannot be undone.')">
+      {{ csrf_field() }}<button type="submit" class="link small red">delete</button>
+    </form></span>
   </div>
-</header>
-
-<div class="topic-layout">
-  <section class="panel" aria-label="Topics by week">
-    <h2>Course topics</h2>
-
-    {% for week, topics in by_week.items() %}
-      <div class="week-group">
-        <h3>Week {{ week }}</h3>
-
-        {% for t in topics %}
-        <article class="topic-row">
-          <div>
-            <b>{{ t.title }}</b>
-            {% if usage.get(t.id) %}
-              <p class="small">
-                Used by {{ usage[t.id] }} question{{ 's' if usage[t.id] != 1 }}
-              </p>
-            {% endif %}
-          </div>
-
-          <div class="topic-actions">
-            <a class="link small" href="{{ url_for('lecturer.topics', edit=t.id) }}">Edit</a>
-
-            <form class="inline" method="post"
-                  action="{{ url_for('lecturer.delete_topic', topic_id=t.id) }}"
-                  onsubmit="return confirm('Delete this topic? This cannot be undone.')">
-              {{ csrf_field() }}
-              <button type="submit" class="link small red">Delete</button>
-            </form>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="pencil">No topics yet. Add the first one.</p>
-    {% endfor %}
-  </section>
-
-  <section class="panel" aria-label="{{ 'Edit topic' if editing else 'Add a topic' }}">
-    <h2>{{ 'Edit topic' if editing else 'Add a topic' }}</h2>
-
-    <form method="post" novalidate
-          action="{{ url_for('lecturer.edit_topic', topic_id=editing.id) if editing else url_for('lecturer.add_topic') }}">
-      {{ csrf_field() }}
-
-      <div class="field">
-        <label for="week">Week</label>
-        <select class="blank" id="week" name="week"
-                {% if errors.week %}aria-invalid="true" aria-describedby="week-error"{% endif %}>
-          <option value="">Choose a week</option>
-          {% for w in weeks %}
-            <option value="{{ w }}"{% if values.week == w|string %} selected{% endif %}>{{ w }}</option>
-          {% endfor %}
-        </select>
-      </div>
-
-      {% if errors.week %}
-        <p class="note-red small" id="week-error" role="alert">{{ errors.week }}</p>
-      {% endif %}
-
-      <div class="field">
-        <label for="title">Topic</label>
-        <input class="blank" id="title" name="title" value="{{ values.title }}"
-               maxlength="{{ title_max + 50 }}"
-               {% if errors.title %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
-      </div>
-
-      {% if errors.title %}
-        <p class="note-red small" id="title-error" role="alert">{{ errors.title }}</p>
-      {% endif %}
-
-      <div class="toolbar">
-        <button type="submit" class="stamp">{{ 'Save topic' if editing else 'Add topic' }}</button>
-        {% if editing %}
-          <a class="link" href="{{ url_for('lecturer.topics') }}">Cancel</a>
-        {% endif %}
-      </div>
-    </form>
-
-    <p class="sticky-note small">A topic used by questions cannot be deleted.</p>
-  </section>
-</div>
+  {% endfor %}
+  {% else %}
+  <p class="pencil">No topics yet. Add the first one above.</p>
+  {% endfor %}
+</section>
 {% endblock %}
