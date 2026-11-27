@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ unit.code }} · script'd{% endblock %}
+{% block title %}Student · {{ unit.code }} · script'd{% endblock %}
 {% block crumbs %}
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
   <li><a href="{{ url_for('main.unit_landing') }}">Your course units</a></li>
@@ -35,9 +35,10 @@
   {% for a, status in rows %}
     <li>
       <h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a>
-        <span class="badge">{{ status }}</span>
+        <span class="badge"><b>{{ status }}</b></span>
       </h2>
       <p class="meta"><span>{{ a.type|capitalize }}</span><span>{{ a.questions|length }} question{{ 's' if a.questions|length != 1 }}</span><span>{{ a.total_marks }} marks</span></p>
+      <p class="meta">Set by {{ a.author.display_name }}</p>
       <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p>
       {% if a.id in mine %}
         {% if a.results_released %}
