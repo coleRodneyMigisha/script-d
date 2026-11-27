@@ -1,6 +1,6 @@
 # Lessons learned: script'd
 
-**Status:** Updated 27 Nov 2026 with the replacement UAT sheets. Formal acceptance and handover remain separate, outstanding decisions; this document does not imply sponsor sign-off.
+**Status:** Updated 27 Nov 2026 with the replacement UAT sheets and the project manager's confirmation that the lecturer gave verbal deliverable acceptance during the UAT. The verbal decision is not represented as a signed or written acceptance. Handover evidence remains separate.
 
 ## Schedule planning, delays and recovery
 
