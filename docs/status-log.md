@@ -25,7 +25,7 @@ with the status date set to the relevant date. Cash is the UGX spent that day, r
 
 **27 Nov interim EVM snapshot (13:49 EAT):** PV 105.5 h; EV 91.8 h; AC 56.7 h; SV −13.8 h; SPI 0.87; CV 35.0 h; CPI 1.62; EAC 65.2 h; ETC 8.5 h; VAC 40.3 h; 87% complete; 4 tasks late. Overall signal: AMBER. This interim reading is retained for history and is superseded by the saved close-of-day result below.
 
-**27 Nov close-of-day EVM (saved Progress sheet):** PV 105.5 h; EV 98.0 h; AC 67.7453 h; SV −7.5 h; SPI 0.93; CV 30.2547 h; CPI 1.45; EAC 72.93 h; ETC 5.18 h; VAC 32.57 h; 93% complete; 1 task late. Overall signal: GREEN. The 27 Nov effort shown in the status row (13.0453 h) is derived from closing AC 67.7453 h less 26 Nov cumulative AC 54.7 h. Cash today is UGX 600 for additional UAT printing, as recorded in the expenditure statement.
+**27 Nov close-of-day EVM (saved Progress sheet):** PV 105.5 h; EV 98.0 h; AC 67.7453 h; SV −7.5 h; SPI 0.93; CV 30.2547 h; CPI 1.45; EAC 72.93 h; ETC 5.18 h; VAC 32.57 h; 93% complete; 1 task late. Overall signal: GREEN. The 27 Nov effort shown in the status row (13.0453 h) is a derived AC delta: closing AC 67.7453 h less 26 Nov cumulative AC 54.7 h. Confirm that no earlier task actuals were backfilled on 27 Nov before treating this as a directly logged daily-hours figure. Cash today is UGX 600 for additional UAT printing, as recorded in the expenditure statement.
 
 The final status row records T45–T49 as Done in the saved Schedule sheet. T50–T52 remain outstanding. T45 records the acceptance decision and prepared handover record; the actual GitHub repository transfer remains scheduled for T52 and has not yet occurred.
 
