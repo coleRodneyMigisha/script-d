@@ -35,7 +35,10 @@ def test_lecturer_with_two_units_must_choose_before_using_unit_pages(client, see
         r = client.get(url)
         assert r.status_code == 302 and r.headers["Location"] == "/lecturer/", url
     home = client.get("/lecturer/").get_data(as_text=True)
-    assert all(value in home for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
+    assert "Choose or join a course unit" in home
+    assert 'href="/units"' in home
+    assert "CSC2101 · Introduction to Databases" not in home
+    assert "CSC2205 · Web Application Development" not in home
 
 
 def test_lecturer_with_one_unit_is_not_asked(client, seeded):
