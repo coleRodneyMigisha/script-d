@@ -52,7 +52,7 @@ def test_dashboard_keeps_course_cards_and_setup_without_management_forms(client,
 def test_add_unit_succeeds_and_creator_teaches_it(client, seeded, db):
     login(client, *LECTURER_2)
     r = add(client)
-    assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
     u = unit(db, "CSC3100")
     assert u.name == "Operating Systems" and [l.username for l in u.lecturers] == ["lecturer02"]
     home = client.get("/lecturer/").get_data(as_text=True)
