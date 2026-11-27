@@ -10,7 +10,7 @@ DB, WEB = "CSC2101", "CSC2205"
 
 
 def rows(html):
-    return len(re.findall(r'<td class="hand">', html))
+    return len(re.findall(r'<td class="rich">', html))
 
 
 def test_lecturer_with_two_units_must_choose_before_using_unit_pages(client, seeded):
