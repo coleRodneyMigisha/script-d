@@ -79,7 +79,21 @@ def unit_landing():
 
 @lecturer.get("/", endpoint="home")
 def lecturer_home():
-    return render_template("lecturer/home.html", units=g.units, unit=g.unit)
+    published = []
+    pending_release = []
+    if g.unit is not None:
+        published = (db.session.query(Assessment).filter_by(course_unit_id=g.unit.id, status="published")
+                     .order_by(Assessment.deadline, Assessment.id).all())
+        pending_release = [a for a in published if a.submissions and not a.results_released]
+    return render_template(
+        "lecturer/home.html",
+        units=g.units,
+        unit=g.unit,
+        published_count=len(published),
+        student_count=len(g.unit.students) if g.unit else 0,
+        pending_release_count=len(pending_release),
+        pending_release=pending_release,
+    )
 
 @lecturer.get("/units", endpoint="units")
 def units_page():
@@ -306,8 +320,24 @@ def unit_page(unit_id):
             .order_by(Assessment.deadline, Assessment.id).all())
     mine = {s.assessment_id: s.id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
     submitted = set(mine)  # status_of still takes a set of assessment ids
-    return render_template("student/unit.html", unit=unit, mine=mine,
-                           rows=[(a, status_of(a, submitted, now)) for a in rows])
+    assessment_rows = [(a, status_of(a, submitted, now)) for a in rows]
+    awaiting_release_count = sum(1 for a, _ in assessment_rows
+                                 if a.id in mine and not a.results_released)
+    released_count = sum(1 for a, _ in assessment_rows
+                         if a.id in mine and a.results_released)
+    upcoming_count = sum(1 for a, state in assessment_rows if state == "not yet open")
+    open_count = sum(1 for a, state in assessment_rows if state == "not started")
+    return render_template(
+        "student/unit.html",
+        unit=unit,
+        mine=mine,
+        rows=assessment_rows,
+        published_count=len(rows),
+        upcoming_count=upcoming_count,
+        open_count=open_count,
+        awaiting_release_count=awaiting_release_count,
+        released_count=released_count,
+    )
 
 
 @student.get("/assessments/<int:assessment_id>")
