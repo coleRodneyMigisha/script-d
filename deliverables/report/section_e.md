@@ -18,7 +18,8 @@ The two progress updates were sent to the lecturer on their planned dates. Updat
 | 23 Nov close (update #2) | 79.0 | 76.5 | 38.0 | 0.97 | 2.02 | Green |
 | 24 Nov morning (update #2) | 86.5 | 76.5 | 38.0 | 0.88 | 2.02 | Amber |
 | 26 Nov close | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | At trigger boundary |
-| 27 Nov, 13:49 EAT (interim) | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |\n| 27 Nov close (final) | 105.5 | 98.0 | 67.7453 | 0.93 | 1.45 | Green |
+| 27 Nov, 13:49 EAT (interim) | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |
+| 27 Nov close (final) | 105.5 | 98.0 | 67.7453 | 0.93 | 1.45 | Green |
 
 The 18 November position showed that the recovery plan was still needed: SPI was 0.79. By 23 November close, SPI had recovered to 0.97. The 24 November morning figure of 0.88 was a partial-day position, before that day's planned tasks were complete. The 26 November close reached exactly 0.90. The 27 November 13:49 EAT snapshot fell to 0.87, below the same-day action threshold, but was superseded by the saved close-of-day Progress sheet. At 27 November close, EV was 98.0 h, AC was 67.7453 h, SPI was 0.93 and CPI was 1.45. The workbook signalled GREEN, with one task late. The earlier 13:49 figures remain an interim snapshot and are not used as the final position. The closing AC is 13.0453 h higher than the 26 November cumulative AC of 54.7 h. This is the change in cumulative actual effort between the two saved snapshots; it is not independently verified as a daily time entry.
 
