@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ unit.code if unit else "Lecturer dashboard" }} · script'd{% endblock %}
+{% block title %}Lecturer{% if unit %} · {{ unit.code }}{% endif %} · script'd{% endblock %}
 
 {% block content %}
 {% if unit %}
@@ -58,9 +58,12 @@
   <div>
     <p class="eyebrow">Lecturer workspace</p>
     <h1>Welcome, {{ current_user.display_name }}</h1>
-    <p class="lead">Choose or join a course unit to open its workspace.</p>
+    <p class="lead">Choose a course unit to open its workspace, or browse units you can join.</p>
   </div>
 </header>
-<p><a class="stamp" href="{{ url_for('lecturer.units') }}">Manage course units</a></p>
+<div class="toolbar">
+  <a class="stamp" href="{{ url_for('main.unit_landing') }}">Choose or join a course unit</a>
+  <a class="stamp secondary" href="{{ url_for('lecturer.units') }}">Manage course units</a>
+</div>
 {% endif %}
 {% endblock %}
