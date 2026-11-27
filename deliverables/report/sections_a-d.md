@@ -204,10 +204,11 @@ Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9
 | Progress updates #1 and #2 | Lecturer | Actual versus baseline schedule and budget, risks, issues | 19 Nov (sent 14:40); 24 Nov | Email (template in PLAN.md section 11.3) |
 | Change requests and decisions | Lecturer | Decide each real change | When raised; decision by 21 Nov | Email; recorded in the change log |
 | UAT invitation | Testers, lecturer | Book a slot; share the script | By 21 Nov | Message or email |
-| UAT, acceptance and handover | Lecturer | Accept the deliverables | 25 Nov | Meeting or screen-share; signed form or written confirmation |
+| UAT and acceptance | Lecturer | Evaluate UAT and decide whether to accept the deliverables | 25 Nov planned; verbal acceptance recorded 27 Nov | UAT session; verbal decision recorded with its evidence limitation |
 | Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of a trigger | Email or in person |
 | Daily status | Self | Control | Daily | Status log and workbook |
-| Final submission | Examiner | Submit | 27 Nov | Exam submission channel |
+| Repository handover | Lecturer | Receive GitHub repository access/ownership | At final submission (T52) | Actual transfer method and acknowledgement to be recorded | Student |
+| Final submission | Examiner | Submit report, editable workbooks and evidence | Planned 27 Nov; official deadline 2 Dec | Exam submission channel |
 
 Every message sent or received is saved in that day's evidence folder, with names, numbers and addresses redacted (R10).
 
@@ -232,4 +233,4 @@ Testing combined pytest unit tests for each marking rule, Flask test-client inte
 
 ---
 
-**Appendices referenced:** A charter (signed copy and approval evidence); B WBS dictionary; C schedule and Gantt; D network diagram and CPM table; E budget workbook; F full risk register and risk-review log.
+**Appendices referenced:** A charter and lecturer approval evidence (including the PM-prepared copy and the lecturer's approval messages); B WBS dictionary; C schedule and Gantt; D network diagram and CPM table; E budget workbook; F full risk register and risk-review log.
