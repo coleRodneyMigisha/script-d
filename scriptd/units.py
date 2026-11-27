@@ -67,7 +67,7 @@ def render_units(status=200, **forms):
 def unit_landing():
     """First page after sign-in: choose a course unit before entering the workspace."""
     units = taught_units() if current_user.role == "lecturer" else enrolled_units()
-    return render_template("unit_landing.html", landing_units=units)
+    return render_template("unit_landing.html", landing_units=units, hide_sidebar=True)
 
 
 @lecturer.get("/", endpoint="home")
