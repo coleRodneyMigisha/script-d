@@ -92,3 +92,20 @@ def test_rich_text_allows_only_bold_and_italic():
     assert str(rich("a **b** and *c*")) == "a <strong>b</strong> and <em>c</em>"
     assert "<script>" not in str(rich("<script>alert(1)</script> **x**"))
     assert "&lt;script&gt;" in str(rich("<script>"))
+
+
+# ---- CR-UI-06 schedule
+def test_equal_and_reversed_times_are_refused_with_the_new_message(client, seeded, db):
+    from .test_assessments import DEADLINE, OPENS, send, topic_id
+    c = as_lecturer(client)
+    before = db.session.query(Assessment).count()
+    for opens, closes in ((OPENS, OPENS), (DEADLINE, OPENS)):
+        r = send(c, opens=opens, deadline=closes, topics=[topic_id(db, 3)], action="save")
+        assert r.status_code == 400 and "Closing time must be later than opening time." in r.get_data(as_text=True)
+    assert db.session.query(Assessment).count() == before
+
+
+def test_builder_uses_plain_date_labels_and_says_publishing_is_not_release(client, seeded):
+    html = as_lecturer(client).get("/lecturer/assessments/new").get_data(as_text=True)
+    assert ">Opens on<" in html and ">Closes on<" in html and "East Africa Time" in html
+    assert "does <b>not</b> release results" in html
