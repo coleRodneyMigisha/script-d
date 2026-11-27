@@ -49,7 +49,7 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 
 Out of scope: essay or AI marking, AI question generation, paper assessments (unless approved as a real change), OCR, LMS or single sign-on integration, plagiarism checks, notifications, production hosting and real student data. Three approved changes later widened the product scope: course units (CR-03), unit management by lecturers (CR-04) and self-registration against a list of registration numbers (CR-05). Section 6 reports them.
 
-**Success criteria.** (1) The lecturer approves the charter (M0) and signs acceptance (M7). (2) All Must features pass UAT, with no open critical or high defects. (3) Marking agrees 100% with hand-marking on objective items and is deterministic. (4) Delivery by Fri 27 Nov. (5) Cash within UGX 6,900 and effort within 107 h (+10% of the v1.0 BAC). (6) Both progress updates sent on time, and every change handled through the change process.
+**Success criteria.** (1) The lecturer approves the charter (M0) and accepts the deliverables at M7; acceptance may be verbal when accurately recorded with its date and evidence limitation. (2) All Must features are intended to pass UAT, with no open critical or high defects; the replacement sheets do not provide complete marked outcomes, so this criterion cannot be reported as fully demonstrated. (3) Marking agrees 100% with hand-marking on objective items and is deterministic. (4) Planned project finish Fri 27 Nov, with final submission no later than the lecturer's Wed 2 Dec deadline. (5) Cash within UGX 6,900 and effort within 107 h (+10% of the v1.0 BAC). (6) Both progress updates sent on time, and every change handled through the change process.
 
 **Sponsor and approving stakeholder.** The course lecturer. I am the accountable project manager.
 
@@ -89,7 +89,7 @@ The lecturer engaged mostly remotely, by WhatsApp and email. His replies have be
 | Progress updates | R/A | I | - | - |
 | Change decisions | R (analyses) | A (decides) | C if major | - |
 | UAT | R/A | C | - | C |
-| Acceptance and handover | R | A (signs) | I | - |
+| Acceptance and handover | R | A (acceptance decision; verbal acceptance recorded) | I | - |
 | Report and submission | R/A | I | - | - |
 
 R = responsible, A = accountable, C = consulted, I = informed.
@@ -137,8 +137,8 @@ The schedule is a linked activity list of 52 tasks plus 28 recurring control tas
 | M4 | Progress update #1 sent | Thu 19 Nov | Thu 19 Nov, 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Sat 21 Nov (D-19; baseline v1.1) |
 | M6 | Progress update #2 sent | Tue 24 Nov | forecast Tue 24 Nov |
-| M7 | UAT passed; deliverables accepted | Wed 25 Nov | forecast Wed 25 Nov |
-| M8 | Project closed and submitted | Fri 27 Nov | forecast Fri 27 Nov |
+| M7 | UAT and deliverable acceptance | Wed 25 Nov | Actual Fri 27 Nov: lecturer verbally accepted deliverables (project manager's confirmation); scenario outcomes remain incomplete; repository handover is scheduled for submission |
+| M8 | Project closed and submitted | Fri 27 Nov | Pending submission; planned 27 Nov, official deadline Wed 2 Dec 2026 |
 
 **Critical path.** I marked the critical path by judgement when I built the baseline. On 16 Nov I generated an activity-on-node network with forward and backward passes (`docs/network/`, CR-02, Appendix D). It confirmed a 53-hour critical path:
 
