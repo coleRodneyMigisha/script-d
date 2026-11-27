@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Assemble and export the script'd SYE3104 final project report.
+# Assemble the report, move all main-body tables/figures to appendices,
+# and export editable DOCX plus a compact LuaLaTeX PDF.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -9,6 +10,11 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 {
   cat <<'COVER'
+\begin{center}
+\includegraphics[width=0.32\textwidth]{brand/header-logo.png}
+\end{center}
+\thispagestyle{empty}
+
 ## Software Project Management Report
 
 **Course:** SYE3104 Software Project Management  
@@ -81,12 +87,12 @@ The following editable and supporting records accompany the report in the submis
 
 | Appendix | Supporting material | Repository location |
 |---|---|---|
-| A | Charter and lecturer approval evidence | `docs/charter-for-approval.pdf`; `evidence/2026-11-13/`; `evidence/2026-11-16/` |
-| B | WBS and WBS dictionary | `PLAN.md`, section 3 |
-| C | Linked schedule, Gantt and Progress/EVM | `deliverables/script-d_Schedule.xlsx` |
-| D | Activity-on-node network diagram and CPM table | `docs/network/` |
-| E | Itemised budget and reserve log | `deliverables/script-d_Budget.xlsx` |
-| F | Risk register and risk-review records | `PLAN.md`, section 7; dated risk-review evidence |
+| A | Charter and lecturer approval evidence | docs/charter-for-approval.pdf; evidence/2026-11-13/; evidence/2026-11-16/ |
+| B | WBS and WBS dictionary | PLAN.md, section 3 |
+| C | Linked schedule, Gantt and Progress/EVM | deliverables/script-d_Schedule.xlsx |
+| D | Activity-on-node network diagram and CPM table | docs/network/ |
+| E | Itemised budget and reserve log | deliverables/script-d_Budget.xlsx |
+| F | Risk register and risk-review records | PLAN.md, section 7 |
 
 **Additional project records**
 
@@ -102,8 +108,17 @@ Original unredacted email exports containing personal contact details are not in
 APPENDICES
 } > "$REPORT_DIR/final-report.md"
 
-python3 tools/md_tables_for_pdf.py "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-tables.md" 105
-pandoc "$TMP_DIR/final-report-tables.md" \
+# Keep the source report intact and relocate every standalone table and figure
+# from the assessed narrative to the supporting appendices.
+python3 tools/move_report_assets_to_appendix.py \
+  "$REPORT_DIR/final-report.md" "$TMP_DIR/final-report-curated.md"
+
+# Editable DOCX remains available as a full report with its tables and figures
+# in the appendix. Existing Word branding and table styling are retained.
+python3 tools/md_tables_for_pdf.py \
+  "$TMP_DIR/final-report-curated.md" "$TMP_DIR/final-report-docx.md" 105
+
+pandoc "$TMP_DIR/final-report-docx.md" \
   --standalone --columns=60 \
   --variable fontsize=12pt \
   --resource-path="$REPORT_DIR:." \
@@ -114,35 +129,63 @@ python3 brand/brand_docx.py \
   "$TMP_DIR/script-d-final-report-branded.docx" \
   "Final project report"
 
-soffice --headless --convert-to pdf --outdir "$TMP_DIR" \
-  "$TMP_DIR/script-d-final-report-branded.docx" >/dev/null
+# PDF is typeset independently with LuaLaTeX so page geometry and table/image
+# sizing are predictable. This does not require a separate XeLaTeX install.
+pandoc "$TMP_DIR/final-report-curated.md" \
+  --from=markdown+link_attributes+header_attributes \
+  --standalone --columns=60 \
+  --pdf-engine=lualatex \
+  --include-in-header=tools/report-lualatex-header.tex \
+  --variable fontsize=11pt \
+  --variable papersize=a4 \
+  --resource-path="$REPORT_DIR:." \
+  -o "$TMP_DIR/script-d-final-report.pdf"
 
 cp "$TMP_DIR/script-d-final-report-branded.docx" \
   "$REPORT_DIR/script-d-final-report.docx"
-cp "$TMP_DIR/script-d-final-report-branded.pdf" \
+cp "$TMP_DIR/script-d-final-report.pdf" \
   "$REPORT_DIR/script-d-final-report.pdf"
 
 PDF="$REPORT_DIR/script-d-final-report.pdf"
 TOTAL_PAGES=$(pdfinfo "$PDF" | awk '/^Pages:/{print $2}')
 pdftotext -layout "$PDF" "$TMP_DIR/final-report.txt"
+
 python3 - "$TMP_DIR/final-report.txt" "$TOTAL_PAGES" "$PDF" <<'PY'
 from pathlib import Path
 import sys
 
 text_path, total_text, pdf_path = sys.argv[1:]
-pages = [page for page in Path(text_path).read_text(encoding="utf-8").split("\f") if page.strip()]
-appendix_pages = [
-    index + 1
-    for index, page in enumerate(pages)
-    if "Appendices and supporting evidence" in page
+pages = [
+    page for page in Path(text_path).read_text(encoding="utf-8").split("\f")
+    if page.strip()
 ]
+appendix_page = next(
+    (
+        index
+        for index, page in enumerate(pages)
+        if "The following editable and supporting records accompany the report" in page
+    ),
+    None,
+)
 total_pages = int(total_text)
-if appendix_pages:
-    main_pages = appendix_pages[-1] - 1
-else:
-    main_pages = total_pages
-print(f"{pdf_path}: {main_pages} main-report pages; {total_pages} pages including appendices")
+if appendix_page is None:
+    print("ERROR: could not locate the appendix start in extracted PDF text.", file=sys.stderr)
+    raise SystemExit(1)
+
+main_pages = appendix_page
+print(
+    f"{pdf_path}: {main_pages} main-report pages; "
+    f"{total_pages} pages including appendices"
+)
 if not 10 <= main_pages <= 15:
-    print("CHECK: the main report target is 10–15 pages, excluding appendices.", file=sys.stderr)
+    print(
+        "ERROR: main report must be 10–15 pages excluding appendices. "
+        "Review narrative length or layout; no content was automatically deleted.",
+        file=sys.stderr,
+    )
     raise SystemExit(1)
 PY
+
+echo "Built:"
+ls -lh "$REPORT_DIR/script-d-final-report.pdf" \
+       "$REPORT_DIR/script-d-final-report.docx"
