@@ -14,7 +14,7 @@ from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
 from .questions import parse_decimal
 from .results import percentage
 from .scoping import parse_uint
-from .views import lecturer, student
+from .views import lecturer, main, student
 from .marking import mark_answer
 
 SESSION_KEY = "unit_id"
@@ -61,6 +61,13 @@ def joinable_units() -> list[CourseUnit]:
 def render_units(status=200, **forms):
     return render_template("lecturer/units.html", units=g.units, unit=g.unit,
                            joinable=joinable_units(), **forms), status
+
+
+@main.get("/units", endpoint="unit_landing")
+def unit_landing():
+    """First page after sign-in: choose a course unit before entering the workspace."""
+    units = taught_units() if current_user.role == "lecturer" else enrolled_units()
+    return render_template("unit_landing.html", landing_units=units)
 
 
 @lecturer.get("/", endpoint="home")
