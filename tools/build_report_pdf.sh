@@ -156,7 +156,8 @@ import sys
 
 text_path, total_text, pdf_path = sys.argv[1:]
 pages = [
-    page for page in Path(text_path).read_text(encoding="utf-8").split("\f")
+    " ".join(page.split())
+    for page in Path(text_path).read_text(encoding="utf-8").split("\f")
     if page.strip()
 ]
 appendix_page = next(
