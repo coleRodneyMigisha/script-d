@@ -118,13 +118,13 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 - **12 Nov:** folder exists but contains only `.gitkeep`; no substantive evidence is tracked.
 - **13–14 Nov:** approval and baseline records are present.
 - **15 Nov and 22 Nov:** Sundays; no project work was scheduled, so no dated evidence folders are expected.
-- **17 Nov:** working-day folder is absent from the repository. The status log records work on this date, but no dated evidence is currently indexed.
-- **26 Nov:** working-day folder is absent. The status log records that substantial evidence was not captured for this day's work; the schedule workbook is the source for hours and EVM figures. No retrospective evidence has been created.
+- **17 Nov:** working-day folder is absent. Little or no substantial contemporaneous evidence was retained for this date. The status log remains the record of reported work; no supporting evidence is claimed.
+- **26 Nov:** working-day folder is absent. No substantial contemporaneous evidence was captured for this date. The schedule workbook is the source for hours and EVM figures; the status log records the evidence limitation. No retrospective evidence has been created.
 - **27 Nov:** replacement UAT sheets and a blank results-summary template are present. They are preparation materials, not completed feedback or acceptance evidence.
 
 ## 3. Items requiring attention before archive closure
 
-1. Review the missing 17 Nov evidence folder against any original files that may still exist locally. Add only genuine contemporaneous records, preserving their real dates and provenance. If none exist, retain this gap as a limitation.
+1. Record the 17 Nov evidence gap as a genuine limitation. No further evidence search or reconstruction is required; do not create retrospective records.
 2. Keep the 26 Nov evidence gap explicit. Do not create backdated records or imply that evidence exists.
 3. Screen the PDFs and screenshots for personal data before final submission. The Git tree inventory cannot establish that image or document contents are free of names, IDs, phone numbers, email addresses or faces.
 4. Review the 23–25 Nov screenshot filenames whose embedded timestamps fall on the following calendar date. Retain the original paths unless there is a documented reason to change them; explain the date discrepancy in the report if relevant.
@@ -133,5 +133,5 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 
 ## 4. T48 completion status
 
-**Draft index created; T48 remains open.** The tracked-file inventory is recorded, but the privacy/content screen and the missing-date reconciliation have not been completed. T48 must not be marked done until those checks are performed and the final evidence set is confirmed.
+**Draft index created; T48 remains open.** The tracked-file inventory and known evidence gaps are recorded. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The privacy/content screen and the screenshot-date review remain outstanding. T48 must not be marked done until those checks are performed and the final evidence set is confirmed.
 
