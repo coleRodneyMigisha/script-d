@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Choose a course unit · script'd{% endblock %}
+{% block content %}
+<section class="unit-landing" aria-labelledby="landing-title">
+  <header class="unit-landing-header">
+    <h1 id="landing-title">script'd</h1>
+    <p>{% if current_user.role == "lecturer" %}Choose a course unit to open your teaching workspace.{% else %}Choose a course unit to continue to your learning space.{% endif %}</p>
+  </header>
+
+  <div class="unit-landing-grid">
+    {% for u in landing_units %}
+      {% if current_user.role == "lecturer" %}
+      <form method="post" action="{{ url_for('lecturer.choose_unit') }}" class="landing-unit-form">
+        {{ csrf_field() }}
+        <input type="hidden" name="unit_id" value="{{ u.id }}">
+        <button type="submit" class="landing-unit">
+          <span class="landing-unit-code">{{ u.code }}</span>
+          <span class="landing-unit-name">{{ u.name }}</span>
+          <span class="landing-unit-action">Open workspace <span aria-hidden="true">→</span></span>
+        </button>
+      </form>
+      {% else %}
+      <a class="landing-unit" href="{{ url_for('student.unit_page', unit_id=u.id) }}">
+        <span class="landing-unit-code">{{ u.code }}</span>
+        <span class="landing-unit-name">{{ u.name }}</span>
+        <span class="landing-unit-action">Open course unit <span aria-hidden="true">→</span></span>
+      </a>
+      {% endif %}
+    {% else %}
+      <p class="landing-empty">{% if current_user.role == "lecturer" %}You are not teaching any course units yet. Open Course Units after signing in to add or join one.{% else %}You are not enrolled in any course units yet. Contact your lecturer if you think a unit is missing.{% endif %}</p>
+    {% endfor %}
+  </div>
+
+  <form method="post" action="{{ url_for('auth.logout') }}" class="landing-signout">
+    {{ csrf_field() }}
+    <button type="submit" class="link">Sign out</button>
+  </form>
+</section>
+{% endblock %}
