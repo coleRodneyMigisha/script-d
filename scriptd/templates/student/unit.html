@@ -1,51 +1,23 @@
 {% extends "base.html" %}
 {% block title %}{{ unit.code }} · script'd{% endblock %}
-
+{% block crumbs %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="{{ url_for('student.home') }}">Your course units</a></li>
+  <li aria-current="page">{{ unit.code }}</li>
+</ol></nav>
+{% endblock %}
 {% block content %}
-<header class="page-header">
-  <div>
-    <p class="eyebrow">Course unit</p>
-    <h1>{{ unit.code }}</h1>
-    <p class="helper">{{ unit.name }}</p>
-  </div>
-  <a class="link small" href="{{ url_for('student.home') }}">Back to your course units</a>
-</header>
-
-<section class="panel">
-  <h2>Assessments</h2>
-
-  {% for a, status in rows %}
-  <article class="assessment-row">
-    <div>
-      <h3>
-        <a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a>
-      </h3>
-
-      <p class="meta">
-        <span>{{ a.type }}</span>
-        <span>{{ a.total_marks }} marks</span>
-        <span>Set by {{ a.author.display_name }}</span>
-      </p>
-
-      <p class="small">
-        Opens {{ a.opens_at|eat }} · Deadline {{ a.deadline|eat }}
-      </p>
-    </div>
-
-    <div class="assessment-row-side">
-      <span class="badge">{{ status }}</span>
-
-      {% if a.id in mine %}
-        <a class="link small" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">
-          View my result
-        </a>
-      {% endif %}
-    </div>
-  </article>
-  {% else %}
-    <p class="pencil">No tests or assignments have been published for this unit yet.</p>
-  {% endfor %}
-</section>
-
+<h1>{{ unit.code }} · {{ unit.name }}</h1>
+<p class="lead">Open an assessment to answer it. You can submit each one once.</p>
+<ul class="cards">
+{% for a, status in rows %}
+  <li><h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="badge"><b>{{ status }}</b></span></h2>
+    <p class="meta"><span>{{ a.type|capitalize }}</span><span>{{ a.questions|length }} question{{ 's' if a.questions|length != 1 }}</span><span>{{ a.total_marks }} marks</span><span>Set by {{ a.author.display_name }}</span></p>
+    <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p>
+    {% if a.id in mine %}<p><a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">View my result</a></p>{% endif %}</li>
+{% else %}
+  <li class="pencil">No tests or assignments have been published for this unit yet.</li>
+{% endfor %}
+</ul>
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}
