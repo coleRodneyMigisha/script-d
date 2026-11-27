@@ -156,9 +156,65 @@ cover = r"""
 Path(sys.argv[2]).write_text(cover + "\n" + marker + body, encoding="utf-8")
 PY
 
+# Size PDF table columns by their content instead of the equal widths implied
+# by the "|---|---|---|" separator rows in the markdown. Short columns (ID, P,
+# I, Score, Level, Owner) stay narrow; text columns (Risk, Response) get the
+# space. Applies to the PDF build only; the DOCX build is untouched.
+cat > "$TMP_DIR/table-widths.lua" <<'LUA'
+local function len(s) return utf8.len(s) or #s end
+
+function Table(tbl)
+  local ncols = #tbl.colspecs
+
+  -- Only touch tables pandoc has already given explicit (equal) widths.
+  -- Tables with zero widths are auto-sized by LaTeX and are left alone.
+  local fixed = false
+  for _, spec in ipairs(tbl.colspecs) do
+    if type(spec[2]) == "number" and spec[2] > 0 then fixed = true end
+  end
+  if not fixed then return nil end
+
+  local total, longest, rows_seen = {}, {}, 0
+  for i = 1, ncols do total[i] = 0; longest[i] = 0 end
+
+  local function scan(rows)
+    for _, row in ipairs(rows) do
+      rows_seen = rows_seen + 1
+      for i, cell in ipairs(row.cells) do
+        if i <= ncols then
+          local text = pandoc.utils.stringify(cell.contents)
+          total[i] = total[i] + len(text)
+          for word in text:gmatch("%S+") do
+            if len(word) > longest[i] then longest[i] = len(word) end
+          end
+        end
+      end
+    end
+  end
+
+  scan(tbl.head.rows)
+  for _, body in ipairs(tbl.bodies) do scan(body.body) end
+  scan(tbl.foot.rows)
+  if rows_seen == 0 then return nil end
+
+  local weights, sum = {}, 0
+  for i = 1, ncols do
+    local avg = math.min(total[i] / rows_seen, 40)  -- cap very long text columns
+    local w = math.max(avg, longest[i] + 2, 4)      -- never narrower than longest word
+    weights[i] = w
+    sum = sum + w
+  end
+  for i = 1, ncols do
+    tbl.colspecs[i] = { tbl.colspecs[i][1], weights[i] / sum }
+  end
+  return tbl
+end
+LUA
+
 pandoc "$TMP_DIR/final-report-pdf.md" \
   --from=markdown+raw_tex+link_attributes+header_attributes \
   --standalone --columns=60 \
+  --lua-filter="$TMP_DIR/table-widths.lua" \
   --pdf-engine=lualatex \
   --include-in-header=tools/report-lualatex-header.tex \
   --variable fontsize=10.5pt \
