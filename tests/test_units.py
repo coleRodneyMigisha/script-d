@@ -159,9 +159,9 @@ def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(clie
     html = client.get(f"/student/units/{unit.id}").get_data(as_text=True)
     assert "Week 3 quiz: SQL basics" in html and "Assignment 1: ER design" in html
     assert "Mid-semester exam" not in html  # a draft is hidden (US-05 AC4)
-    quiz = html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
+    quiz = html.split("Week 3 quiz: SQL basics")[1].split("</li>", 1)[0]
     assert "Set by Demo Lecturer" in quiz
-    assignment = html.split("Assignment 1: ER design")[1].split("</p>")[0]
+    assignment = html.split("Assignment 1: ER design")[1].split("</li>", 1)[0]
     assert "Set by Second Lecturer" in assignment and '<span class="badge"><b>not started</b></span>' in html.split("Assignment 1: ER design")[1]
 
 
