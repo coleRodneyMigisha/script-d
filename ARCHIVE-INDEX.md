@@ -2,7 +2,7 @@
 
 **Review date:** 27 November 2026  
 **Repository:** `coleRodneyMigisha/script-d`  
-**Branch reviewed:** `redesign/review-requests`  
+**Branch reviewed:** `build`  
 **Scope:** tracked files under `evidence/`, plus the evidence-folder conventions.  
 **Inventory basis:** Git tree at the review date. Descriptions below are based on tracked paths and filenames; this index does not claim that every PDF, image or spreadsheet has been opened and content-screened.
 
@@ -108,7 +108,7 @@
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.md` | Replacement Tester A UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.pdf` | Replacement Tester A UAT sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.md` | Replacement Tester B UAT sheet source |
-| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.pdf` | Replacement Tester B UAT sheet |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.pdf` | Replacement Tester B UAT sheet |\n| 27 Nov | `evidence/2026-11-27/lecturer_v2.pdf` | Revised lecturer UAT sheet PDF |\n| 27 Nov | `evidence/2026-11-27/student_01_v2.pdf` | Revised student Tester A UAT sheet PDF |\n| 27 Nov | `evidence/2026-11-27/student_02_v2.pdf` | Revised student Tester B UAT sheet PDF |
 
 ## 2. Folder and evidence coverage check
 
@@ -120,7 +120,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 - **15 Nov and 22 Nov:** Sundays; no project work was scheduled, so no dated evidence folders are expected.
 - **17 Nov:** working-day folder is absent. Little or no substantial contemporaneous evidence was retained for this date. The status log remains the record of reported work; no supporting evidence is claimed.
 - **26 Nov:** working-day folder is absent. No substantial contemporaneous evidence was captured for this date. The schedule workbook is the source for hours and EVM figures; the status log records the evidence limitation. No retrospective evidence has been created.
-- **27 Nov:** replacement UAT sheets and a blank results-summary template are present. They are preparation materials, not completed feedback or acceptance evidence.
+- **27 Nov:** the original replacement UAT sheets, a revised v2 PDF set for the lecturer and both student testers, and a results-summary template are tracked. The markdown summary still has blank result fields; reconcile it against the revised PDFs before stating UAT counts or acceptance outcomes.
 
 ## 3. Items requiring attention before archive closure
 
@@ -128,7 +128,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 2. Keep the 26 Nov evidence gap explicit. Do not create backdated records or imply that evidence exists.
 3. Privacy/content review completed on 27 Nov. The tracked PDFs flagged by the initial text scan were inspected and confirmed not to contain real personal information or live credentials; the demo accounts and passwords are dummy test credentials. The screenshot collection was visually reviewed using a contact sheet. Sender profile photos remain visible in email screenshots by deliberate decision for correspondence context; this exception is documented in `evidence/README.md`. Original email exports remain outside Git and are covered by ignore rules.
 4. The 23–25 Nov screenshot timestamps have been explained: the screenshots were captured after the relevant workday but relate to the earlier day's work. Their original paths are retained; this is a documented timing explanation, not an unresolved filing error.
-5. Complete the 27 Nov UAT sheets and summary only after the participants return feedback and regression evidence is captured. Do not treat blank replacement sheets as UAT results.
+5. Reconcile the revised 27 Nov v2 PDF sheets against `evidence/2026-11-27/2026-11-27_uat_results-summary.md`; complete the summary from the recorded responses and regression evidence. Do not infer results from the blank markdown templates.
 6. Reconcile the evidence README's folder notes with the actual inventory. Its current folder note for 16 Nov does not fully describe the file placement and says the written go-ahead was recorded 17 Nov.
 
 ## 4. T48 completion status
