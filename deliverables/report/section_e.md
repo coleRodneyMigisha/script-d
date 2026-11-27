@@ -10,16 +10,16 @@ No project work was completed on Friday 13 November because of other commitments
 
 The two progress updates were sent to the lecturer on their planned dates. Update #1, sent on 19 November, reported the position at 18 November close. Update #2, sent on 24 November, reported the position at 23 November close and showed the 24 November morning position separately.
 
-| Reporting point | PV (h) | EV (h) | AC (h) | SPI | CPI | Signal |
+| Status date | PV h | EV h | AC h | SPI | CPI | Signal |
 |---|---:|---:|---:|---:|---:|---|
-| 13 Nov close | 15.5 | 4.75 | 3.00 | 0.31 | 1.58 | Recovery required |
-| 14 Nov close | 23.5 | 16.0 | 8.00 | 0.68 | 2.00 | Recovery active |
-| 18 Nov close (update #1) | 47.5 | 37.5 | 18.67 | 0.79 | 2.01 | Red |
-| 23 Nov close (update #2) | 79.0 | 76.5 | 38.0 | 0.97 | 2.02 | Green |
-| 24 Nov morning (update #2) | 86.5 | 76.5 | 38.0 | 0.88 | 2.02 | Amber |
-| 26 Nov close | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | At trigger boundary |
-| 27 Nov, 13:49 EAT (interim) | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |
-| 27 Nov close (final) | 105.5 | 98.0 | 67.7453 | 0.93 | 1.45 | Green |
+| 13 Nov | 15.5 | 4.75 | 3.00 | 0.31 | 1.58 | Recovery |
+| 14 Nov | 23.5 | 16.0 | 8.00 | 0.68 | 2.00 | Recovery |
+| 18 Nov (#1) | 47.5 | 37.5 | 18.67 | 0.79 | 2.01 | Red |
+| 23 Nov (#2) | 79.0 | 76.5 | 38.0 | 0.97 | 2.02 | Green |
+| 24 Nov AM | 86.5 | 76.5 | 38.0 | 0.88 | 2.02 | Amber |
+| 26 Nov | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | Trigger |
+| 27 Nov 13:49 EAT | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |
+| 27 Nov close | 105.5 | 98.0 | 67.7453 | 0.93 | 1.45 | Green |
 
 The 18 November position showed that the recovery plan was still needed: SPI was 0.79. By 23 November close, SPI had recovered to 0.97. The 24 November morning figure of 0.88 was a partial-day position, before that day's planned tasks were complete. The 26 November close reached exactly 0.90. The 27 November 13:49 EAT snapshot fell to 0.87, below the same-day action threshold, but was superseded by the saved close-of-day Progress sheet. At 27 November close, EV was 98.0 h, AC was 67.7453 h, SPI was 0.93 and CPI was 1.45. The workbook signalled GREEN, with one task late. The earlier 13:49 figures remain an interim snapshot and are not used as the final position. The closing AC is 13.0453 h higher than the 26 November cumulative AC of 54.7 h. This is the change in cumulative actual effort between the two saved snapshots; it is not independently verified as a daily time entry.
 
@@ -29,16 +29,16 @@ The 24 November update noted that the estimates were generous, which makes the h
 
 The issue log records the events and their dispositions. The most significant were:
 
-| Issue | Event and response | Outcome |
+| Issue | Summary | Status / outcome |
 |---|---|---|
-| I-01 | Lecturer off campus; charter emailed; WhatsApp go-ahead received 13 Nov. | Closed 13 Nov; channel and evidence limit logged |
-| I-02 | No work on 13 Nov delayed critical-path tasks. Retained baseline; used 6-hour reserve and dropped T28. | SPI reached 0.93 by 27 Nov; one task late. Remains open pending schedule closure |
-| I-04 | CR-04/05 added effort after reserve commitment; v1.1 BAC increased for approved work. | Closed 21 Nov; both changes built and verified |
-| I-05 | Hardening found 10 defects (4 Medium, 6 Low); none Critical/High. | Fixed; regression-tested 21 Nov |
-| I-06 | Guide edits did not re-mark existing submissions. | Fixed 23 Nov; 467 post-fix tests passed |
-| I-07 | Exams moved T36/T38 to early 24 Nov. | Closed 24 Nov; both tasks completed |
-| I-08 | UAT confirmations incomplete before session. | Tester A, Tester B and lecturer attended; Tester C absent |
-| I-09 | Percentage rounding breached half-up rule. | Fixed 24 Nov; 468 regression tests passed |
+| I-01 | Lecturer unavailable; approval by email/WhatsApp | Closed 13 Nov; evidence limit noted |
+| I-02 | Lost day delayed critical path; reserve used; T28 dropped | Open; SPI 0.93; one task late |
+| I-04 | CR-04/05 added 4.5 h after reserve use | Closed 21 Nov; built and verified |
+| I-05 | 10 hardening defects (4 Medium, 6 Low) | Fixed; regression passed 21 Nov |
+| I-06 | Guide edits failed to re-mark work | Fixed 23 Nov; 467 tests passed |
+| I-07 | Exams shifted T36/T38 | Closed 24 Nov; tasks complete |
+| I-08 | UAT confirmations incomplete | A, B and lecturer attended; C absent |
+| I-09 | Half-up rounding defect | Fixed 24 Nov; 468 tests passed |
 
 I-03 was a transient test failure during T23 and was closed after subsequent test runs passed. The full issue history and evidence paths are in `docs/issue-log.md`.
 
