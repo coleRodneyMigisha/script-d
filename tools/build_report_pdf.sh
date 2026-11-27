@@ -92,7 +92,7 @@ from pathlib import Path
 import sys
 
 text_path, total_text, pdf_path = sys.argv[1:]
-pages = [page for page in Path(text_path).read_text(encoding="utf-8").split("\\f") if page.strip()]
+pages = [page for page in Path(text_path).read_text(encoding="utf-8").split("\f") if page.strip()]
 appendix_pages = [
     index + 1
     for index, page in enumerate(pages)
