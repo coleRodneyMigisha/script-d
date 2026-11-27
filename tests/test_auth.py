@@ -44,7 +44,8 @@ def test_valid_login_goes_to_the_role_home(client, seeded, who, home):
     r = login(client, *who)
     assert r.status_code == 302 and r.headers["Location"] == home
     page = client.get(home).get_data(as_text=True)
-    assert "Signed in as" in page
+    assert "script" in page and "landing-unit" in page
+    assert "sidebar" not in page
 
 
 def test_wrong_password_and_unknown_user_get_the_same_answer(client, seeded):
@@ -87,7 +88,7 @@ def test_logout_needs_post(client, seeded):
 def test_signed_in_user_visiting_login_goes_home(client, seeded):
     login(client, *STUDENT)
     r = client.get("/login")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
 
 
 # ---------------------------------------------------------------- US-02 role-based access
