@@ -25,9 +25,9 @@ The application uses Flask, SQLite and server-rendered templates. Test data is s
 
 The initial effort baseline was 97.5 h. Approved CR-02 to CR-05 were incorporated into baseline v1.1, raising the budget at completion (BAC) to 105.5 h. The cash cost baseline was UGX 6,900, including UGX 900 contingency.
 
-The project lost a working day on 13 November. SPI fell to 0.31. The response was to keep the baseline visible, use the six-hour recovery window, drop optional T28 and prioritise dependent work. SPI later recovered to 0.97 at 23 November close. It then fell to 0.90 on 26 November and the 27 November 13:49 EAT interim snapshot showed 0.87. That snapshot is not the final close-of-day position. The final Progress sheet must be used for the final defence figures.
+The project lost a working day on 13 November. SPI fell to 0.31. The response was to keep the baseline visible, use the six-hour recovery window, drop optional T28 and prioritise dependent work. SPI later recovered to 0.97 at 23 November close. It then fell to 0.90 on 26 November. The 27 November 13:49 EAT interim snapshot showed 0.87, but the saved close-of-day Progress sheet recorded EV 98.0 h, AC 67.7453 h, SPI 0.93, CPI 1.45, EAC 72.93 h, ETC 5.18 h and VAC 32.57 h. The final workbook signal was GREEN, with one task late. The interim snapshot is retained as an earlier reading, not the final result.
 
-The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 cost baseline: UGX 1,400 for UAT printing and UGX 550 for mobile data. The supporting reference for the UGX 550 entry and final workbook reconciliation remain explicit closure checks.
+The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 cost baseline: UGX 1,400 for UAT printing and UGX 550 for mobile data. The supporting reference for the UGX 550 entry remains a closure check.
 
 ## 4. Change control and learning
 
