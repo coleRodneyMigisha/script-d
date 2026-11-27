@@ -1,4 +1,4 @@
-# script'd
+# script’d
 
 ## Software Project Management Report
 
@@ -13,6 +13,42 @@
 
 \newpage
 
+# Table of Contents
+
+1. Introduction and project summary
+2. Project charter (part a)
+3. Stakeholders, engagement and roles (part b)
+4. WBS, schedule and budget (part c)
+   - 4.1 Work breakdown structure
+   - 4.2 Schedule
+   - 4.3 Budget
+5. Risk, communication and quality (part d)
+   - 5.1 Risk register
+   - 5.2 Communication plan
+   - 5.3 Quality plan and acceptance criteria
+6. Execution and control (part e)
+   - How the work was run
+   - Progress against the baseline
+   - Issues and corrective action
+   - Change control
+   - UAT, release and test evidence
+   - Evidence references
+7. Closing (part f)
+   - Acceptance
+   - Handover
+   - Planned versus actual
+   - Lessons learned
+   - Archive index
+8. Defence (part g)
+   - Project summary and key decisions
+   - Schedule and cost control
+   - Change control and learning
+   - Responses to examiner scenarios
+   - Evidence and defence integrity
+9. Appendices and supporting evidence
+
+\newpage
+
 # Report sections 1–5: introduction and parts (a)–(d)
 
 **Project:** script'd  |  **Report date:** 27 November 2026  |  **Baseline:** v1.1
@@ -20,6 +56,19 @@
 ## 1. Introduction and project summary
 
 script'd is a small web application in which a lecturer records the topics covered in class, builds tests, assignments and exams from topic-tagged questions, and has every student submission marked automatically against one marking guide. I planned, built and controlled it alone over 14 working days, Thursday 12 November to Friday 27 November 2026, Monday to Saturday. I do not work on Sundays, my Sabbath (D-14, CR-01).
+
+### Application snapshots
+
+The following screenshots were captured on 27 November 2026 from the delivered application. They show representative lecturer and student views.
+
+![Figure 1. Lecturer dashboard.](../../evidence/2026-11-27/lecturer01_dashboard.png){ width=78% }
+
+![Figure 2. Lecturer results view.](../../evidence/2026-11-27/lecturer01_results.png){ width=78% }
+
+![Figure 3. Student dashboard.](../../evidence/2026-11-27/student01_dashboard.png){ width=78% }
+
+![Figure 4. Student calendar.](../../evidence/2026-11-27/student01_calendar.png){ width=78% }
+
 
 **AI assistance disclosure.** AI assistants supported planning and documentation. Claude was used during earlier project planning and control for planning support, drafting and reviewing documents, and checking consistency across the plan, spreadsheets and logs. ChatGPT was used during final closure to reconcile project records, edit report sections and prepare the report-export workflow. These tools did not make project decisions, conduct UAT, perform the application's tests or grant stakeholder approval. I remain responsible for the implementation, evidence and accuracy of this report.
 
@@ -231,9 +280,9 @@ Thirteen risks are scored for probability (P) and impact (I) on a 1–5 scale. S
 | R12 | Printing price or access differs from plan | 2 | 1 | 2 | Low | Accept: 15% contingency | Student (PM) |
 | R13 | Lecturer rejects the 27 Nov end date → two working days lost | 1 | 4 | 4 | Low | Mitigate: written decision requested; fallback plan to finish by 25 Nov | Student (PM) |
 
-Figure 1 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
+Figure 5 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
 
-![Figure 1: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
+![Figure 5: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
 
 Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9, R06 when more than 4 h are lost in a day, and R09 when work starts without a change-log entry. Several risks have triggered and been rescored: R02 and R06 on 14 Nov after the lost day; R09 on 16 and 17 Nov, when I built CR-02 and CR-03 before logging or deciding them; R04 on 21 Nov, when the lecturer approved four changes. Section 6 reports these responses.
 

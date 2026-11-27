@@ -74,7 +74,7 @@ def cover_header_xml():
            f'<pic:blipFill><a:blip r:embed="rIdBrandLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
            f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
            f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
-           f'</a:graphicData></a:graphic></wp:inline></w:r>')
+           f'</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>')
     return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {NS}>'
             f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr>{pic}</w:p></w:hdr>')
 
