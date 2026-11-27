@@ -183,3 +183,68 @@ def test_lecturer_cannot_open_student_unit_pages_and_student_cannot_choose_units
     logout(client, "/lecturer/")
     login(client, *STUDENT)
     assert client.post("/lecturer/unit", data={"unit_id": 1, "_csrf": token(client, "/student/")}).status_code == 403
+
+
+def test_student_can_browse_and_immediately_enrol_in_another_unit(client, seeded, db):
+    login(client, "student15", "student-demo")
+    page = client.get("/units").get_data(as_text=True)
+    assert "Enroll in a course unit" in page
+    assert "CSC2101" in page and "CSC2205" in page
+    assert 'action="/student/units/enroll"' in page
+
+    web = db.session.query(CourseUnit).filter_by(code=WEB).one()
+    response = client.post("/student/units/enroll", data={
+        "unit_id": web.id, "_csrf": token(client, "/units")
+    })
+    assert response.status_code == 302 and response.headers["Location"] == "/units"
+    db.session.expire_all()
+    student = db.session.query(User).filter_by(username="student15").one()
+    assert {unit.code for unit in student_units(student)} == {DB, WEB}
+
+
+def student_units(student):
+    return db.session.query(CourseUnit).filter(CourseUnit.students.contains(student)).all()
+
+
+def test_student_cannot_enrol_in_the_same_unit_twice(client, seeded, db):
+    login(client, "student15", "student-demo")
+    web = db.session.query(CourseUnit).filter_by(code=WEB).one()
+    data = {"unit_id": web.id, "_csrf": token(client, "/units")}
+    assert client.post("/student/units/enroll", data=data).status_code == 302
+    assert client.post("/student/units/enroll", data=data).status_code == 302
+    db.session.expire_all()
+    student = db.session.query(User).filter_by(username="student15").one()
+    assert len([unit for unit in student_units(student) if unit.code == WEB]) == 1
+
+
+def test_lecturer_can_browse_and_immediately_join_another_unit(client, seeded, db):
+    login(client, *LECTURER_2)
+    page = client.get("/units").get_data(as_text=True)
+    assert "Join a course unit" in page
+    assert "CSC2101" in page and "CSC2205" in page
+    assert 'action="/lecturer/units/join"' in page
+
+    response = client.post("/lecturer/units/join", data={
+        "unit_id": db.session.query(CourseUnit).filter_by(code=WEB).one().id,
+        "_csrf": token(client, "/units"),
+    })
+    assert response.status_code == 302 and response.headers["Location"] == "/units"
+    db.session.expire_all()
+    lecturer = db.session.query(User).filter_by(username="lecturer02").one()
+    assert {unit.code for unit in lecturer_units(lecturer)} == {DB, WEB}
+
+
+def lecturer_units(lecturer):
+    return db.session.query(CourseUnit).filter(CourseUnit.lecturers.contains(lecturer)).all()
+
+
+def test_landing_browse_lists_exclude_units_already_joined_or_enrolled(client, seeded):
+    login(client, *LECTURER)
+    lecturer_page = client.get("/units").get_data(as_text=True)
+    assert lecturer_page.count("CSC2101") == 1
+    assert lecturer_page.count("CSC2205") == 1
+    logout(client)
+    login(client, *STUDENT)
+    student_page = client.get("/units").get_data(as_text=True)
+    assert student_page.count("CSC2101") == 1
+    assert student_page.count("CSC2205") == 1
