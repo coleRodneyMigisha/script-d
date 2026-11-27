@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the printable CR-UI-11 replacement UAT sheets.
+"""Build branded, printable replacement UAT sheets.
 
 Run from the repository root:
     spm_venv/bin/python tools/generate_uat_pdfs.py
@@ -15,46 +15,63 @@ import sys
 
 try:
     from reportlab.lib import colors
-    from reportlab.lib.enums import TA_CENTER
+    from reportlab.lib.enums import TA_LEFT, TA_CENTER
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
     from reportlab.lib.units import mm
+    from reportlab.lib.utils import ImageReader
     from reportlab.platypus import (
-        SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether
+        SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
     )
 except ImportError:
     sys.exit(
-        "ReportLab is required. Install it in the project environment with:\n"
+        "ReportLab is required. Install it in the project environment with:\\n"
         "  spm_venv/bin/pip install reportlab"
     )
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "evidence" / "2026-11-27"
+LOGO = ROOT / "brand" / "header-logo.png"
 DATE_LABEL = "Friday 27 November 2026"
+
+# Match the project letterhead used by the baseline plan PDFs.
+INK = colors.HexColor("#1B2A4A")
+INK_SOFT = colors.HexColor("#5A6478")
+PAPER = colors.HexColor("#FBFAF6")
+RULE = colors.HexColor("#BFD1E6")
+PALE_BLUE = colors.HexColor("#E9EEF6")
+WHITE = colors.white
 
 STYLES = getSampleStyleSheet()
 STYLES.add(ParagraphStyle(
     name="UATBody", parent=STYLES["BodyText"], fontName="Helvetica",
-    fontSize=7.2, leading=9, spaceAfter=0,
+    fontSize=8, leading=10, textColor=INK, spaceAfter=0,
 ))
 STYLES.add(ParagraphStyle(
     name="UATHeader", parent=STYLES["UATBody"], fontName="Helvetica-Bold",
+    textColor=INK,
 ))
 STYLES.add(ParagraphStyle(
     name="UATTitle", parent=STYLES["Title"], fontName="Helvetica-Bold",
-    fontSize=17, leading=20, alignment=TA_CENTER, spaceAfter=3,
+    fontSize=18, leading=21, alignment=TA_LEFT, textColor=INK, spaceAfter=2,
 ))
 STYLES.add(ParagraphStyle(
     name="UATMeta", parent=STYLES["UATBody"], fontSize=8,
-    leading=10, alignment=TA_CENTER, textColor=colors.HexColor("#555555"),
+    leading=10, textColor=INK_SOFT,
 ))
 STYLES.add(ParagraphStyle(
-    name="UATSection", parent=STYLES["Heading2"], fontSize=10,
-    leading=12, spaceBefore=6, spaceAfter=4,
+    name="UATSection", parent=STYLES["Heading2"], fontName="Helvetica-Bold",
+    fontSize=10, leading=12, textColor=INK, spaceBefore=5, spaceAfter=4,
 ))
+STYLES.add(ParagraphStyle(
+    name="UATSmall", parent=STYLES["UATBody"], fontSize=7.5, leading=9,
+    textColor=INK_SOFT,
+))
+
 
 def para(text, style="UATBody"):
     return Paragraph(text, STYLES[style])
+
 
 STUDENT_COMMON = [
     ("S1", "Sign in with the account shown above.",
@@ -147,12 +164,91 @@ LECTURER_ROWS = [
      "Lecturer access to student-only pages is refused."),
 ]
 
+
+def draw_letterhead(canvas, document):
+    """Draw the same restrained logo, rule and footer used by project documents."""
+    canvas.saveState()
+    page_width, page_height = document.pagesize
+
+    if LOGO.exists():
+        logo = ImageReader(str(LOGO))
+        logo_width = 36 * mm
+        logo_height = logo_width * 836 / 2000
+        canvas.drawImage(
+            logo, document.leftMargin, page_height - 17 * mm - logo_height,
+            width=logo_width, height=logo_height, preserveAspectRatio=True,
+            mask="auto",
+        )
+
+    canvas.setFont("Helvetica", 8)
+    canvas.setFillColor(INK_SOFT)
+    canvas.drawRightString(
+        page_width - document.rightMargin, page_height - 11 * mm,
+        "SYE3104 Software Project Management",
+    )
+    canvas.setFont("Helvetica-Bold", 8)
+    canvas.setFillColor(INK)
+    canvas.drawRightString(
+        page_width - document.rightMargin, page_height - 15 * mm,
+        "User acceptance test",
+    )
+
+    canvas.setStrokeColor(RULE)
+    canvas.setLineWidth(0.7)
+    canvas.line(
+        document.leftMargin, page_height - 22 * mm,
+        page_width - document.rightMargin, page_height - 22 * mm,
+    )
+    canvas.line(
+        document.leftMargin, 13 * mm,
+        page_width - document.rightMargin, 13 * mm,
+    )
+    canvas.setFont("Helvetica", 7.5)
+    canvas.setFillColor(INK_SOFT)
+    canvas.drawString(
+        document.leftMargin, 8.5 * mm,
+        "script'd  |  Uganda Christian University, Advent 2026",
+    )
+    canvas.restoreState()
+
+
+class NumberedCanvas:
+    """Small canvas adapter that adds 'Page X of Y' after all pages are known."""
+
+    def __new__(cls, *args, **kwargs):
+        from reportlab.pdfgen.canvas import Canvas
+
+        class _NumberedCanvas(Canvas):
+            def __init__(self, *c_args, **c_kwargs):
+                super().__init__(*c_args, **c_kwargs)
+                self._saved_page_states = []
+
+            def showPage(self):
+                self._saved_page_states.append(dict(self.__dict__))
+                self._startPage()
+
+            def save(self):
+                total = len(self._saved_page_states)
+                for state in self._saved_page_states:
+                    self.__dict__.update(state)
+                    self.setFont("Helvetica", 7.5)
+                    self.setFillColor(INK_SOFT)
+                    self.drawRightString(
+                        self._pagesize[0] - 9 * mm, 8.5 * mm,
+                        f"Page {self._pageNumber} of {total}",
+                    )
+                    Canvas.showPage(self)
+                Canvas.save(self)
+
+        return _NumberedCanvas(*args, **kwargs)
+
+
 def build_pdf(filename, title, account, intro, rows):
     path = OUTPUT_DIR / filename
     document = SimpleDocTemplate(
         str(path), pagesize=landscape(A4),
         rightMargin=9 * mm, leftMargin=9 * mm,
-        topMargin=8 * mm, bottomMargin=9 * mm,
+        topMargin=27 * mm, bottomMargin=18 * mm,
         title=f"script'd Replacement UAT - {title}",
         author="script'd project team",
     )
@@ -176,17 +272,17 @@ def build_pdf(filename, title, account, intro, rows):
         hAlign="LEFT",
     )
     table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEE9DE")),
-        ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#242424")),
-        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#B8B1A4")),
+        ("BACKGROUND", (0, 0), (-1, 0), PALE_BLUE),
+        ("TEXTCOLOR", (0, 0), (-1, 0), INK),
+        ("LINEBELOW", (0, 0), (-1, 0), 1, INK),
+        ("GRID", (0, 1), (-1, -1), 0.35, RULE),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("ALIGN", (3, 1), (5, -1), "CENTER"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
         ("TOPPADDING", (0, 0), (-1, -1), 5),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1),
-         [colors.white, colors.HexColor("#FAF8F3")]),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [WHITE, PAPER]),
     ]))
 
     feedback_data = [
@@ -200,14 +296,15 @@ def build_pdf(filename, title, account, intro, rows):
         rowHeights=[8*mm, 10*mm, 10*mm, 10*mm],
     )
     feedback.setStyle(TableStyle([
-        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#B8B1A4")),
+        ("GRID", (0, 0), (-1, -1), 0.45, RULE),
+        ("BACKGROUND", (0, 0), (0, -1), PALE_BLUE),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
     ]))
 
     story = [
         para("script'd Replacement User Acceptance Test", "UATTitle"),
-        para(f"{title} | {DATE_LABEL} | {account}", "UATMeta"),
+        para(f"<b>{title}</b>  |  {DATE_LABEL}  |  {account}", "UATMeta"),
         Spacer(1, 3*mm),
         para(intro),
         Spacer(1, 3*mm),
@@ -216,10 +313,13 @@ def build_pdf(filename, title, account, intro, rows):
         para("Overall feedback", "UATSection"),
         feedback,
         Spacer(1, 3*mm),
-        para("<b>Tester observations:</b>"),
+        para("<b>Tester observations:</b>", "UATHeader"),
+        Spacer(1, 12*mm),
     ]
-    document.build(story)
+    document.build(story, onFirstPage=draw_letterhead, onLaterPages=draw_letterhead,
+                   canvasmaker=NumberedCanvas)
     print(f"Created {path.relative_to(ROOT)}")
+
 
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -238,6 +338,7 @@ def main():
         rows=LECTURER_ROWS,
     )
     print("Done. These are blank test sheets, not completed UAT evidence.")
+
 
 if __name__ == "__main__":
     main()
