@@ -1,6 +1,6 @@
 # script'd handover record
 
-**Prepared:** 2026-11-26  
+**Prepared:** 2026-11-27  
 **Repository revision:** v1.0-rc1-4-g3764bd3  
 **Status:** The lecturer verbally accepted the deliverables during UAT on 27 Nov 2026 (reported by the project manager). GitHub repository access/ownership is to be handed over to the lecturer at final submission (T52). The transfer has not yet occurred and must not be marked complete before then.
 
@@ -14,7 +14,7 @@
 | Report and closure pack | `deliverables/report`; `docs/` | Examiner; lecturer | PDF and appendices in submission package | At T52 | Submission record |
 
 ## Known issues and deferred work
-- **I-02, schedule recovery:** the issue log still records this as open. The latest available status entry reports SPI 0.87 in the 27 Nov interim snapshot. Reconcile the final Progress sheet and record the actual closure decision in the status and issue logs before submission. This is a project-control issue, not a confirmed application defect.
+- **I-02, schedule recovery:** the issue log remains open. The saved 27 Nov close-of-day Progress sheet reports SPI 0.93 and one task late, following the 13:49 interim snapshot of SPI 0.87. The recovery improved schedule performance, but the issue remains open pending final schedule closure. This is a project-control issue, not a confirmed application defect.
 - **UAT observation, not a confirmed defect:** Tester B reported seeing marks and percentages before lecturer release at S6 and S9. Neither row has a marked outcome, and the returned sheet does not establish whether the assessment was already released or the test state had been reset. No root cause or fix is claimed; controlled reproduction was not recorded.
 - **Other UAT feedback:** calendar text movement, time-zone wording, registration-number sign-up friction, and the lecturer's navigation comments are retained in the UAT summary. No further implementation is included in the handed-over scope.
 - No other confirmed open issue is listed in `docs/issue-log.md` at this review.
