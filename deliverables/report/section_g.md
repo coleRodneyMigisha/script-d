@@ -27,7 +27,7 @@ The initial effort baseline was 97.5 h. Approved CR-02 to CR-05 were incorporate
 
 The project lost a working day on 13 November. SPI fell to 0.31. The response was to keep the baseline visible, use the six-hour recovery window, drop optional T28 and prioritise dependent work. SPI later recovered to 0.97 at 23 November close. It then fell to 0.90 on 26 November. The 27 November 13:49 EAT interim snapshot showed 0.87, but the saved close-of-day Progress sheet recorded EV 98.0 h, AC 67.7453 h, SPI 0.93, CPI 1.45, EAC 72.93 h, ETC 5.18 h and VAC 32.57 h. The final workbook signal was GREEN, with one task late. The interim snapshot is retained as an earlier reading, not the final result.
 
-The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 cost baseline: UGX 1,400 for UAT printing and UGX 550 for mobile data. The supporting reference for the UGX 550 entry remains a closure check.
+The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 cost baseline: UGX 1,400 for UAT printing and UGX 550 for mobile data. The UGX 550 mobile-data transaction dated 20 November is supported by the screenshot filed on 27 November at `evidence/2026-11-27/2026-11-27_receipt_mobile-data-UGX-550.jpeg`.
 
 ## 4. Change control and learning
 
