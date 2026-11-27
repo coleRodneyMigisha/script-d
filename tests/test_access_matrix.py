@@ -53,7 +53,7 @@ EXPECTED = {
     "lecturer.view_guide": LECTURER_ID, "lecturer.correct_guide_entry": LECTURER_ID,
     "lecturer.results": LECTURER_ID, "lecturer.results_csv": LECTURER_ID, "lecturer.release": LECTURER_ID,
     "lecturer.script": LECTURER_ID, "lecturer.override_answer": LECTURER_ID,
-    "student.home": STUDENT_HOME, "student.unit_page": STUDENT_UNIT, "student.assessment_page": STUDENT_UNIT,
+    "student.home": STUDENT_HOME, "student.gradebook": STUDENT_HOME, "student.unit_page": STUDENT_UNIT, "student.assessment_page": STUDENT_UNIT,
     "student.submit_assessment": STUDENT_UNIT,
     "student.submission_confirmation": STUDENT_OWN, "student.my_result": STUDENT_OWN,
 }
