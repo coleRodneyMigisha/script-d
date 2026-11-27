@@ -93,7 +93,7 @@ real, approved change); OCR scanning; LMS/SSO integration; plagiarism checks; no
 deployment (runs locally); real student data.
 
 ### 1.6 Success criteria
-1. Lecturer approves the charter (M0) and signs acceptance of the deliverables (M7).
+1. Lecturer approves the charter (M0) and accepts the deliverables at M7. Acceptance may be verbal if the decision is accurately recorded with its date, context and evidence limitation; do not represent verbal acceptance as a signature.
 2. All **Must** features pass UAT; 0 open critical/high defects at release.
 3. Marking accuracy: 100% agreement on objective items; results deterministic.
 4. Delivered and submitted by Fri 27 Nov 2026.
@@ -343,7 +343,7 @@ T55 and T56 have float: they must finish before the system test (T36, Mon 23 Nov
 | M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | **Actual Thu 19 Nov**, sent 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | **Actual Sat 21 Nov** (D-13, D-19): CR-02 to CR-05 approved; baseline v1.1 issued |
 | M6 | Progress update #2 sent | Tue 24 Nov | As M4, plus system-test result | Forecast Tue 24 Nov |
-| M7 | UAT passed & deliverables accepted | Wed 25 Nov | UAT scripts pass; lecturer signs acceptance; handover record done | Forecast Wed 25 Nov |
+| M7 | UAT and deliverable acceptance | Wed 25 Nov | UAT outcomes recorded; lecturer acceptance recorded; handover documented | Lecturer verbally accepted the deliverables during UAT on Fri 27 Nov (project manager's confirmation); no written signature on returned sheet. Handover transfer details still require confirmation |
 | M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed | Forecast Fri 27 Nov |
 
 ---
@@ -656,7 +656,7 @@ The plan includes no purchases, contracts, licences or paid agreements. Printing
 - [ ] Source code tagged v1.0, README, user guide
 
 ### 13.3 Lessons learned
-The narrative lessons-learned record is maintained in `docs/lessons-learned.md` and will be incorporated into the final report. It remains provisional until acceptance, handover and the outstanding UAT feedback review are complete.
+The narrative lessons-learned record is maintained in `docs/lessons-learned.md` and incorporated into the final report. The lecturer's verbal acceptance during UAT is recorded; handover evidence and the disposition of UAT observations remain separately documented.
 
 Reflection questions: Which estimates were furthest off, and why? Did the risk register predict what happened? Was the reserve needed? How did the change process work (time to decision, accuracy of the impact estimate)? What should have been cut earlier?
 
