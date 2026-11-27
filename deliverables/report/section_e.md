@@ -18,9 +18,9 @@ The two progress updates were sent to the lecturer on their planned dates. Updat
 | 23 Nov close (update #2) | 79.0 | 76.5 | 38.0 | 0.97 | 2.02 | Green |
 | 24 Nov morning (update #2) | 86.5 | 76.5 | 38.0 | 0.88 | 2.02 | Amber |
 | 26 Nov close | 100.0 | 90.0 | 54.7 | 0.90 | 1.64 | At trigger boundary |
-| 27 Nov, 13:49 EAT (interim) | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |
+| 27 Nov, 13:49 EAT (interim) | 105.5 | 91.8 | 56.7 | 0.87 | 1.62 | Amber |\n| 27 Nov close (final) | 105.5 | 98.0 | 67.7453 | 0.93 | 1.45 | Green |
 
-The 18 November position showed that the recovery plan was still needed: SPI was 0.79. By 23 November close, SPI had recovered to 0.97. The 24 November morning figure of 0.88 was a partial-day position, before that day's planned tasks were complete. The 26 November close reached exactly 0.90. The 27 November 13:49 EAT snapshot fell to 0.87, below the same-day action threshold. This last figure is an interim snapshot, not the final close-of-day result. Final AC, EV, CPI and task actuals must be reconciled from the Schedule workbook before submission; the interim figures must not be described as final.
+The 18 November position showed that the recovery plan was still needed: SPI was 0.79. By 23 November close, SPI had recovered to 0.97. The 24 November morning figure of 0.88 was a partial-day position, before that day's planned tasks were complete. The 26 November close reached exactly 0.90. The 27 November 13:49 EAT snapshot fell to 0.87, below the same-day action threshold, but was superseded by the saved close-of-day Progress sheet. At 27 November close, EV was 98.0 h, AC was 67.7453 h, SPI was 0.93 and CPI was 1.45. The workbook signalled GREEN, with one task late. The earlier 13:49 figures remain an interim snapshot and are not used as the final position. The closing AC is 13.0453 h higher than the 26 November cumulative AC of 54.7 h; this difference is the 27 November effort recorded by the workbook.
 
 The 24 November update noted that the estimates were generous, which makes the high CPI values look better than actual working efficiency. EVM is therefore interpreted alongside the task log, schedule variance and evidence, not as a standalone productivity measure. The six-hour reserve was committed to the recovery plan and was not available for a separate change request.
 
@@ -31,7 +31,7 @@ The issue log records the events and their dispositions. The most significant we
 | Issue | Event and response | Outcome |
 |---|---|---|
 | I-01 | Lecturer was off campus for the planned approval meeting. The charter was emailed and the lecturer gave a WhatsApp go-ahead on 13 November. | Closed 13 Nov; approval channel and evidence limitation recorded |
-| I-02 | No project work was completed on 13 November, delaying the early critical-path tasks. The baseline was retained; recovery used the six-hour window and dropped T28. | Remained open in the latest available status record because the schedule had not fully returned to baseline |
+| I-02 | No project work was completed on 13 November, delaying the early critical-path tasks. The baseline was retained; recovery used the six-hour window and dropped T28. | Recovery improved SPI to 0.93 by 27 November close, but one task remained late; the issue is retained as open pending final schedule closure |
 | I-04 | CR-04 and CR-05 required additional effort after the recovery reserve had already been committed. The baseline v1.1 BAC was increased to include approved work. | Closed 21 Nov after both changes were built and verified |
 | I-05 | Hardening found ten defects: four Medium and six Low. No Critical or High defect was found in that review. | Fixed and regression-tested on 21 Nov |
 | I-06 | System testing found that correcting a marking-guide entry did not re-mark existing submissions. | Fixed on 23 Nov; the post-fix suite recorded 467 passing tests |
