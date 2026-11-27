@@ -123,11 +123,11 @@ def test_a_unit_has_several_lecturers_and_a_lecturer_several_units(db, seeded):
 # ---------------------------------------------------------------- the student's side
 def test_student_dashboard_lists_the_units_they_take(client, seeded):
     login(client, "student01", "student-demo")
-    html = client.get("/student/").get_data(as_text=True)
+    html = client.get("/units").get_data(as_text=True)
     assert all(value in html for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
     logout(client)
     login(client, "student15", "student-demo")
-    html = client.get("/student/").get_data(as_text=True)
+    html = client.get("/units").get_data(as_text=True)
     assert "CSC2101" in html and "CSC2205" not in html
 
 
