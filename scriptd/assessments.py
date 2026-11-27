@@ -83,7 +83,7 @@ def read_form(form, topic_ids: set[int]) -> tuple[dict, dict]:
     if deadline is None:
         errors["deadline"] = "Give the deadline date and time."
     elif opens is not None and deadline <= opens:
-        errors["deadline"] = "The deadline must be after the opening time."
+        errors["deadline"] = "Closing time must be later than opening time."
     if not values["topics"]:
         errors["topics"] = "Choose at least one topic."
     if any(parse_uint(x) is None for x in form.getlist("questions")):  # a made-up id is a refusal, not a skipped box
