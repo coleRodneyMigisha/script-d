@@ -188,6 +188,23 @@ def gradebook():
     return render_template("student/gradebook.html", rows=rows, units=units, chosen=chosen if chosen in unit_ids else None)
 
 
+CALENDAR_LABELS = {"not yet open": "Upcoming", "not started": "Open", "closed": "Closed", "submitted": "Submitted"}
+
+
+@student.get("/calendar")
+def calendar():
+    """CR-UI-09: show published assessments in the units the student takes, in opening-time order.
+    Each state is derived from status_of so the Calendar and unit page agree."""
+    unit_ids = [u.id for u in enrolled_units()]
+    assessments = (db.session.query(Assessment).filter(Assessment.course_unit_id.in_(unit_ids),
+                                                       Assessment.status == "published")
+                   .order_by(Assessment.opens_at, Assessment.id).all()) if unit_ids else []
+    submitted = {s.assessment_id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
+    now = utcnow()
+    rows = [(a, CALENDAR_LABELS[status_of(a, submitted, now)]) for a in assessments]
+    return render_template("student/calendar.html", rows=rows)
+
+
 @student.get("/units/<int:unit_id>")
 def unit_page(unit_id):
     unit = my_unit(unit_id)
