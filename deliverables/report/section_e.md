@@ -44,7 +44,13 @@ I-03 was a transient test failure during T23 and was closed after subsequent tes
 
 ## 4. Change control
 
-Five real change requests were raised. CR-01 changed the working calendar to Monday–Saturday, retaining Sundays as non-working days and moving the project end date to 27 November. CR-02 added the activity-on-node network diagram. CR-03 introduced course units. CR-04 added lecturer ability to add and join units. CR-05 introduced registration-number sign-up against a pre-loaded list.
+Five real change requests were raised:
+
+1. **CR-01:** Changed the working calendar to Monday–Saturday, retaining Sundays as non-working days and moving the project end date to 27 November.
+2. **CR-02:** Added the activity-on-node network diagram.
+3. **CR-03:** Introduced course units.
+4. **CR-04:** Added lecturer ability to add and join units.
+5. **CR-05:** Introduced registration-number sign-up against a pre-loaded list.
 
 The lecturer's replies did not name each request individually. The project manager recorded the interpretation of the 16 November email for CR-01 in D-16 and the interpretation of the 20 November reply for CR-02 to CR-05 in D-19. These are documented interpretations, not represented as signed change forms. CR-02 and CR-03 were implemented before the decision was recorded, triggering R09. CR-04 and CR-05 were built after the decision. The approved changes added eight hours, increasing the effort baseline from 97.5 h to 105.5 h in baseline v1.1, issued on 21 November.
 
