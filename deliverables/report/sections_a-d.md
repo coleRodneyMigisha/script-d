@@ -28,10 +28,10 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 
 | # | Objective | Measure | Target date |
 |---|---|---|---|
-| O1 | Lecturer records course content and builds a test, assignment or exam from topic-tagged questions | All three assessment types created from recorded topics in UAT | Built 16 Nov; UAT 25 Nov |
+| O1 | Lecturer records course content and builds a test, assignment or exam from topic-tagged questions | All three assessment types available; manual UAT outcomes recorded | Built 16 Nov; UAT sheets returned 27 Nov with incomplete scenario markings |
 | O2 | Students submit answers online before a deadline | 100% of UAT submissions stored with timestamps; late submissions blocked | 17 Nov |
 | O3 | Every submission is marked automatically against one guide | 100% agreement with hand-marking on 30 submissions (objective items) | Built 18 Nov; verified 19 Nov |
-| O4 | Lecturer reviews, overrides and exports results | Override and CSV export pass UAT | 18 Nov |
+| O4 | Lecturer reviews, overrides and exports results | Override and CSV export implemented and covered by automated checks; manual UAT outcomes incomplete | Built and tested 18–19 Nov |
 | O5 | The full PM life cycle is run and evidenced within time and budget | All closing artefacts complete; cash ≤ UGX 6,900; effort within +10% of BAC | 27 Nov |
 
 **Deliverables.** Project management: the charter, stakeholder register, WBS, schedule and Gantt, budget, risk register, communication plan, quality criteria, two progress updates, issue and change logs, acceptance and handover records, planned-versus-actual expenditure, lessons learned, archive index and this report. Product: script'd v1.0 (source and README), a user guide and UAT results.
@@ -165,7 +165,7 @@ The budget is in `deliverables/script-d_Budget.xlsx` (Appendix E). Cash is plann
 | | Management reserve | | | 6,000 | Released only by an approved change |
 | | **Total project budget** | | | **12,900** | |
 
-The effort budget is the BAC: 90.5 h of work packages plus 7 h of recurring control tasks, 97.5 h in all, with a 6-hour reserve held as a single change window (D-06). The approved changes CR-02 to CR-05 added 8 h, so the v1.1 BAC is 105.5 h. The reserve was already committed to the recovery plan, so these changes are funded by extra hours, not from the reserve (I-04). At the close of 20 Nov, AC was 26.9 h against EV of 58 h (CPI 2.15): the work is costing less effort than planned, but the schedule is still behind (SPI 0.87).
+The effort budget is the BAC: 90.5 h of work packages plus 7 h of recurring control tasks, 97.5 h in all, with a 6-hour reserve held as a single change window (D-06). The approved changes CR-02 to CR-05 added 8 h, so the v1.1 BAC is 105.5 h. The reserve was already committed to the recovery plan, so these changes are funded by extra hours, not from the reserve (I-04). The two formal progress updates and the subsequent status snapshots are compared in section (e); those figures are kept separate from the baseline estimates.
 
 ## 5. Risk, communication and quality (part d)
 
@@ -215,20 +215,20 @@ Every message sent or received is saved in that day's evidence folder, with name
 
 A task is done only when its acceptance criteria are met and demonstrated, the code is committed with tests passing, no access-control leak exists, inputs are validated, and the documents, hours and evidence are updated (definition of done, PLAN.md section 8.1).
 
-| Deliverable | Criterion | Target | Measured in | Result so far |
+| Deliverable | Criterion | Target | Measured in | Result at closure review |
 |---|---|---|---|---|
 | Marking engine | Agreement with hand-marking (30 submissions × 10 objective items) | 100% | T25, T27 | 100% on 300 answers (19 Nov) |
 | Marking engine | Same input marked twice gives the same result | 100% | T25 | Passed (19 Nov) |
-| Marking engine | A guide correction re-marks every affected submission | 100% | T36 | Due 23 Nov |
-| Submission | Stored with timestamp; late submissions blocked | 100% of UAT cases | T43 | Due 25 Nov |
-| Access control | Student cannot open the guide, others' results or lecturer pages | 0 failures | T32 | Due 21 Nov |
-| Release | Open critical / high defects | 0 / 0 | T44 | Due 25 Nov |
-| UAT | Scripted scenarios passed | ≥ 90% first run; 100% after fixes | T43–T44 | Due 25 Nov |
-| Usability | Testers take and submit a test without help | ≥ 2 of 3 | T43 | Due 25 Nov |
-| Requirements | Every Must user story's criteria pass | 100% | T43 | Due 25 Nov |
-| Report | Length and coverage | 10–15 pages; parts (a)–(g) | T49–T50 | This draft |
+| Marking engine | A guide correction re-marks every affected submission | 100% | T36 | Defect found and fixed 23 Nov; post-fix suite recorded 467 passed |
+| Submission | Stored with timestamp; late submissions blocked | 100% of UAT cases | T43 | Automated checks recorded; replacement UAT scenario outcomes are incomplete |
+| Access control | Student cannot open the guide, others' results or lecturer pages | 0 failures | T32 | Access matrix passed; hardening suite recorded 457 passed |
+| Release | Open critical / high defects | 0 / 0 | T44 | No confirmed Critical/High issue recorded after fixes; Tester B's pre-release visibility observation remains unverified and requires controlled reproduction |
+| UAT | Scripted scenarios passed | ≥ 90% first run; 100% after fixes | T43–T44 | Not established by returned sheets: 8 Pass, 0 Fail, 0 Inconclusive and 31 unmarked across 39 rows |
+| Usability | Testers take and submit a test without help | ≥ 2 of 3 | T43 | Not established: lecturer circled No; Tester B did not select an overall response; Tester A's overall-feedback page was not supplied |
+| Requirements | Every Must user story's criteria pass | 100% | T43 | Not established by the incomplete manual UAT outcomes |
+| Report | Length and coverage | 10–15 pages; parts (a)–(g) | T49–T50 | Sections (a)–(g) drafted; final assembly, page-count check and PDF export pending |
 
-Testing combines pytest unit tests for each marking rule, Flask test-client integration tests from creation to results, access-control tests, a hand-marked accuracy test run **before** the engine marked the same scripts, full regression after every change, and scripted UAT with sign-off.
+Testing combined pytest unit tests for each marking rule, Flask test-client integration tests from creation to results, access-control tests, a hand-marked accuracy test run **before** the engine marked the same scripts, full regression after changes, and scripted UAT. The lecturer's deliverable acceptance was verbal and is recorded separately from the incomplete scenario checkboxes.
 
 ---
 
