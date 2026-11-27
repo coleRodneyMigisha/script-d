@@ -63,6 +63,22 @@ def header_xml(label):
             f'<w:r><w:br/></w:r><w:r><w:tab/></w:r>{run(label, 18, INK, True)}</w:p></w:hdr>')
 
 
+
+def cover_header_xml():
+    """First-page header: centered script'd logo only."""
+    cx, cy = int(LOGO_W_CM * EMU_PER_CM), int(LOGO_H_CM * EMU_PER_CM)
+    pic = (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
+           f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="9002" name="script-d cover logo" descr="script\'d logo"/>'
+           f'<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+           f'<pic:pic><pic:nvPicPr><pic:cNvPr id="9002" name="header-logo.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+           f'<pic:blipFill><a:blip r:embed="rIdBrandLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+           f'<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm>'
+           f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>'
+           f'</a:graphicData></a:graphic></wp:inline></w:r>')
+    return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {NS}>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="0"/></w:pPr>{pic}</w:p></w:hdr>')
+
+
 def footer_xml():
     return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {NS}>'
             f'<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="10100"/></w:tabs>'
@@ -232,6 +248,14 @@ def style_report_parts(files):
 
     files['word/document.xml'] = ET.tostring(document, encoding='utf-8', xml_declaration=True)
 
+    if 'word/settings.xml' in files:
+        settings = ET.fromstring(files['word/settings.xml'])
+        update = settings.find('w:updateFields', ns)
+        if update is None:
+            update = ET.SubElement(settings, q('updateFields'))
+        update.set(q('val'), 'true')
+        files['word/settings.xml'] = ET.tostring(settings, encoding='utf-8', xml_declaration=True)
+
 
 def brand(src, dst, label):
     zin = zipfile.ZipFile(src)
@@ -244,9 +268,10 @@ def brand(src, dst, label):
     doc = doc.replace('<w:numId w:val="3"/>', '<w:numId w:val="1"/>') if doc.count('<w:numId w:val="3"/>') == 1 else doc
     # Header/footer references + room for them in the page margins.
     doc = re.sub(r'<w:headerReference[^>]*/>|<w:footerReference[^>]*/>', '', doc)
-    refs = ('<w:headerReference w:type="default" r:id="rIdBrandHdr"/>'
+    refs = ('<w:headerReference w:type="first" r:id="rIdBrandCoverHdr"/>'
+            '<w:headerReference w:type="default" r:id="rIdBrandHdr"/>'
             '<w:footerReference w:type="default" r:id="rIdBrandFtr"/>')
-    doc = re.sub(r'<w:sectPr([^>]*)>', lambda m: f'<w:sectPr{m.group(1)}>{refs}', doc)
+    doc = re.sub(r'<w:sectPr([^>]*)>', lambda m: f'<w:sectPr{m.group(1)}>{refs}<w:titlePg/>', doc)
     doc = re.sub(r'<w:pgMar [^>]*/>',
                  '<w:pgMar w:top="1900" w:right="900" w:bottom="1200" w:left="900" '
                  'w:header="500" w:footer="500" w:gutter="0"/>', doc)
@@ -258,11 +283,18 @@ def brand(src, dst, label):
     rels = re.sub(r'<Relationship Id="rIdBrand[^>]*/>', '', rels)
     rels = rels.replace('</Relationships>',
         f'<Relationship Id="rIdBrandHdr" Type="{R_NS}/header" Target="header-brand.xml"/>'
+        f'<Relationship Id="rIdBrandCoverHdr" Type="{R_NS}/header" Target="header-cover.xml"/>'
         f'<Relationship Id="rIdBrandFtr" Type="{R_NS}/footer" Target="footer-brand.xml"/></Relationships>')
     files['word/_rels/document.xml.rels'] = rels.encode()
 
     files['word/header-brand.xml'] = header_xml(label).encode()
+    files['word/header-cover.xml'] = cover_header_xml().encode()
     files['word/footer-brand.xml'] = footer_xml().encode()
+    files['word/_rels/header-cover.xml.rels'] = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rIdBrandLogo" Type="{R_NS}/image" Target="media/brand-header-logo.png"/>'
+        '</Relationships>').encode()
     files['word/_rels/header-brand.xml.rels'] = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -275,7 +307,7 @@ def brand(src, dst, label):
     ct = files['[Content_Types].xml'].decode()
     if 'Extension="png"' not in ct:
         ct = ct.replace('<Default ', '<Default Extension="png" ContentType="image/png"/><Default ', 1)
-    for part, typ in (('/word/header-brand.xml', 'header'), ('/word/footer-brand.xml', 'footer')):
+    for part, typ in (('/word/header-brand.xml', 'header'), ('/word/header-cover.xml', 'header'), ('/word/footer-brand.xml', 'footer')):
         if part not in ct:
             ct = ct.replace('</Types>', f'<Override PartName="{part}" ContentType='
                             f'"application/vnd.openxmlformats-officedocument.wordprocessingml.{typ}+xml"/></Types>')
