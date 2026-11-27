@@ -3,6 +3,7 @@
 **Date on replacement sheets:** Fri 27 Nov 2026  
 **Repository branch:** `build`  
 **Build commit tested:** Not recorded on the supplied sheets.  
+**Lecturer acceptance:** The project manager confirms that the lecturer gave verbal acceptance during the UAT on 27 Nov 2026. This is a reported verbal decision, not a signature or written confirmation in the returned sheet.  
 **Source of transcribed results:** `lecturer_v2.pdf`, `student_01_v2.pdf`, and `student_02_v2.pdf` in this folder. This summary records only the responses supplied from those sheets.
 
 ## Attendance and returned sheets
@@ -70,7 +71,9 @@ The lecturer did not mark any scenario result. The overall feedback and handwrit
 - Critical / High open defects: cannot be determined from these sheets alone.
 - Material observation requiring verification: Tester B reported seeing marks and percentages before release.
 - Known usability feedback: lecturer dashboard/navigation and L15 confusion; Tester B calendar motion, time-zone wording, and registration-number sign-up.
-- Overall decision: **Inconclusive**.
+- Scenario-outcome completeness: **Incomplete**.
+- Lecturer's deliverable acceptance: **Given verbally during the UAT on 27 Nov 2026**, as confirmed by the project manager. No signed or written acceptance is present in the returned sheet.
+- Overall scenario assessment: **Incomplete**, with the reported pre-release visibility observation retained for the record.
 
 **Rationale:** The replacement sheets do not contain enough marked scenario outcomes to establish that all Must acceptance scenarios passed. Tester B's written observation about pre-release result visibility conflicts with the expected behaviour and requires a controlled reproduction. The lecturer's overall “No” response and navigation notes are feedback, not a signed acceptance decision. These sheets do not constitute formal project acceptance or handover.
 
@@ -83,4 +86,4 @@ The lecturer did not mark any scenario result. The overall feedback and handwrit
 - Automated regression result: reported by the user in the project conversation; standalone output file and tested commit SHA not supplied here.
 - This summary: `2026-11-27_uat_results-summary.md`
 
-The 25 Nov UAT evidence remains unchanged. Do not treat unmarked rows as successful, infer a lecturer sign-off, or claim the manual UAT passed.
+The 25 Nov UAT evidence remains unchanged. Do not treat unmarked rows as successful or claim a signed acceptance. The lecturer's verbal acceptance is recorded from the project manager's confirmation, separately from the unmarked scenario outcomes.
