@@ -108,7 +108,10 @@
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.md` | Replacement Tester A UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.pdf` | Replacement Tester A UAT sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.md` | Replacement Tester B UAT sheet source |
-| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.pdf` | Replacement Tester B UAT sheet |\n| 27 Nov | `evidence/2026-11-27/lecturer_v2.pdf` | Revised lecturer UAT sheet PDF |\n| 27 Nov | `evidence/2026-11-27/student_01_v2.pdf` | Revised student Tester A UAT sheet PDF |\n| 27 Nov | `evidence/2026-11-27/student_02_v2.pdf` | Revised student Tester B UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.pdf` | Replacement Tester B UAT sheet |
+| 27 Nov | `evidence/2026-11-27/lecturer_v2.pdf` | Revised lecturer UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/student_01_v2.pdf` | Revised student Tester A UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/student_02_v2.pdf` | Revised student Tester B UAT sheet PDF |
 
 ## 2. Folder and evidence coverage check
 
@@ -129,7 +132,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 3. Privacy/content review completed on 27 Nov. The tracked PDFs flagged by the initial text scan were inspected and confirmed not to contain real personal information or live credentials; the demo accounts and passwords are dummy test credentials. The screenshot collection was visually reviewed using a contact sheet. Sender profile photos remain visible in email screenshots by deliberate decision for correspondence context; this exception is documented in `evidence/README.md`. Original email exports remain outside Git and are covered by ignore rules.
 4. The 23–25 Nov screenshot timestamps have been explained: the screenshots were captured after the relevant workday but relate to the earlier day's work. Their original paths are retained; this is a documented timing explanation, not an unresolved filing error.
 5. The revised 27 Nov v2 PDF sheets have been transcribed into `evidence/2026-11-27/2026-11-27_uat_results-summary.md`. The summary preserves unmarked rows and records the lecturer's verbal deliverable acceptance separately from the incomplete scenario outcomes. Tester B's pre-release Gradebook observation still requires controlled reproduction; no cause or fix is claimed.
-6. Reconcile the evidence README's folder notes with the actual inventory. Its current folder note for 16 Nov does not fully describe the file placement and says the written go-ahead was recorded 17 Nov.
+6. The evidence README's 16 Nov folder note now identifies the redacted reply PDF and the PM's file note, and distinguishes the email event date from the 17 Nov recording and PDF-export date.
 
 ## 4. T48 completion status
 
