@@ -23,13 +23,13 @@ The following screenshots were captured on 27 November 2026 from the delivered a
 
 The exam judges project management rather than the product, so I kept the product small (D-02) and spent the effort on planning, control and evidence. Every artefact this report cites is in the repository or in the dated `evidence/` folder; the decision log (D-01 to D-19) records why each management choice was made.
 
-| Item | Baseline v1.0 (14 Nov) | Baseline v1.1 (21 Nov) |
+| Item | v1.0 | v1.1 |
 |---|---|---|
-| Period | 12–27 Nov, 14 working days (CR-01 approved 16 Nov) | unchanged |
-| Effort baseline (BAC) | 97.5 h | 105.5 h (CR-02 to CR-05, +8 h) |
-| Management reserve | 6 h (committed to the recovery plan, D-13) | unchanged |
-| Cash cost baseline | UGX 6,900 (incl. 15% contingency) | unchanged |
-| Work packages | 16 | 16 (CR tasks T53–T56 sit in packages 2.2, 2.3 and 3.1) |
+| Period | 12–27 Nov; 14 working days | Unchanged |
+| BAC | 97.5 h | 105.5 h (+8 h; CR-02–05) |
+| Reserve | 6 h; used for recovery | Unchanged |
+| Cash baseline | UGX 6,900 incl. 15% contingency | Unchanged |
+| WBS packages | 16 | 16; CR tasks added |
 
 ## 2. Project charter (part a)
 
@@ -41,13 +41,13 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 
 **Measurable objectives.**
 
-| # | Objective | Measure | Target date |
-|---|---|---|---|
-| O1 | Lecturer manages course content and creates topic-tagged tests, assignments and exams | Three assessment types; manual UAT outcomes recorded | Built 16 Nov; UAT returned 27 Nov, scenario marks incomplete |
-| O2 | Students submit answers online before a deadline | 100% timestamped; late submissions blocked | 17 Nov |
-| O3 | Every submission is marked automatically against one guide | 100% agreement across 30 objective submissions | Built 18 Nov; verified 19 Nov |
-| O4 | Lecturer reviews, overrides and exports results | Override and CSV export automated-tested; manual UAT incomplete | Built and tested 18–19 Nov |
-| O5 | The full PM life cycle is run and evidenced within time and budget | Closure artefacts complete; cash ≤ UGX 6,900; effort ≤110% BAC | 27 Nov |
+| ID | Objective | Measure / outcome |
+|---|---|---|
+| O1 | Lecturer manages content and creates three assessment types | Built 16 Nov; UAT marks incomplete |
+| O2 | Students submit before deadline | Timestamped; late submissions blocked (17 Nov) |
+| O3 | Automatic marking against one guide | 100% agreement on 30 submissions (19 Nov) |
+| O4 | Lecturer reviews, overrides and exports results | Built and automated-tested 18–19 Nov; manual UAT incomplete |
+| O5 | Complete PM life cycle within budget | Closure evidence; cash ≤UGX 6,900; effort ≤110% BAC (27 Nov) |
 
 **Deliverables.**
 
@@ -56,14 +56,14 @@ The full charter is in PLAN.md section 1 and was sent to the lecturer as `docs/c
 
 **Scope boundaries.** In scope, by MoSCoW priority:
 
-| Priority | Feature |
+| Priority | Included scope |
 |---|---|
-| Must | Lecturer and student roles with login and role-based access |
-| Must | Weekly topic log; tagged MCQ, true/false, exact-text and tolerant-numeric bank |
-| Must | Assessment builder; student answer and on-time submission |
-| Must | Per-assessment guide; auto-marking; student/question results; override; CSV export |
-| Should | Dashboard; accessibility and UI polish; validation and hardening |
-| Could | Keyword short answers (conditional on SPI ≥1; dropped under D-13) |
+| Must | Lecturer/student accounts and role access |
+| Must | Weekly topics; four tagged question types |
+| Must | Assessment creation and timed submission |
+| Must | Marking, results, override and CSV export |
+| Should | Dashboard, accessibility, validation and hardening |
+| Could | Keyword marking; dropped under D-13 |
 
 Out of scope: essay or AI marking, AI question generation, paper assessments (unless approved as a real change), OCR, LMS or single sign-on integration, plagiarism checks, notifications, production hosting and real student data. Three approved changes later widened the product scope: course units (CR-03), unit management by lecturers (CR-04) and self-registration against a list of registration numbers (CR-05). Section 6 reports them.
 
@@ -94,21 +94,21 @@ Out of scope: essay or AI marking, AI question generation, paper assessments (un
 
 **Stakeholder register.**
 
-| ID | Stakeholder | Role | Interest and expectations | Influence / interest | Strategy |
-|---|---|---|---|---|---|
-| S1 | Student (me) | Project manager; analyst, developer and tester | On-time delivery; sound PM evidence | High / High | Own plan and daily control |
-| S2 | Course lecturer | Sponsor and approving stakeholder; examiner; stands in for lecturer users | Feasible scope; credible evidence and reporting | High / High | Manage closely |
-| S3 | Head of Department | Academic governance and integrity | Policy compliance | High / Low | Keep satisfied; escalate only if needed |
-| S4 | Two or three classmates | **People providing assistance**: UAT as student users | Clear, brief UAT session | Low / Medium | Keep informed; invite by 21 Nov and brief before UAT |
-| S5 | Future student users | Represented by S4 | Fair results; privacy | Low / High | Keep informed through the user guide |
+| ID | Stakeholder | Role | Interest | Influence / interest |
+|---|---|---|---|---|
+| S1 | Student | PM; analyst, developer, tester | Delivery; PM evidence | High / High |
+| S2 | Lecturer | Sponsor; approver; examiner | Feasible scope; credible evidence | High / High |
+| S3 | HoD | Academic governance | Policy compliance | High / Low |
+| S4 | Classmates (2–3) | Student UAT testers | Clear, brief test | Low / Medium |
+| S5 | Future students | End users; represented by S4 | Fair results; privacy | Low / High |
 
 **Engagement plan.** The table below compares each stakeholder's current (C) and desired (D) engagement and the action that closes the gap.
 
-| Stakeholder | Current → desired | Action |
+| Stakeholder | Shift | Engagement |
 |---|---|---|
-| Lecturer | Neutral → Supportive | Request decisions; send brief updates (14, 19 and 24 Nov) |
-| Head of Department | Unaware → Neutral | Escalate only if needed; none to date |
-| Testers | Unaware → Supportive | Invite with 30-minute slot and script. All three confirmed 12 Nov; R11 fell 6→2 |
+| Lecturer | Neutral → Supportive | Seek decisions; updates on 14, 19, 24 Nov |
+| HoD | Unaware → Neutral | Escalate only if needed; none |
+| Testers | Unaware → Supportive | 30-minute script session; 3 confirmed 12 Nov; R11: 6→2 |
 
 The lecturer engaged mostly remotely, by WhatsApp and email. His replies have been short and fast (13 Nov 04:22, 16 Nov 08:10, 20 Nov 08:32), so the communication plan now treats WhatsApp as a working channel, confirmed by email (R05).
 
@@ -121,16 +121,17 @@ The lecturer engaged mostly remotely, by WhatsApp and email. His replies have be
 - **Lecturer:** about 2 h for approvals, the change decision, UAT and acceptance.
 - **Each student tester:** about 30 minutes.
 
-| Activity | Student (PM) | Lecturer | HoD | Testers |
+| Activity | PM | Lecturer | HoD | Testers |
 |---|---|---|---|---|
-| Charter and scope | R/A | Approves | - | - |
-| Baseline plan | R/A | I | - | - |
-| Build and test | R/A | - | - | - |
-| Progress updates | R/A | I | - | - |
-| Change decisions | R (analysis) | A (decision) | C if major | - |
+| Charter / scope | R/A | Approves | - | - |
+| Baseline / updates | R/A | I | - | - |
+| Build / test | R/A | - | - | - |
+| Change decisions | R | A | C* | - |
 | UAT | R/A | C | - | C |
-| Acceptance and handover | R | A (verbal acceptance recorded) | I | - |
-| Report and submission | R/A | I | - | - |
+| Acceptance / handover | R | A** | I | - |
+| Report / submission | R/A | I | - | - |
+
+*For major changes. **Verbal acceptance recorded.
 
 R = responsible, A = accountable, C = consulted, I = informed.
 
@@ -140,27 +141,27 @@ R = responsible, A = accountable, C = consulted, I = informed.
 
 The WBS is deliverable-based, with three branches and **16 work packages** (minimum 8). The full dictionary, with a "done when" line and an estimate for each package, is PLAN.md section 3.1 (Appendix B).
 
-| WBS | Work package | Tasks | Est (h) |
-|---|---|---|---|
-| **1** | **Project management deliverables** | | |
-| 1.1 | Approved charter and scope | T01, T03, T04 | 3 |
-| 1.2 | Stakeholder register and engagement plan | T05 | 1.5 |
-| 1.3 | Baseline: WBS, schedule, budget, risk, comms, quality | T07–T11 | 4 |
-| 1.4 | Evidence archive | T02, daily | 1 + daily |
-| 1.5 | Control and closure | T26, T39, T45–T48, daily | 7 + 7 recurring |
-| 1.6 | Report and defence | T19, T29, T42, T49–T52 | 14.5 |
-| **2** | **script'd application v1.0** | | |
-| 2.1 | Design: requirements, ERD, marking rules, wireframes | T06, T12, T13 | 5 |
-| 2.2 | Accounts and access control | T14, T15, T56 (CR-05) | 5.5 + 3 |
-| 2.3 | Course content and question bank | T16, T17, T54–T55 (CR-03, CR-04) | 4.5 + 4.5 |
-| 2.4 | Assessment builder and student submission | T18, T20 | 6 |
-| 2.5 | Marking guide and auto-marking engine | T21, T22 (T28 dropped) | 7.5 |
-| 2.6 | Results, override, CSV export, dashboard | T23, T24 | 4.5 |
-| 2.7 | Release: accuracy, hardening, polish, system test, UAT, fixes | T25, T27, T32, T33, T36, T40, T41, T43, T44 | 19.5 |
-| 2.8 | User guide and README | T38 | 2 |
+| WBS | Work package | Tasks | h |
+|---|---|---|---:|
+| **1** | **Project management** | | |
+| 1.1 | Charter and scope | T01, T03, T04 | 3 |
+| 1.2 | Stakeholders and engagement | T05 | 1.5 |
+| 1.3 | Baseline plan | T07–T11 | 4 |
+| 1.4 | Evidence archive | T02; daily | 1 + daily |
+| 1.5 | Control and closure | T26, T39, T45–48; daily | 7 + recurring |
+| 1.6 | Report and defence | T19, T29, T42, T49–52 | 14.5 |
+| **2** | **script'd application** | | |
+| 2.1 | Requirements and design | T06, T12, T13 | 5 |
+| 2.2 | Accounts and access | T14, T15, T56 | 8.5 |
+| 2.3 | Course content and questions | T16, T17, T54–55 | 9 |
+| 2.4 | Builder and submission | T18, T20 | 6 |
+| 2.5 | Marking engine (T28 dropped) | T21, T22 | 7.5 |
+| 2.6 | Results and dashboard | T23, T24 | 4.5 |
+| 2.7 | Test, harden and release | T25, T27, T32–33, T36, T40–41, T43–44 | 19.5 |
+| 2.8 | User guide / README | T38 | 2 |
 | **3** | **Change management** | | |
-| 3.1 | Change log, impact analyses, decisions | T30, T31, T37 (released), T53 (CR-02) | 5 + 0.5 |
-| 3.2 | Approved change implementation (reserve) | T34, T35 | 6 (reserve) |
+| 3.1 | Change records and analysis | T30–31, T37, T53 | 5.5 |
+| 3.2 | Approved changes (reserve) | T34–35 | 6 |
 
 ### 4.2 Schedule
 
@@ -168,17 +169,17 @@ The schedule is a linked activity list of 52 tasks plus 28 recurring control tas
 
 **Milestones.**
 
-| ID | Milestone | Baseline | Actual / forecast |
+| ID | Milestone | Baseline | Actual / status |
 |---|---|---|---|
-| M0 | Charter and scope approved | Thu 12 Nov | Fri 13 Nov (I-01) |
-| M1 | Baseline v1.0 frozen and sent | Fri 13 Nov | Sat 14 Nov, 19:16 (I-02) |
-| M2 | Online assessment flow works | Tue 17 Nov | Wed 18 Nov (D-13) |
-| M3 | Auto-marking end to end | Wed 18 Nov | Thu 19 Nov (D-13) |
-| M4 | Progress update #1 sent | Thu 19 Nov | Thu 19 Nov, 14:40 |
-| M5 | Change decision recorded | Fri 20 Nov | Sat 21 Nov (D-19; baseline v1.1) |
-| M6 | Progress update #2 sent | Tue 24 Nov | Tue 24 Nov |
-| M7 | UAT and deliverable acceptance | Wed 25 Nov | Fri 27 Nov: lecturer verbally accepted (PM-recorded); UAT marks incomplete; repository transfer pending submission |
-| M8 | Project closed and submitted | Fri 27 Nov | Pending; planned 27 Nov, deadline 2 Dec 2026 |
+| M0 | Charter approved | 12 Nov | 13 Nov (I-01) |
+| M1 | v1.0 issued | 13 Nov | 14 Nov, 19:16 (I-02) |
+| M2 | Submission flow | 17 Nov | 18 Nov (D-13) |
+| M3 | Auto-marking | 18 Nov | 19 Nov (D-13) |
+| M4 | Update #1 | 19 Nov | 19 Nov, 14:40 |
+| M5 | Change decision / v1.1 | 20 Nov | 21 Nov (D-19) |
+| M6 | Update #2 | 24 Nov | 24 Nov |
+| M7 | UAT / acceptance | 25 Nov | 27 Nov; verbal acceptance; UAT incomplete; transfer pending |
+| M8 | Close / submit | 27 Nov | Pending; deadline 2 Dec 2026 |
 
 **Critical path.** I marked the critical path by judgement when I built the baseline. On 16 Nov I generated an activity-on-node network with forward and backward passes (`docs/network/`, CR-02, Appendix D). It confirmed a 53-hour critical path:
 
@@ -192,18 +193,20 @@ The CPM check also found 12 tasks whose critical-path flag was wrong. T10 had ze
 
 The budget is in `deliverables/script-d_Budget.xlsx` (Appendix E). Cash is planned in UGX and effort in hours, because the project's only cash costs are printing and my labour is unpaid (D-05).
 
-| ID | Item | Qty | Unit (UGX) | Planned (UGX) | Assumption |
-|---|---|---|---|---|---|
-| B01 | Printing: charter for signature | 2 pages | 500 | 1,000 | Signature copy; email approval used instead (D-08) |
-| B02 | Printing: UAT scripts and feedback forms | 8 pages | 500 | 4,000 | 4 testers; 2 pages each |
-| B03 | Printing: acceptance and handover forms | 2 pages | 500 | 1,000 | Signature copies |
-| B04–B08 | Software, hosting, data, transport, electricity | - | 0 | 0 | Free tools; local run; no extra data, travel or power cost |
-| B09 | Labour (own time) | 97.5 h (v1.1: 105.5 h) | 0 | 0 | Unpaid; tracked as effort |
-| | **Base estimate** | | | **6,000** | |
-| | Contingency (15%) | | | 900 | Reprints, extra pages, top-of-range price |
-| | **Cost baseline** | | | **6,900** | |
-| | Management reserve | | | 6,000 | Released by approved change only |
-| | **Total project budget** | | | **12,900** | |
+| ID | Item | Qty | UGX/unit | Budget UGX |
+|---|---|---:|---:|---:|
+| B01 | Charter print | 2 pages | 500 | 1,000 |
+| B02 | UAT forms | 8 pages | 500 | 4,000 |
+| B03 | Handover forms | 2 pages | 500 | 1,000 |
+| B04–08 | Software, hosting, data, travel, power | - | 0 | 0 |
+| B09 | Labour (105.5 h) | - | 0 | 0 |
+| | Base estimate | | | **6,000** |
+| | 15% contingency | | | 900 |
+| | Cost baseline | | | **6,900** |
+| | Management reserve | | | 6,000 |
+| | Total budget | | | **12,900** |
+
+*Free/local tools; no paid services, travel or separate power cost. Labour is unpaid and tracked as effort. B01 not printed; email approval used. Reserve is released only by approved change.*
 
 The effort budget is the BAC: 90.5 h of work packages plus 7 h of recurring control tasks, 97.5 h in all, with a 6-hour reserve held as a single change window (D-06). The approved changes CR-02 to CR-05 added 8 h, so the v1.1 BAC is 105.5 h. The reserve was already committed to the recovery plan, so these changes are funded by extra hours, not from the reserve (I-04). The two formal progress updates and the subsequent status snapshots are compared in section (e); those figures are kept separate from the baseline estimates.
 
@@ -213,21 +216,21 @@ The effort budget is the BAC: 90.5 h of work packages plus 7 h of recurring cont
 
 Thirteen risks are scored for probability (P) and impact (I) on a 1–5 scale. Score = P × I; priority is High at 15 or more, Medium at 8–14 and Low at 7 or less. I review the register at the start of every working day and record each change in a dated risk-review log (PLAN.md section 7, Appendix F). The register below shows the scores at 21 Nov.
 
-| ID | Risk (cause → event → effect) | P | I | Score | Priority | Response | Owner |
-|---|---|---|---|---|---|---|---|
-| R01 | Answer variations → engine mis-marks → wrong results | 4 | 5 | 20 | High | Objective types; normalise text; numeric tolerance; 30-script test; manual override | Student (QA) |
-| R02 | One person, 14 days → tasks overrun → milestones slip | 3 | 4 | 12 | Medium | Protect critical path; daily EVM; use reserve; defer lower priorities | Student (PM) |
-| R03 | Report and evidence underestimated → weak PM marks | 1 | 5 | 5 | Low | Draft as work proceeds; save evidence daily | Student (PM) |
-| R04 | Lecturer requests a scope change → extra work | 5 | 4 | 20 | High | Active: change control, reserve and priority trade-offs | Student (PM); lecturer decides |
-| R05 | Lecturer unavailable → milestones blocked | 3 | 4 | 12 | Medium | Book slots; allow email/WhatsApp approval; remote UAT | Student (PM) |
-| R06 | Illness or other coursework → lost days | 4 | 4 | 16 | High | Use reserve; work afternoons; escalate loss over one day | Student (PM) |
-| R07 | Student sees the guide or others' answers, or claims a role at sign-up → integrity breach | 3 | 2 | 6 | Low | Route-level role checks; access tests; pre-loaded sign-up list | Student (Dev) |
-| R08 | Laptop failure, no backup → work lost | 2 | 5 | 10 | Medium | Daily push to private remote | Student (Dev) |
-| R09 | Scope creep or gold-plating → delay | 3 | 3 | 9 | Medium | Enforce scope boundary; log ideas before approval | Student (PM) |
-| R10 | Personal data in evidence or test data → confidentiality breach | 2 | 4 | 8 | Medium | Use synthetic data, role labels and redacted screenshots | Student (PM) |
-| R11 | Too few UAT testers → weak validation | 1 | 2 | 2 | Low | Invite three early; lecturer also tests | Student (QA) |
-| R12 | Printing price or access differs from plan | 2 | 1 | 2 | Low | Accept 15% contingency | Student (PM) |
-| R13 | Lecturer rejects the 27 Nov end date → two working days lost | 1 | 4 | 4 | Low | Request written decision; fallback finish 25 Nov | Student (PM) |
+| ID | Risk | P | I | Score | Level | Response | Owner |
+|---|---|---:|---:|---:|---|---|---|
+| R01 | Answer variation; marking error | 4 | 5 | 20 | High | Normalise; tolerance; 30-script test; override | QA |
+| R02 | Solo workload; milestone slip | 3 | 4 | 12 | Med. | Critical path; daily EVM; reserve; defer low priorities | PM |
+| R03 | Report/evidence under-scoped | 1 | 5 | 5 | Low | Draft progressively; save daily evidence | PM |
+| R04 | Lecturer change request; extra work | 5 | 4 | 20 | High | Change control; reserve; trade-offs | PM / lecturer |
+| R05 | Lecturer unavailable; blocked approval | 3 | 4 | 12 | Med. | Book slots; remote approval and UAT | PM |
+| R06 | Illness/coursework; lost time | 4 | 4 | 16 | High | Reserve; afternoon work; escalate >1 day | PM |
+| R07 | Guide/answer exposure; false role claim | 3 | 2 | 6 | Low | Route checks; access tests; pre-loaded users | Dev |
+| R08 | Device failure; lost work | 2 | 5 | 10 | Med. | Daily private-remote push | Dev |
+| R09 | Scope creep; delay | 3 | 3 | 9 | Med. | Enforce scope; log ideas before approval | PM |
+| R10 | Personal data exposure | 2 | 4 | 8 | Med. | Synthetic data; role labels; redact images | PM |
+| R11 | Too few UAT testers | 1 | 2 | 2 | Low | Invite 3 early; lecturer also tests | QA |
+| R12 | Printing cost/access variance | 2 | 1 | 2 | Low | 15% contingency | PM |
+| R13 | 27 Nov date rejected; 2 days lost | 1 | 4 | 4 | Low | Seek written decision; 25 Nov fallback | PM |
 
 Figure 5 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
 
@@ -237,18 +240,18 @@ Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9
 
 ### 5.2 Communication plan
 
-| What | To | Purpose | When | Channel |
-|---|---|---|---|---|
-| Charter and scope approval | Lecturer | Approve feasible scope | 12 Nov planned; done 13 Nov | Printed charter planned; done by email and WhatsApp (D-08, D-12) |
-| Baseline v1.0 | Lecturer | Baseline scope, dates, cost and variance | 14 Nov, 19:16 | Email with spreadsheets |
-| Progress updates #1 and #2 | Lecturer | Schedule/cost variance, risks and issues | 19 Nov (sent 14:40); 24 Nov | Email (template in PLAN.md section 11.3) |
-| Change requests and decisions | Lecturer | Approve/reject each change | When raised; decision by 21 Nov | Email; recorded in the change log |
-| UAT invitation | Testers, lecturer | Book slot; issue test script | By 21 Nov | Message or email |
-| UAT and acceptance | Lecturer | Review UAT; decide acceptance | Planned 25 Nov; verbal acceptance 27 Nov | UAT session; verbal decision and limitation logged |
-| Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of trigger | Email or in person |
-| Daily status | Self | Control | Daily | Status log and workbook |
-| Repository handover | Lecturer | Receive repository access/ownership | At final submission (T52) | Record transfer method and acknowledgement |
-| Final submission | Examiner | Submit report, workbooks and evidence | Planned 27 Nov; official deadline 2 Dec | Exam submission channel |
+| Communication | Recipient | Purpose / timing | Channel |
+|---|---|---|---|
+| Charter approval | Lecturer | Planned 12 Nov; received 13 Nov | Email + WhatsApp (D-08, D-12) |
+| Baseline v1.0 | Lecturer | Scope, dates, cost; 14 Nov, 19:16 | Email + workbooks |
+| Progress updates | Lecturer | Variance, risks, issues; 19 and 24 Nov | Email |
+| Change decisions | Lecturer | On each request; decisions by 21 Nov | Email; change log |
+| UAT invitation | Testers, lecturer | By 21 Nov; book and brief | Message/email |
+| UAT / acceptance | Lecturer | Planned 25 Nov; verbal decision 27 Nov | Session; limitation recorded |
+| Escalation | Lecturer, then HoD | Within 24 h of trigger | Email / in person |
+| Daily status | PM | Daily control | Status log / workbook |
+| Repository handover | Lecturer | At submission; transfer pending | Record method and receipt |
+| Final submission | Examiner | Planned 27 Nov; deadline 2 Dec | Exam channel |
 
 Every message sent or received is saved in that day's evidence folder, with names, numbers and addresses redacted (R10).
 
@@ -256,18 +259,18 @@ Every message sent or received is saved in that day's evidence folder, with name
 
 A task is done only when its acceptance criteria are met and demonstrated, the code is committed with tests passing, no access-control leak exists, inputs are validated, and the documents, hours and evidence are updated (definition of done, PLAN.md section 8.1).
 
-| Deliverable | Criterion | Target | Measured in | Result at closure review |
-|---|---|---|---|---|
-| Marking engine | Agreement with hand-marking (30 submissions × 10 objective items) | 100% | T25, T27 | 100% on 300 answers (19 Nov) |
-| Marking engine | Same input marked twice gives the same result | 100% | T25 | Passed (19 Nov) |
-| Marking engine | A guide correction re-marks every affected submission | 100% | T36 | Defect found and fixed 23 Nov; post-fix suite recorded 467 passed |
-| Submission | Stored with timestamp; late submissions blocked | 100% of UAT cases | T43 | Automated checks recorded; replacement UAT scenario outcomes are incomplete |
-| Access control | Student cannot open the guide, others' results or lecturer pages | 0 failures | T32 | Access matrix passed; hardening suite recorded 457 passed |
-| Release | Open critical / high defects | 0 / 0 | T44 | No confirmed Critical/High issue recorded after fixes; Tester B's pre-release visibility observation remains unverified and requires controlled reproduction |
-| UAT | Scripted scenarios passed | ≥ 90% first run; 100% after fixes | T43–T44 | Not established by returned sheets: 8 Pass, 0 Fail, 0 Inconclusive and 31 unmarked across 39 rows |
-| Usability | Testers take and submit a test without help | ≥ 2 of 3 | T43 | Not established: lecturer circled No; Tester B did not select an overall response; Tester A's overall-feedback page was not supplied |
-| Requirements | Every Must user story's criteria pass | 100% | T43 | Not established by the incomplete manual UAT outcomes |
-| Report | Length and coverage | 10–15 pages; all parts (a)–(g) | T49–T50 | Parts (a)–(g) drafted; final assembly and PDF export pending |
+| Deliverable | Acceptance measure | Target | Evidence / result |
+|---|---|---|---|
+| Marking accuracy | Match hand-marking on 30 × 10 items | 100% | 300/300 (19 Nov) |
+| Determinism | Same input, same mark | 100% | Passed (19 Nov) |
+| Re-marking | Guide edit updates submissions | 100% | Fixed 23 Nov; 467 tests passed |
+| Submission | Timestamped; late work blocked | 100% | Automated checks; manual UAT incomplete |
+| Access | No student access to guides, peers' results or lecturer pages | 0 failures | Matrix passed; 457 hardening tests |
+| Release | Open Critical / High defects | 0 / 0 | None confirmed; Tester B visibility observation unverified |
+| UAT | Scenarios passed | ≥90%; 100% after fixes | Not established: 8 Pass, 31 unmarked / 39 |
+| Usability | Complete test unaided | ≥2 of 3 | Not established; feedback incomplete |
+| Must requirements | Acceptance criteria passed | 100% | Not established by incomplete UAT |
+| Report | 10–15 pages; parts (a)–(g) | Required | Drafted; final export pending |
 
 Testing combined pytest unit tests for each marking rule, Flask test-client integration tests from creation to results, access-control tests, a hand-marked accuracy test run **before** the engine marked the same scripts, full regression after changes, and scripted UAT. The lecturer's deliverable acceptance was verbal and is recorded separately from the incomplete scenario checkboxes.
 
