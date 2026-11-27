@@ -4,11 +4,11 @@
 
 The replacement UAT sheets dated 27 November 2026 were received from the lecturer and two student testers. The recorded outcomes are incomplete: Tester A marked eight of eleven scenarios Pass; Tester B and the lecturer did not mark scenario outcomes. The lecturer circled **No** when asked whether they could finish without help and identified L15 as the most confusing step. Tester B reported seeing marks and percentages in the Gradebook before release. The observation requires a controlled reproduction before its cause can be confirmed.
 
-The UAT summary therefore records the overall assessment as **Inconclusive**. The sheets do not establish that all Must scenarios passed and do not constitute a formal lecturer acceptance decision. No signed or written acceptance evidence is recorded in the supplied replacement sheets. T45 acceptance is not complete. Evidence: `evidence/2026-11-27/2026-11-27_uat_results-summary.md` and the three v2 PDFs listed there.
+The project manager confirms that the lecturer gave **verbal acceptance of the deliverables during the UAT on 27 November 2026**. This is the acceptance decision for the project and is recorded on that basis. The returned lecturer sheet contains feedback but no signature or written acceptance, so the verbal decision is not presented as a signed record. The scenario checkboxes remain incomplete: the sheets do not establish a complete manual UAT pass rate. Tester B's pre-release visibility observation remains documented for transparency and was not silently converted into a pass or erased by the acceptance decision. T45's acceptance component is therefore complete by verbal acceptance; the handover component is recorded separately below. Evidence: `evidence/2026-11-27/2026-11-27_uat_results-summary.md` and the three v2 PDFs listed there.
 
 ## 2. Handover
 
-The handover record remains a draft. Recipient, transfer method, date, delivered revision and receipt/signature must be completed only from an actual handover. No handover or recipient acknowledgement is claimed. See `docs/handover-record.md`.
+The handover record remains a draft pending confirmation of what was actually transferred, to whom, by which method and when. Verbal acceptance is not itself proof that source code, documentation, spreadsheets and the closure pack were handed over. No transfer or recipient acknowledgement is claimed without that evidence. See `docs/handover-record.md`.
 
 ## 3. Planned versus actual
 
@@ -20,7 +20,7 @@ The handover record remains a draft. Recipient, transfer method, date, delivered
 
 The project experienced a one-day loss of work and recovered schedule performance through replanning, protecting critical-path tasks, using the planned reserve and dropping optional work. It also showed the importance of recording change decisions before implementation: CR-02 and CR-03 were built before the decision, while CR-04 and CR-05 followed the decision process.
 
-Testing at different levels found different defects. Hardening, system testing and regression each contributed evidence that unit tests alone could not provide. The replacement UAT sheets also demonstrate why manual feedback must be transcribed faithfully: unmarked scenarios cannot be counted as passes, and a written observation about pre-release result visibility needs controlled reproduction rather than assumption. The lecturer's navigation feedback and the student testers' comments about calendar movement, time-zone wording and registration-number sign-up should remain documented even where no further implementation is approved.
+Testing at different levels found different defects. Hardening, system testing and regression each contributed evidence that unit tests alone could not provide. The replacement UAT sheets also demonstrate why manual feedback must be transcribed faithfully: unmarked scenarios cannot be counted as passes, and a written observation about pre-release result visibility remains a recorded limitation even where the lecturer verbally accepts the deliverables. The lecturer's navigation feedback and the student testers' comments about calendar movement, time-zone wording and registration-number sign-up should remain documented even where no further implementation is approved.
 
 Daily records should be completed at the end of each working day. Missing contemporaneous evidence must remain an explicit limitation rather than being reconstructed as if it had been captured at the time. The full account is in `docs/lessons-learned.md`.
 
