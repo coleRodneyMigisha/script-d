@@ -8,15 +8,15 @@ script'd is a small web application in which a lecturer records the topics cover
 
 ### Application snapshots
 
-The following screenshots were captured during system testing on 21 November 2026. They show representative lecturer and student workflows in the delivered application.
+The following screenshots were captured on 27 November 2026 from the delivered application. They show representative lecturer and student views.
 
-![Figure 1. Lecturer home and course dashboard.](../../evidence/2026-11-21/2026-11-21_screenshot_t33-lecturer-home-1100.png){ width=78% }
+![Figure 1. Lecturer dashboard.](../../evidence/2026-11-27/lecturer01_dashboard.png){ width=78% }
 
-![Figure 2. Assessment builder.](../../evidence/2026-11-21/2026-11-21_screenshot_t33-builder-1100.png){ width=78% }
+![Figure 2. Lecturer results view.](../../evidence/2026-11-27/lecturer01_results.png){ width=78% }
 
-![Figure 3. Student assessment view.](../../evidence/2026-11-21/2026-11-21_screenshot_t33-student-assessment-1100.png){ width=78% }
+![Figure 3. Student dashboard.](../../evidence/2026-11-27/student01_dashboard.png){ width=78% }
 
-![Figure 4. Results view.](../../evidence/2026-11-21/2026-11-21_screenshot_t33-results-1100.png){ width=78% }
+![Figure 4. Student calendar.](../../evidence/2026-11-27/student01_calendar.png){ width=78% }
 
 
 **AI assistance disclosure.** AI assistants supported planning and documentation. Claude was used during earlier project planning and control for planning support, drafting and reviewing documents, and checking consistency across the plan, spreadsheets and logs. ChatGPT was used during final closure to reconcile project records, edit report sections and prepare the report-export workflow. These tools did not make project decisions, conduct UAT, perform the application's tests or grant stakeholder approval. I remain responsible for the implementation, evidence and accuracy of this report.
@@ -229,9 +229,9 @@ Thirteen risks are scored for probability (P) and impact (I) on a 1–5 scale. S
 | R12 | Printing price or access differs from plan | 2 | 1 | 2 | Low | Accept: 15% contingency | Student (PM) |
 | R13 | Lecturer rejects the 27 Nov end date → two working days lost | 1 | 4 | 4 | Low | Mitigate: written decision requested; fallback plan to finish by 25 Nov | Student (PM) |
 
-Figure 1 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
+Figure 5 plots the same thirteen risks on a probability-impact grid, coloured by priority. Three risks sit in the High band (R01, R04 and R06); R01 and R04 score 20 and carry the most exposure.
 
-![Figure 1: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
+![Figure 5: Risk register heat map, scores at 21 Nov. Each cell shows its P × I score and the risks placed there.](img/risk-heatmap.png)
 
 Each risk also has a trigger. For example, R02 triggers when SPI falls below 0.9, R06 when more than 4 h are lost in a day, and R09 when work starts without a change-log entry. Several risks have triggered and been rescored: R02 and R06 on 14 Nov after the lost day; R09 on 16 and 17 Nov, when I built CR-02 and CR-03 before logging or deciding them; R04 on 21 Nov, when the lecturer approved four changes. Section 6 reports these responses.
 
