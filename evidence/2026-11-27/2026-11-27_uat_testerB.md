@@ -10,7 +10,7 @@ Use a separate private browser window. The project manager verifies the signed-i
 | S1 | Sign in. | Home lists the units available to this account. | | | | |
 | S2 | Sign out, then try the correct username with a wrong password. | Generic error; remains signed out. | | | | |
 | S3 | Sign in correctly. Open CSC2101, then Week 3 quiz: SQL basics. | Assessment identity, 5 questions, and deadline are clear. | | | | |
-| S4 | Answer: true; `  TUPLES `; SELECT; `drop  table`; 8. Submit once. | Submission confirmation appears. | | | | |
+| S4 | Answer in the displayed order: SELECT; true; `DROP TABLE`; 8; `TUPLES`. Submit once. | Submission confirmation appears. | | | | |
 | S5 | Reopen the quiz and try to change or resubmit. | Answers are read-only; second submission is refused. | | | | |
 | S6 | Before release, look for the quiz result and Gradebook entry. | Mark and correct answers remain hidden; awaiting-release status is clear. | | | | |
 | S7 | Open `/lecturer/` directly. | Access is refused; no lecturer content is shown. | | | | |
