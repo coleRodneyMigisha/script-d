@@ -160,3 +160,13 @@ def test_override_needs_a_reason_and_confirms_when_saved(client, seeded, db):
 def test_results_menu_lists_published_assessments(client, seeded):
     html = as_lecturer(client).get("/lecturer/results").get_data(as_text=True)
     assert QUIZ in html and "Mid-semester exam" not in html
+
+
+# ---- UAT S3/S4: a student must be able to tell which assessment they opened
+def test_student_sees_how_many_questions_the_quiz_has(client, seeded, db):
+    a = db.session.query(Assessment).filter_by(title=QUIZ).one()
+    login(client, *STUDENT)
+    html = client.get(f"/student/assessments/{a.id}").get_data(as_text=True)
+    assert "5 questions" in html and html.count("<fieldset") == 5 and "Question 1 of 5" in html
+    unit_html = client.get(f"/student/units/{a.course_unit_id}").get_data(as_text=True)
+    assert "5 questions" in unit_html and "3 questions" in unit_html
