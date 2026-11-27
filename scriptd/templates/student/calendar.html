@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Calendar · script'd{% endblock %}
+{% block content %}
+<h1>Calendar</h1>
+<p class="lead">When each assessment opens and closes, in date order. All times are East Africa Time.</p>
+<ol class="cards">
+{% for a, state in rows %}
+  <li><h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="badge{{ ' ok' if state == 'Submitted' }}">{{ state }}</span></h2>
+    <p class="meta"><span>{{ a.course_unit.code }}</span><span>{{ a.type|capitalize }}</span></p>
+    <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p></li>
+{% else %}
+  <li class="pencil">No assessment has been published for your units yet.</li>
+{% endfor %}
+</ol>
+{% endblock %}
