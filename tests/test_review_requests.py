@@ -109,3 +109,54 @@ def test_builder_uses_plain_date_labels_and_says_publishing_is_not_release(clien
     html = as_lecturer(client).get("/lecturer/assessments/new").get_data(as_text=True)
     assert ">Opens on<" in html and ">Closes on<" in html and "East Africa Time" in html
     assert "does <b>not</b> release results" in html
+
+
+# ---- CR-UI-07 results, guide, override
+def first_published(db):
+    return db.session.query(Assessment).filter_by(title=QUIZ).one()
+
+
+def test_results_page_has_back_guide_csv_and_release_labels(client, seeded, db):
+    a = first_published(db)
+    html = as_lecturer(client).get(f"/lecturer/assessments/{a.id}/results").get_data(as_text=True)
+    for text in ("Back to assessments", "Open marking guide", "Download CSV", "Results hidden from students", "Release results"):
+        assert text in html
+
+
+def test_release_changes_the_label_and_confirms(client, seeded, db):
+    a = first_published(db)
+    c = as_lecturer(client)
+    c.post(f"/lecturer/assessments/{a.id}/release", data={"_csrf": token(c, "/lecturer/")})
+    html = c.get(f"/lecturer/assessments/{a.id}/results").get_data(as_text=True)
+    assert "Results released to students" in html
+    assert ">Release results<" not in html
+
+
+def test_guide_page_has_back_to_results_and_a_policy_note(client, seeded, db):
+    a = first_published(db)
+    html = as_lecturer(client).get(f"/lecturer/assessments/{a.id}/guide").get_data(as_text=True)
+    assert "Back to results" in html and "re-marks all of them" in html and "overrides" in html
+
+
+def test_student_cannot_open_the_guide_by_url(client, seeded, db):
+    a = first_published(db)
+    login(client, *STUDENT)
+    r = client.get(f"/lecturer/assessments/{a.id}/guide")
+    assert r.status_code == 403 and "Which clause filters rows" not in r.get_data(as_text=True)
+
+
+def test_override_needs_a_reason_and_confirms_when_saved(client, seeded, db):
+    a, sub = submit_directly(db, "student01")
+    answer = sub.answers[0]
+    c = as_lecturer(client)
+    url = f"/lecturer/answers/{answer.id}/override"
+    r = c.post(url, data={"marks": "1", "reason": "  ", "_csrf": token(c, "/lecturer/")})
+    assert r.status_code == 400 and "Give a reason for the override." in r.get_data(as_text=True)
+    r = c.post(url, data={"marks": "0", "reason": "Checked by hand", "_csrf": token(c, "/lecturer/")}, follow_redirects=True)
+    html = r.get_data(as_text=True)
+    assert "Saved: student01" in html and "automatic mark" in html
+
+
+def test_results_menu_lists_published_assessments(client, seeded):
+    html = as_lecturer(client).get("/lecturer/results").get_data(as_text=True)
+    assert QUIZ in html and "Mid-semester exam" not in html
