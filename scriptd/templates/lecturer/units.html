@@ -40,8 +40,8 @@
 
   <div class="unit-management-panels">
     <section class="panel" aria-label="Add a course unit">
-      <h2>Add a course unit</h2>
-      <p class="helper">Create a new unit. You will be added as one of its lecturers.</p>
+      <h2>Create a new course unit</h2>
+      <p class="helper">You will become one of its lecturers.</p>
       <form method="post" action="{{ url_for('lecturer.add_unit') }}" novalidate>
         {{ csrf_field() }}
         <div class="field">
@@ -69,8 +69,8 @@
     </section>
 
     <section class="panel" aria-label="Join a course unit">
-      <h2>Join a course unit</h2>
-      <p class="helper">Join an existing unit to collaborate with its other lecturers.</p>
+      <h2>Join an existing course unit</h2>
+      <p class="helper">Its current lecturers do not need to approve your request.</p>
       {% if joinable %}
       <form method="post" action="{{ url_for('lecturer.join_unit') }}" novalidate>
         {{ csrf_field() }}
