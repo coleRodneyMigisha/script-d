@@ -55,3 +55,16 @@ def test_visiting_login_while_signed_in_says_who_you_are(client, seeded):
     assert r.status_code == 302
     page = client.get(r.headers["Location"]).get_data(as_text=True)
     assert "already signed in as" in page and "student01" in page
+
+# ---- CR-UI-04 topics
+def test_topics_page_has_one_sticky_note_before_the_form(client, seeded):
+    html = as_lecturer(client).get("/lecturer/topics").get_data(as_text=True)
+    assert html.count('id="topic-help"') == 1
+    assert html.index('id="topic-help"') < html.index('id="topic-form-title"') < html.index('id="topic-list-title"')
+
+
+def test_topic_form_marks_week_and_title_required(client, seeded):
+    html = as_lecturer(client).get("/lecturer/topics").get_data(as_text=True)
+    assert 'id="week" name="week" required' in html
+    assert re.search(r'<input class="blank" id="title" name="title"[^>]* required', html)
+    assert 'novalidate' in html
