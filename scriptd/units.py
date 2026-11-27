@@ -65,9 +65,16 @@ def render_units(status=200, **forms):
 
 @main.get("/units", endpoint="unit_landing")
 def unit_landing():
-    """First page after sign-in: choose a course unit before entering the workspace."""
-    units = taught_units() if current_user.role == "lecturer" else enrolled_units()
-    return render_template("unit_landing.html", landing_units=units, hide_sidebar=True)
+    """First page after sign-in: open an existing unit or browse units to join."""
+    if current_user.role == "lecturer":
+        landing_units = taught_units()
+    else:
+        landing_units = enrolled_units()
+    current_ids = {unit.id for unit in landing_units}
+    browse_units = [unit for unit in db.session.query(CourseUnit).order_by(CourseUnit.code)
+                    if unit.id not in current_ids]
+    return render_template("unit_landing.html", landing_units=landing_units, browse_units=browse_units,
+                           hide_sidebar=True)
 
 
 @lecturer.get("/", endpoint="home")
@@ -126,7 +133,7 @@ def join_unit():
         db.session.rollback()
         return render_units(400, join_error=f"You already teach {unit.code}.")
     flash(f"You now teach {unit.code} {unit.name}.")
-    return redirect(url_for("lecturer.home"))
+    return redirect(url_for("main.unit_landing"))
 
 
 @lecturer.post("/unit")
@@ -169,6 +176,28 @@ def student_home():
 def enrolled_units() -> list[CourseUnit]:
     return sorted(db.session.query(CourseUnit).filter(CourseUnit.students.any(User.id == current_user.id)).all(),
                   key=lambda u: u.code)
+
+
+@student.post("/units/enroll")
+def enroll_unit():
+    """Immediately enrol the signed-in student in a browsed course unit."""
+    unit_id = parse_uint(request.form.get("unit_id", ""))
+    unit = db.session.get(CourseUnit, unit_id) if unit_id is not None else None
+    if unit is None:
+        flash("Choose a course unit from the available list.", "error")
+        return redirect(url_for("main.unit_landing"))
+    if unit in enrolled_units():
+        flash(f"You are already enrolled in {unit.code}.", "error")
+        return redirect(url_for("main.unit_landing"))
+    unit.students.append(current_user)
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        flash(f"You are already enrolled in {unit.code}.", "error")
+        return redirect(url_for("main.unit_landing"))
+    flash(f"You are now enrolled in {unit.code} · {unit.name}.")
+    return redirect(url_for("main.unit_landing"))
 
 
 @student.get("/gradebook")
