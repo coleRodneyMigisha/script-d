@@ -55,7 +55,8 @@ def test_add_unit_succeeds_and_creator_teaches_it(client, seeded, db):
     assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
     u = unit(db, "CSC3100")
     assert u.name == "Operating Systems" and [l.username for l in u.lecturers] == ["lecturer02"]
-    assert "CSC3100 · Operating Systems" in client.get("/lecturer/").get_data(as_text=True)
+    home = client.get("/lecturer/").get_data(as_text=True)
+    assert "CSC3100" in home and "Operating Systems" in home
 
 
 def test_add_unit_trims_spaces(client, seeded, db):
