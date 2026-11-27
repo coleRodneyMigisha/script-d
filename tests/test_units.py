@@ -217,7 +217,7 @@ def test_student_cannot_enrol_in_the_same_unit_twice(client, seeded, db):
     assert client.post("/student/units/enroll", data=data).status_code == 302
     db.session.expire_all()
     student = db.session.query(User).filter_by(username="student15").one()
-    assert len([unit for unit in student_units(student) if unit.code == WEB]) == 1
+    assert len([unit for unit in student_units(db, student) if unit.code == WEB]) == 1
 
 
 def test_lecturer_can_browse_and_immediately_join_another_unit(client, seeded, db):
