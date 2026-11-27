@@ -19,6 +19,7 @@ try:
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
     from reportlab.lib.units import mm
+    from reportlab.pdfgen.canvas import Canvas
     from reportlab.platypus import (
         SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
     )
@@ -211,35 +212,29 @@ def draw_letterhead(canvas, document):
     canvas.restoreState()
 
 
-class NumberedCanvas:
-    """Small canvas adapter that adds 'Page X of Y' after all pages are known."""
+class NumberedCanvas(Canvas):
+    """Canvas that adds 'Page X of Y' after all pages are known."""
 
-    def __new__(cls, *args, **kwargs):
-        from reportlab.pdfgen.canvas import Canvas
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._saved_page_states = []
 
-        class _NumberedCanvas(Canvas):
-            def __init__(self, *c_args, **c_kwargs):
-                super().__init__(*c_args, **c_kwargs)
-                self._saved_page_states = []
+    def showPage(self):
+        self._saved_page_states.append(dict(self.__dict__))
+        self._startPage()
 
-            def showPage(self):
-                self._saved_page_states.append(dict(self.__dict__))
-                self._startPage()
-
-            def save(self):
-                total = len(self._saved_page_states)
-                for state in self._saved_page_states:
-                    self.__dict__.update(state)
-                    self.setFont("Helvetica", 7.5)
-                    self.setFillColor(INK_SOFT)
-                    self.drawRightString(
-                        self._pagesize[0] - 9 * mm, 8.5 * mm,
-                        f"Page {self._pageNumber} of {total}",
-                    )
-                    Canvas.showPage(self)
-                Canvas.save(self)
-
-        return _NumberedCanvas(*args, **kwargs)
+    def save(self):
+        total = len(self._saved_page_states)
+        for state in self._saved_page_states:
+            self.__dict__.update(state)
+            self.setFont("Helvetica", 7.5)
+            self.setFillColor(INK_SOFT)
+            self.drawRightString(
+                self._pagesize[0] - 9 * mm, 8.5 * mm,
+                f"Page {self._pageNumber} of {total}",
+            )
+            Canvas.showPage(self)
+        Canvas.save(self)
 
 
 def build_pdf(filename, title, account, intro, rows):
