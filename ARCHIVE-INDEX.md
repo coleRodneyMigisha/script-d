@@ -2,7 +2,7 @@
 
 **Review date:** 27 November 2026  
 **Repository:** `coleRodneyMigisha/script-d`  
-**Branch reviewed:** `redesign/review-requests`  
+**Branch reviewed:** `build`  
 **Scope:** tracked files under `evidence/`, plus the evidence-folder conventions.  
 **Inventory basis:** Git tree at the review date. Descriptions below are based on tracked paths and filenames; this index does not claim that every PDF, image or spreadsheet has been opened and content-screened.
 
@@ -104,11 +104,15 @@
 | 25 Nov | `evidence/2026-11-25/testerB.pdf` | Tester B UAT feedback sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_lecturer.md` | Replacement lecturer UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_lecturer.pdf` | Replacement lecturer UAT sheet |
-| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_results-summary.md` | Replacement UAT summary template; attendance, results and regression fields remain blank |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_uat_results-summary.md` | Reconciled replacement UAT summary; records 8 marked Pass outcomes, 31 unmarked scenario rows and written observations. Lecturer's verbal deliverable acceptance is recorded separately; scenario outcomes remain incomplete |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.md` | Replacement Tester A UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerA.pdf` | Replacement Tester A UAT sheet |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.md` | Replacement Tester B UAT sheet source |
 | 27 Nov | `evidence/2026-11-27/2026-11-27_uat_testerB.pdf` | Replacement Tester B UAT sheet |
+| 27 Nov | `evidence/2026-11-27/lecturer_v2.pdf` | Revised lecturer UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/student_01_v2.pdf` | Revised student Tester A UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/student_02_v2.pdf` | Revised student Tester B UAT sheet PDF |
+| 27 Nov | `evidence/2026-11-27/2026-11-27_receipt_mobile-data-UGX-550.jpeg` | Screenshot supporting the UGX 550 mobile-data expenditure recorded on 20 Nov |
 
 ## 2. Folder and evidence coverage check
 
@@ -120,7 +124,7 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 - **15 Nov and 22 Nov:** Sundays; no project work was scheduled, so no dated evidence folders are expected.
 - **17 Nov:** working-day folder is absent. Little or no substantial contemporaneous evidence was retained for this date. The status log remains the record of reported work; no supporting evidence is claimed.
 - **26 Nov:** working-day folder is absent. No substantial contemporaneous evidence was captured for this date. The schedule workbook is the source for hours and EVM figures; the status log records the evidence limitation. No retrospective evidence has been created.
-- **27 Nov:** replacement UAT sheets and a blank results-summary template are present. They are preparation materials, not completed feedback or acceptance evidence.
+- **27 Nov:** the original replacement UAT sheets, a revised v2 PDF set for the lecturer and both student testers, and the reconciled results summary are tracked. The summary records only outcomes explicitly marked on the supplied sheets. The lecturer's verbal deliverable acceptance is recorded separately from the project manager's confirmation; it is not a written signature. Tester B's pre-release Gradebook observation remains unresolved pending controlled reproduction. Scenario-outcome completeness remains incomplete.
 
 ## 3. Items requiring attention before archive closure
 
@@ -128,10 +132,10 @@ The branch contains dated folders for 11, 12, 13, 14, 16, 18, 19, 20, 21, 23, 24
 2. Keep the 26 Nov evidence gap explicit. Do not create backdated records or imply that evidence exists.
 3. Privacy/content review completed on 27 Nov. The tracked PDFs flagged by the initial text scan were inspected and confirmed not to contain real personal information or live credentials; the demo accounts and passwords are dummy test credentials. The screenshot collection was visually reviewed using a contact sheet. Sender profile photos remain visible in email screenshots by deliberate decision for correspondence context; this exception is documented in `evidence/README.md`. Original email exports remain outside Git and are covered by ignore rules.
 4. The 23–25 Nov screenshot timestamps have been explained: the screenshots were captured after the relevant workday but relate to the earlier day's work. Their original paths are retained; this is a documented timing explanation, not an unresolved filing error.
-5. Complete the 27 Nov UAT sheets and summary only after the participants return feedback and regression evidence is captured. Do not treat blank replacement sheets as UAT results.
-6. Reconcile the evidence README's folder notes with the actual inventory. Its current folder note for 16 Nov does not fully describe the file placement and says the written go-ahead was recorded 17 Nov.
+5. The revised 27 Nov v2 PDF sheets have been transcribed into `evidence/2026-11-27/2026-11-27_uat_results-summary.md`. The summary preserves unmarked rows and records the lecturer's verbal deliverable acceptance separately from the incomplete scenario outcomes. Tester B's pre-release Gradebook observation still requires controlled reproduction; no cause or fix is claimed.
+6. The evidence README's 16 Nov folder note now identifies the redacted reply PDF and the PM's file note, and distinguishes the email event date from the 17 Nov recording and PDF-export date.
 
 ## 4. T48 completion status
 
-**T48 complete, pending schedule workbook status update.** The tracked-file inventory was compared with the local evidence listing after pulling the branch; `git status --short` was clean. The additional local-only original email exports are intentionally excluded from Git by ignore rules and are not missing tracked deliverables. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The screenshot timing explanation is recorded. The PDF and screenshot privacy/content review is complete, with the retained email profile-photo exception documented in `evidence/README.md`.
+**T48 complete on 27 Nov 2026.** The saved Schedule workbook records T48 as Done. The tracked-file inventory was compared with the local evidence listing after pulling the branch; `git status --short` was clean. The additional local-only original email exports are intentionally excluded from Git by ignore rules and are not missing tracked deliverables. The missing 17 and 26 Nov evidence is accepted as a truthful limitation, not an outstanding collection task. The screenshot timing explanation is recorded. The PDF and screenshot privacy/content review is complete, with the retained email profile-photo exception documented in `evidence/README.md`.
 

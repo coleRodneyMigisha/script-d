@@ -36,7 +36,7 @@ NUMBER_ERROR = "That registration number cannot be used to sign up."  # one mess
 PASSWORD_MIN = 8
 PASSWORD_MAX = 128  # hashing a megabyte password would be a cheap way to slow the server down
 NAME_MAX = 100
-HOME = {"lecturer": "lecturer.home", "student": "student.home"}
+HOME = {"lecturer": "main.unit_landing", "student": "main.unit_landing"}
 
 
 @login_manager.user_loader

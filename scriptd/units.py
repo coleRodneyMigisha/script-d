@@ -14,7 +14,7 @@ from .models import Answer, Assessment, CourseUnit, Submission, User, utcnow
 from .questions import parse_decimal
 from .results import percentage
 from .scoping import parse_uint
-from .views import lecturer, student
+from .views import lecturer, main, student
 from .marking import mark_answer
 
 SESSION_KEY = "unit_id"
@@ -63,9 +63,37 @@ def render_units(status=200, **forms):
                            joinable=joinable_units(), **forms), status
 
 
+@main.get("/units", endpoint="unit_landing")
+def unit_landing():
+    """First page after sign-in: open an existing unit or browse units to join."""
+    if current_user.role == "lecturer":
+        landing_units = taught_units()
+    else:
+        landing_units = enrolled_units()
+    current_ids = {unit.id for unit in landing_units}
+    browse_units = [unit for unit in db.session.query(CourseUnit).order_by(CourseUnit.code)
+                    if unit.id not in current_ids]
+    return render_template("unit_landing.html", landing_units=landing_units, browse_units=browse_units,
+                           hide_sidebar=True)
+
+
 @lecturer.get("/", endpoint="home")
 def lecturer_home():
-    return render_template("lecturer/home.html", units=g.units, unit=g.unit)
+    published = []
+    pending_release = []
+    if g.unit is not None:
+        published = (db.session.query(Assessment).filter_by(course_unit_id=g.unit.id, status="published")
+                     .order_by(Assessment.deadline, Assessment.id).all())
+        pending_release = [a for a in published if a.submissions and not a.results_released]
+    return render_template(
+        "lecturer/home.html",
+        units=g.units,
+        unit=g.unit,
+        published_count=len(published),
+        student_count=len(g.unit.students) if g.unit else 0,
+        pending_release_count=len(pending_release),
+        pending_release=pending_release,
+    )
 
 @lecturer.get("/units", endpoint="units")
 def units_page():
@@ -119,7 +147,7 @@ def join_unit():
         db.session.rollback()
         return render_units(400, join_error=f"You already teach {unit.code}.")
     flash(f"You now teach {unit.code} {unit.name}.")
-    return redirect(url_for("lecturer.home"))
+    return redirect(url_for("main.unit_landing"))
 
 
 @lecturer.post("/unit")
@@ -162,6 +190,28 @@ def student_home():
 def enrolled_units() -> list[CourseUnit]:
     return sorted(db.session.query(CourseUnit).filter(CourseUnit.students.any(User.id == current_user.id)).all(),
                   key=lambda u: u.code)
+
+
+@student.post("/units/enroll")
+def enroll_unit():
+    """Immediately enrol the signed-in student in a browsed course unit."""
+    unit_id = parse_uint(request.form.get("unit_id", ""))
+    unit = db.session.get(CourseUnit, unit_id) if unit_id is not None else None
+    if unit is None:
+        flash("Choose a course unit from the available list.", "error")
+        return redirect(url_for("main.unit_landing"))
+    if unit in enrolled_units():
+        flash(f"You are already enrolled in {unit.code}.", "error")
+        return redirect(url_for("main.unit_landing"))
+    unit.students.append(current_user)
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        flash(f"You are already enrolled in {unit.code}.", "error")
+        return redirect(url_for("main.unit_landing"))
+    flash(f"You are now enrolled in {unit.code} · {unit.name}.")
+    return redirect(url_for("main.unit_landing"))
 
 
 @student.get("/gradebook")
@@ -270,8 +320,24 @@ def unit_page(unit_id):
             .order_by(Assessment.deadline, Assessment.id).all())
     mine = {s.assessment_id: s.id for s in db.session.query(Submission).filter_by(student_id=current_user.id)}
     submitted = set(mine)  # status_of still takes a set of assessment ids
-    return render_template("student/unit.html", unit=unit, mine=mine,
-                           rows=[(a, status_of(a, submitted, now)) for a in rows])
+    assessment_rows = [(a, status_of(a, submitted, now)) for a in rows]
+    awaiting_release_count = sum(1 for a, _ in assessment_rows
+                                 if a.id in mine and not a.results_released)
+    released_count = sum(1 for a, _ in assessment_rows
+                         if a.id in mine and a.results_released)
+    upcoming_count = sum(1 for a, state in assessment_rows if state == "not yet open")
+    open_count = sum(1 for a, state in assessment_rows if state == "not started")
+    return render_template(
+        "student/unit.html",
+        unit=unit,
+        mine=mine,
+        rows=assessment_rows,
+        published_count=len(rows),
+        upcoming_count=upcoming_count,
+        open_count=open_count,
+        awaiting_release_count=awaiting_release_count,
+        released_count=released_count,
+    )
 
 
 @student.get("/assessments/<int:assessment_id>")

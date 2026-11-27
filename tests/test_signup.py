@@ -23,26 +23,27 @@ def test_signup_page_is_public_and_login_page_links_to_it(client, seeded):
 def test_signed_in_user_visiting_signup_goes_home(client, seeded):
     login(client, *STUDENT)
     r = client.get("/signup")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
 
 
 def test_valid_student_signup_enrols_listed_units_and_signs_in(client, seeded, db):
     r = signup(client, STUDENT_NO, name="Amina K")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
     user = db.session.query(User).filter_by(username=STUDENT_NO).one()
     assert user.role == "student" and user.display_name == "Amina K"
     assert sorted(u.code for u in db.session.query(RegistrationNumber).filter_by(number=STUDENT_NO).one().units) \
         == sorted(c for c in ("CSC2101", "CSC2205"))
-    html = client.get("/student/").get_data(as_text=True)
-    assert "Signed in as" in html and "CSC2101" in html and "CSC2205" in html
+    html = client.get("/units").get_data(as_text=True)
+    own_units = html.split('<section class="landing-section" aria-labelledby="your-units-title">', 1)[1].split("</section>", 1)[0]
+    assert "CSC2101" in own_units and "CSC2205" in own_units
 
 
 def test_valid_staff_signup_starts_with_no_units(client, seeded, db):
     r = signup(client, STAFF_NO)
-    assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
     user = db.session.query(User).filter_by(username=STAFF_NO).one()
     assert user.role == "lecturer"
-    assert "not teaching any course unit" in client.get("/lecturer/").get_data(as_text=True)
+    assert "Join a course unit" in client.get("/units").get_data(as_text=True)
 
 
 def test_username_is_the_normalised_number_and_can_sign_in_again(client, seeded, db):
@@ -50,7 +51,7 @@ def test_username_is_the_normalised_number_and_can_sign_in_again(client, seeded,
     assert db.session.query(User).filter_by(username="S24B23/006").count() == 1
     logout(client)
     r = login(client, "S24B23/006", "long-enough-pw")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
 
 
 def test_password_is_hashed(client, seeded, db):
@@ -150,8 +151,8 @@ def test_new_student_cannot_open_lecturer_pages_and_new_lecturer_cannot_open_stu
     assert client.get("/student/").status_code == 403
 
 
-@pytest.mark.parametrize("who, home", [(LECTURER, "/lecturer/"), (STUDENT, "/student/"),
-                                       (("lecturer02", "lecturer-demo"), "/lecturer/")])
+@pytest.mark.parametrize("who, home", [(LECTURER, "/units"), (STUDENT, "/units"),
+                                       (("lecturer02", "lecturer-demo"), "/units")])
 def test_seeded_logins_still_work(client, seeded, who, home):
     r = login(client, *who)
     assert r.status_code == 302 and r.headers["Location"] == home

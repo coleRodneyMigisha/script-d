@@ -39,13 +39,14 @@ def test_course_units_page_shows_management_forms(client, seeded):
     assert "CSC2205" in html
 
 
-def test_dashboard_keeps_course_cards_and_setup_without_management_forms(client, seeded):
+def test_dashboard_shows_the_selected_unit_workspace_without_management_forms(client, seeded):
     login(client, *LECTURER_2)
     html = client.get("/lecturer/").get_data(as_text=True)
-    assert "Your course units" in html
-    assert "CSC2101" in html
+    assert "CSC2101 · Introduction to Databases" in html
+    assert "Published assessments" in html and "Enrolled students" in html
+    assert "Pending release of results" in html
+    assert "Topics" in html and "Question bank" in html and "Assessments" in html and "Results" in html
     assert "Create a new course unit" not in html and "Join an existing course unit" not in html
-    assert "Course setup" in html
 
 
 # ---------------------------------------------------------------- add
@@ -113,7 +114,7 @@ def test_anonymous_cannot_add_a_unit(client, seeded):
 def test_join_unit_succeeds(client, seeded, db):
     login(client, *LECTURER_2)
     r = join(client, unit(db, WEB).id)
-    assert r.status_code == 302 and r.headers["Location"] == "/lecturer/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
     assert teaches(db, "lecturer02") == ["CSC2101", WEB]
     assert "There is no other course unit to join." in client.get("/lecturer/units").get_data(as_text=True)
 

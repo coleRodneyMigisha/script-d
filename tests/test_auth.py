@@ -38,13 +38,14 @@ def get_rules(app, prefix):
 
 
 # ---------------------------------------------------------------- US-01 log in
-@pytest.mark.parametrize("who, home", [(LECTURER, "/lecturer/"), (STUDENT, "/student/")])
+@pytest.mark.parametrize("who, home", [(LECTURER, "/units"), (STUDENT, "/units")])
 def test_valid_login_goes_to_the_role_home(client, seeded, who, home):
     """US-01 AC1."""
     r = login(client, *who)
     assert r.status_code == 302 and r.headers["Location"] == home
     page = client.get(home).get_data(as_text=True)
-    assert "Signed in as" in page
+    assert "script" in page and "landing-unit" in page
+    assert "sidebar" not in page
 
 
 def test_wrong_password_and_unknown_user_get_the_same_answer(client, seeded):
@@ -87,7 +88,7 @@ def test_logout_needs_post(client, seeded):
 def test_signed_in_user_visiting_login_goes_home(client, seeded):
     login(client, *STUDENT)
     r = client.get("/login")
-    assert r.status_code == 302 and r.headers["Location"] == "/student/"
+    assert r.status_code == 302 and r.headers["Location"] == "/units"
 
 
 # ---------------------------------------------------------------- US-02 role-based access
@@ -126,7 +127,7 @@ def test_next_returns_to_the_requested_page(client, seeded):
 @pytest.mark.parametrize("evil", ["https://evil.example/", "//evil.example/", "javascript:alert(1)"])
 def test_next_cannot_leave_the_site(client, seeded, evil):
     r = login(client, *STUDENT, next_url=evil)
-    assert r.headers["Location"] == "/student/"
+    assert r.headers["Location"] == "/units"
 
 
 # ---------------------------------------------------------------- form safety

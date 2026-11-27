@@ -1,0 +1,38 @@
+% LuaLaTeX layout for the script'd SPM report.
+\usepackage[a4paper,margin=15mm,headheight=15pt,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[table]{xcolor}
+\definecolor{scriptNavy}{HTML}{1B2A4A}
+\definecolor{scriptBlue}{HTML}{2F65A7}
+\definecolor{scriptPale}{HTML}{F3F6FA}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage{sectsty}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=scriptBlue,urlcolor=scriptBlue,citecolor=scriptBlue}
+\sectionfont{\color{scriptNavy}}
+\subsectionfont{\color{scriptBlue}}
+\subsubsectionfont{\color{scriptNavy}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+% Give wrapped table cells room to breathe; avoid compressed adjacent rows.
+\renewcommand{\arraystretch}{1.15}
+\setlength{\extrarowheight}{2pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{8pt}
+\AtBeginEnvironment{longtable}{\small\rowcolors{2}{scriptPale}{white}}
+\setkeys{Gin}{width=\linewidth,height=0.28\textheight,keepaspectratio}
+\AtBeginDocument{\fontsize{10.5}{12.1}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{scriptNavy} script'd | SYE3104 Software Project Management}
+\fancyfoot[R]{\footnotesize\color{scriptNavy} Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{scriptBlue}\leaders\hrule height \footrulewidth\hfill}}
+\captionsetup{font=small,labelfont={bf,color=scriptNavy}}

@@ -33,13 +33,13 @@ deliberately small for that reason; about 30% of the hours go to PM documents, e
 | (e) Execution & control | 7 | Execute with dated evidence; **2 progress updates** vs baseline schedule & budget; issue log; actual changes, or a **clearly labelled hypothetical** change | section 10, section 11 | Progress updates #1 (19 Nov) & #2 (24 Nov), issue log, change log |
 | (f) Closing | 6 | Acceptance evidence, handover record, planned vs actual expenditure, lessons learned, archive index, status of payments/purchases/agreements | section 13 | Closure pack (T45–T48) |
 | (g) Defence | 6 (evidence 4, response 2) | Explain key decisions; respond to examiner-proposed delay, cost increase or scope change | section 15 | Defence notes (T51) |
-| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Submitted 27 Nov (M8) |
+| Submission | - | Report PDF ~10–15 pages excl. appendices; editable schedule & budget files; folder of dated evidence; personal info confidential | section 14 | Planned for 27 Nov (M8); submission remains pending, official deadline Wed 2 Dec 2026 |
 
 ### 0.1 Integrity rules for this project
-1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and signs acceptance. Nothing is role-played or back-dated.
+1. **All approvals are real.** The lecturer approves the charter (12 Nov), receives the baseline (13 Nov), decides on any change, and gives the deliverable-acceptance decision. Acceptance may be verbal when accurately recorded with its date, context and evidence limitation; never present it as a signature. Nothing is role-played or back-dated.
 2. **Changes are recorded as they actually happen**: who raised them, when and how. If no real change happens by Mon 23 Nov, a **clearly labelled HYPOTHETICAL** change analysis is written instead (T37) and never presents a planned scenario as a real event.
 3. **Pre-period work is disclosed.** This plan was first drafted on 11 Nov 2026, the day before the project period. The drafts are kept in `evidence/2026-11-11/` and the report says so.
-4. **AI assistance.** The project used an AI assistant (Claude), mainly to coordinate multiple tasks in parallel so that the individual project simulates working with a small team (planning support, drafting and reviewing documents, and keeping the plan, spreadsheets and logs consistent). All decisions and approvals are genuine, and reported work reflects the work actually completed. The report discloses the use of AI in line with the UCU examination guidelines (exam instruction 1).
+4. **AI assistance.** AI assistants supported planning and documentation. Claude was used during earlier project planning and control for planning support, drafting and reviewing documents, and checking consistency across the plan, spreadsheets and logs. ChatGPT was used during final closure to reconcile project records, edit report sections and prepare the report-export workflow. These tools did not make project decisions, conduct UAT, perform the application's tests or grant stakeholder approval. All decisions and approvals are genuine; the student remains responsible for the implementation, evidence and accuracy of the submitted work. The report discloses AI use in line with the UCU examination guidelines (exam instruction 1).
 5. **No personal data.** Test data is synthetic; UAT testers are identified by role (e.g. "Tester A") in the report; no student numbers, phone numbers or photos of faces in evidence.
 
 ---
@@ -93,7 +93,7 @@ real, approved change); OCR scanning; LMS/SSO integration; plagiarism checks; no
 deployment (runs locally); real student data.
 
 ### 1.6 Success criteria
-1. Lecturer approves the charter (M0) and signs acceptance of the deliverables (M7).
+1. Lecturer approves the charter (M0) and accepts the deliverables at M7. Acceptance may be verbal if the decision is accurately recorded with its date, context and evidence limitation; do not represent verbal acceptance as a signature.
 2. All **Must** features pass UAT; 0 open critical/high defects at release.
 3. Marking accuracy: 100% agreement on objective items; results deterministic.
 4. Delivered and submitted by Fri 27 Nov 2026.
@@ -260,14 +260,14 @@ path (★ Focus in the planner). Every working day starts with a **risk register
 |  |  | T42 | CLOSE | Report: draft sections (e) complete + (f) skeleton | 2 | PM | T39 | - |  |
 | 12 | Wed 25 Nov | T43 | EXEC | UAT with lecturer + 2-3 classmates; record results | 2 | QA; Lecturer + testers | T40,T41 | **Yes** |  |
 |  |  | T44 | EXEC | Fix UAT defects; final regression; tag v1.0 | 2.5 | Dev / QA | T43 | **Yes** |  |
-|  |  | T45 | CLOSE | Stakeholder acceptance sign-off + deliverable handover record | 1 | PM; Lecturer signs | T44 | **Yes** | **M7** |
+|  |  | T45 | CLOSE | Record stakeholder acceptance decision + prepare repository handover record | 1 | PM; lecturer acceptance recorded | T44 | **Yes** | **M7** |
 |  |  | T46 | CLOSE | Planned vs actual expenditure; payments/purchases/agreements statement | 1 | PM | T45 | **Yes** |  |
 | 13 | Thu 26 Nov | T47 | CLOSE | Lessons-learned register | 1 | PM | T45 | - |  |
 |  |  | T48 | CLOSE | Archive index + evidence folder check (dated, no personal data) | 1 | PM | T46 | **Yes** |  |
 |  |  | T49 | CLOSE | Assemble final report (10-15 pages) + appendices | 4 | PM | T47,T48,T42 | **Yes** |  |
 | 14 | Fri 27 Nov | T50 | CLOSE | Proofread; export report PDF; export schedule & budget files | 2 | PM | T49 | **Yes** |  |
 |  |  | T51 | CLOSE | Defence prep (g): key decisions + responses to delay, cost, scope change | 2 | PM | T49 | - |  |
-|  |  | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; close logs | 1 | PM | T50 | **Yes** | **M8** |
+|  |  | T52 | CLOSE | Submit report, schedule/budget files & evidence folder; transfer repository access to lecturer; close logs | 1 | PM | T50 | **Yes** | **M8** |
 
 ### 4.1 Critical path
 T01 → T03 → T04 → T06 → T07 → T08 / T10 → T11 → T14 → T16 → T17 → T18 → T21 → T22 → T23 → T25 → T27 → T32 → T36 → T38 → T40 → T43 → T44 → T45 → T46 → T48 → T49 → T50 → T52
@@ -343,8 +343,8 @@ T55 and T56 have float: they must finish before the system test (T36, Mon 23 Nov
 | M4 | Progress update #1 sent | Thu 19 Nov | Actual vs baseline schedule & budget, EVM, issues, risks | **Actual Thu 19 Nov**, sent 14:40 |
 | M5 | Change decision recorded | Fri 20 Nov | Each real change request has impact analysis and a lecturer decision, **or** "no change requested" recorded | **Actual Sat 21 Nov** (D-13, D-19): CR-02 to CR-05 approved; baseline v1.1 issued |
 | M6 | Progress update #2 sent | Tue 24 Nov | As M4, plus system-test result | Forecast Tue 24 Nov |
-| M7 | UAT passed & deliverables accepted | Wed 25 Nov | UAT scripts pass; lecturer signs acceptance; handover record done | Forecast Wed 25 Nov |
-| M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed | Forecast Fri 27 Nov |
+| M7 | UAT and deliverable acceptance | Wed 25 Nov | UAT outcomes recorded; lecturer acceptance recorded; handover plan documented | **Actual Fri 27 Nov:** lecturer verbally accepted the deliverables during UAT (project manager's confirmation); returned sheet has no written signature. Scenario outcomes remain incomplete. Repository handover is scheduled for submission, not yet completed |
+| M8 | Project closed & submitted | Fri 27 Nov | Report PDF, spreadsheets, evidence folder submitted; logs closed; repository handover completed | **Pending submission.** Planned 27 Nov; official submission deadline Wed 2 Dec 2026 |
 
 ---
 
@@ -432,7 +432,7 @@ The register is reviewed at the start of every working day and formally in each 
 | 23 Nov | R08 | **Triggered**: no push since Fri 20 Nov 00:36 (14 local commits) | 10 (unchanged) | Pushed 23 Nov, 08:10 |
 | 23 Nov | R02 | No change at the start of the day: SPI 0.97 at the close of 21 Nov. T36 (critical path) is moved from 09:00 to 00:10 because of the exam; re-check after today's status log | 12 (unchanged) | I-02 stays open: T36 did not start on its baseline date |
 | 24 Nov | R11 | Trigger check: testers confirmed = N (needed 2 by 23 Nov) | 2 (unchanged) or raised | Fallback: lecturer is a tester; UAT by screen-share if needed |
-| 27 Nov | R02 | **Triggered and still active**: the interim 27 Nov snapshot shows SPI 0.87 (PV 105.5 h, EV 91.8 h), below the 0.90 trigger. This is an improvement from the earlier 0.85 snapshot; the 26 Nov close was exactly 0.90, so the trigger is not backdated. | 12 (unchanged) | Re-sequence remaining closure work; protect T48 and T49, review task lateness and available float, and report the amber status honestly. Reassess at the end-of-day status update. |
+| 27 Nov | R02 | **Interim trigger, recovered by close:** the 13:49 EAT snapshot showed SPI 0.87 (PV 105.5 h, EV 91.8 h), below the 0.90 trigger. The saved close-of-day Progress sheet later recorded SPI 0.93 (EV 98.0 h, AC 67.7453 h), above the trigger. The interim amber signal is retained as a time-specific reading; the final signal is GREEN. One task remained late. | 12 (unchanged) | The same-day review and closure work improved SPI above the 0.90 threshold by close. Continue protecting T50–T52, monitor the one remaining late task and reassess at final submission. |
 
 ---
 
@@ -478,10 +478,11 @@ regression after every change; scripted UAT with sign-off. Defects are logged in
 | Change request & decision | Lecturer | Decide on any real change | When raised; review Fri 20 Nov, decision Sat 21 Nov (D-13) | Email or meeting; recorded in change log | Student |
 | UAT invitation | Testers, lecturer | Book a slot; share script | By Sat 21 Nov | Message / email | Student |
 | Progress update #2 | Lecturer | As #1, plus test results | Tue 24 Nov | Email | Student |
-| UAT, acceptance & handover | Lecturer | Accept deliverables | Wed 25 Nov | Meeting (screen-share if lecturer is off campus, R05); signed form or written confirmation | Student |
+| UAT and acceptance | Lecturer | Evaluate UAT and decide whether to accept deliverables | Wed 25 Nov (actual acceptance 27 Nov) | UAT; verbal acceptance recorded with evidence limitation | Student |
+| Repository handover | Lecturer | Receive repository access | At final submission (T52) | GitHub access/ownership transfer; record actual method and acknowledgement | Student |
 | Escalation | Lecturer, then HoD | Blocked milestone or major risk | Within 24 h of trigger | Email / in person | Student |
 | Daily status | Self (record) | Control | Daily | Status log + spreadsheet | Student |
-| Final submission | Examiner | Submit | Fri 27 Nov | Exam submission channel | Student |
+| Final submission | Examiner | Submit report, editable workbooks and evidence | Planned Fri 27 Nov; official deadline Wed 2 Dec | Exam submission channel | Student |
 
 Every email or message sent or received is saved (PDF or screenshot) in that day's evidence folder.
 
@@ -640,8 +641,8 @@ The plan includes no purchases, contracts, licences or paid agreements. Printing
 ### 13.1 Closing records (T45–T48)
 | Record | Content | Evidence |
 |---|---|---|
-| Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision and signature/email, date | Signed form / email |
-| Handover record | What was handed over (source, README, user guide, demo data, spreadsheets), to whom, how, date, known issues | Handover form |
+| Stakeholder acceptance | Deliverables list, acceptance criteria results, lecturer's decision, date and evidence limitations | UAT record and project-manager confirmation of verbal acceptance |
+| Repository handover | GitHub repository access/ownership transfer to lecturer at submission; record the actual method, date and acknowledgement after transfer | Handover record, completed at T52 |
 | Planned vs actual expenditure | Cash per budget line (planned, actual, variance, reason); effort BAC vs AC by work package; final SPI/CPI | `script-d_Budget.xlsx`, Progress sheet |
 | Payments, purchases & agreements | Status of each (expected: printing paid in cash, no purchases, no agreements) | Receipts or a statement |
 | Lessons learned | Register below | `docs/lessons-learned.md` |
@@ -656,7 +657,7 @@ The plan includes no purchases, contracts, licences or paid agreements. Printing
 - [ ] Source code tagged v1.0, README, user guide
 
 ### 13.3 Lessons learned
-The narrative lessons-learned record is maintained in `docs/lessons-learned.md` and will be incorporated into the final report. It remains provisional until acceptance, handover and the outstanding UAT feedback review are complete.
+The narrative lessons-learned record is maintained in `docs/lessons-learned.md` and incorporated into the final report. The lecturer's verbal acceptance during UAT is recorded; handover evidence and the disposition of UAT observations remain separately documented.
 
 Reflection questions: Which estimates were furthest off, and why? Did the risk register predict what happened? Was the reserve needed? How did the change process work (time to decision, accuracy of the impact estimate)? What should have been cut earlier?
 

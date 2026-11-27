@@ -1,23 +1,65 @@
 {% extends "base.html" %}
-{% block title %}{{ unit.code }} · script'd{% endblock %}
+{% block title %}Student · {{ unit.code }} · script'd{% endblock %}
 {% block crumbs %}
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
-  <li><a href="{{ url_for('student.home') }}">Your course units</a></li>
+  <li><a href="{{ url_for('main.unit_landing') }}">Your course units</a></li>
   <li aria-current="page">{{ unit.code }}</li>
 </ol></nav>
 {% endblock %}
 {% block content %}
-<h1>{{ unit.code }} · {{ unit.name }}</h1>
-<p class="lead">Open an assessment to answer it. You can submit each one once.</p>
-<ul class="cards">
-{% for a, status in rows %}
-  <li><h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a> <span class="badge"><b>{{ status }}</b></span></h2>
-    <p class="meta"><span>{{ a.type|capitalize }}</span><span>{{ a.questions|length }} question{{ 's' if a.questions|length != 1 }}</span><span>{{ a.total_marks }} marks</span><span>Set by {{ a.author.display_name }}</span></p>
-    <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p>
-    {% if a.id in mine %}<p><a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">View my result</a></p>{% endif %}</li>
-{% else %}
-  <li class="pencil">No tests or assignments have been published for this unit yet.</li>
-{% endfor %}
-</ul>
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Student workspace</p>
+    <h1>{{ unit.code }} · {{ unit.name }}</h1>
+    <p class="lead">Your assessments, submissions and results for this course unit.</p>
+    <p class="meta">Taught by {% for lecturer in unit.lecturers %}{{ lecturer.display_name }}{{ ', ' if not loop.last }}{% endfor %}</p>
+  </div>
+</header>
+
+<section class="course-section" aria-label="Course unit overview">
+  <ul class="cards">
+    <li><p class="eyebrow">Published assessments</p><h2>{{ published_count }}</h2></li>
+    <li><p class="eyebrow">Upcoming</p><h2>{{ upcoming_count }}</h2></li>
+    <li><p class="eyebrow">Open now</p><h2>{{ open_count }}</h2></li>
+    <li><p class="eyebrow">Awaiting results release</p><h2>{{ awaiting_release_count }}</h2></li>
+    <li><p class="eyebrow">Results released</p><h2>{{ released_count }}</h2></li>
+  </ul>
+</section>
+
+<section class="panel" aria-labelledby="unit-assessments-title">
+  <div class="section-heading">
+    <h2 id="unit-assessments-title">Assessments</h2>
+    <a class="link" href="{{ url_for('student.gradebook') }}">Gradebook</a>
+  </div>
+  <ul class="cards">
+  {% for a, status in rows %}
+    <li>
+      <h2><a href="{{ url_for('student.assessment_page', assessment_id=a.id) }}">{{ a.title }}</a>
+        <span class="badge"><b>{{ status }}</b></span>
+      </h2>
+      <p class="meta"><span>{{ a.type|capitalize }}</span><span>{{ a.questions|length }} question{{ 's' if a.questions|length != 1 }}</span><span>{{ a.total_marks }} marks</span></p>
+      <p class="meta">Set by {{ a.author.display_name }}</p>
+      <p class="meta"><span>Opens {{ a.opens_at|eat }}</span><span>Closes {{ a.deadline|eat }}</span></p>
+      {% if a.id in mine %}
+        {% if a.results_released %}
+          <p><a class="link" href="{{ url_for('student.my_result', submission_id=mine[a.id]) }}">View released result</a></p>
+        {% else %}
+          <p><span class="badge warn">Awaiting results release</span></p>
+        {% endif %}
+      {% endif %}
+    </li>
+  {% else %}
+    <li class="pencil">No assessments have been published for this unit yet.</li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section class="panel" aria-labelledby="student-quick-links-title">
+  <h2 id="student-quick-links-title">Quick links</h2>
+  <div class="toolbar">
+    <a class="stamp secondary" href="{{ url_for('student.gradebook') }}">Gradebook</a>
+    <a class="stamp secondary" href="{{ url_for('student.calendar') }}">Calendar</a>
+  </div>
+</section>
 <p class="small">Times are East Africa Time.</p>
 {% endblock %}

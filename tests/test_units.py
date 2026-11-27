@@ -13,13 +13,32 @@ def rows(html):
     return len(re.findall(r'<td class="rich">', html))
 
 
+def test_course_unit_landing_has_no_sidebar_and_role_appropriate_unit_actions(client, seeded):
+    login(client, *LECTURER)
+    lecturer_page = client.get("/units").get_data(as_text=True)
+    assert "script'd" in lecturer_page
+    assert "CSC2101" in lecturer_page and "CSC2205" in lecturer_page
+    assert "sidebar" not in lecturer_page
+    assert 'action="/lecturer/unit"' in lecturer_page
+    logout(client)
+    login(client, *STUDENT)
+    student_page = client.get("/units").get_data(as_text=True)
+    assert "script'd" in student_page
+    assert "CSC2101" in student_page
+    assert "sidebar" not in student_page
+    assert 'href="/student/units/' in student_page
+
+
 def test_lecturer_with_two_units_must_choose_before_using_unit_pages(client, seeded):
     login(client, *LECTURER)
     for url in ("/lecturer/topics", "/lecturer/questions", "/lecturer/assessments"):
         r = client.get(url)
         assert r.status_code == 302 and r.headers["Location"] == "/lecturer/", url
     home = client.get("/lecturer/").get_data(as_text=True)
-    assert all(value in home for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
+    assert "Choose or join a course unit" in home
+    assert 'href="/units"' in home
+    assert "CSC2101 · Introduction to Databases" not in home
+    assert "CSC2205 · Web Application Development" not in home
 
 
 def test_lecturer_with_one_unit_is_not_asked(client, seeded):
@@ -123,12 +142,15 @@ def test_a_unit_has_several_lecturers_and_a_lecturer_several_units(db, seeded):
 # ---------------------------------------------------------------- the student's side
 def test_student_dashboard_lists_the_units_they_take(client, seeded):
     login(client, "student01", "student-demo")
-    html = client.get("/student/").get_data(as_text=True)
+    html = client.get("/units").get_data(as_text=True)
     assert all(value in html for value in ("CSC2101", "Introduction to Databases", "CSC2205", "Web Application Development"))
     logout(client)
     login(client, "student15", "student-demo")
-    html = client.get("/student/").get_data(as_text=True)
-    assert "CSC2101" in html and "CSC2205" not in html
+    html = client.get("/units").get_data(as_text=True)
+    own_units = html.split('<section class="landing-section" aria-labelledby="your-units-title">', 1)[1].split("</section>", 1)[0]
+    browse_units = html.split('<section class="landing-section landing-browse"', 1)[1]
+    assert "CSC2101" in own_units and "CSC2205" not in own_units
+    assert "CSC2205" in browse_units
 
 
 def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(client, seeded, db):
@@ -137,9 +159,9 @@ def test_unit_page_shows_published_assessments_with_the_lecturer_underneath(clie
     html = client.get(f"/student/units/{unit.id}").get_data(as_text=True)
     assert "Week 3 quiz: SQL basics" in html and "Assignment 1: ER design" in html
     assert "Mid-semester exam" not in html  # a draft is hidden (US-05 AC4)
-    quiz = html.split("Week 3 quiz: SQL basics")[1].split("</p>")[0]
+    quiz = html.split("Week 3 quiz: SQL basics")[1].split("</li>", 1)[0]
     assert "Set by Demo Lecturer" in quiz
-    assignment = html.split("Assignment 1: ER design")[1].split("</p>")[0]
+    assignment = html.split("Assignment 1: ER design")[1].split("</li>", 1)[0]
     assert "Set by Second Lecturer" in assignment and '<span class="badge"><b>not started</b></span>' in html.split("Assignment 1: ER design")[1]
 
 
@@ -167,3 +189,68 @@ def test_lecturer_cannot_open_student_unit_pages_and_student_cannot_choose_units
     logout(client, "/lecturer/")
     login(client, *STUDENT)
     assert client.post("/lecturer/unit", data={"unit_id": 1, "_csrf": token(client, "/student/")}).status_code == 403
+
+
+def test_student_can_browse_and_immediately_enrol_in_another_unit(client, seeded, db):
+    login(client, "student15", "student-demo")
+    page = client.get("/units").get_data(as_text=True)
+    assert "Enroll in a course unit" in page
+    assert "CSC2101" in page and "CSC2205" in page
+    assert 'action="/student/units/enroll"' in page
+
+    web = db.session.query(CourseUnit).filter_by(code=WEB).one()
+    response = client.post("/student/units/enroll", data={
+        "unit_id": web.id, "_csrf": token(client, "/units")
+    })
+    assert response.status_code == 302 and response.headers["Location"] == "/units"
+    db.session.expire_all()
+    student = db.session.query(User).filter_by(username="student15").one()
+    assert {unit.code for unit in student_units(db, student)} == {DB, WEB}
+
+
+def student_units(db, student):
+    return db.session.query(CourseUnit).filter(CourseUnit.students.contains(student)).all()
+
+
+def test_student_cannot_enrol_in_the_same_unit_twice(client, seeded, db):
+    login(client, "student15", "student-demo")
+    web = db.session.query(CourseUnit).filter_by(code=WEB).one()
+    data = {"unit_id": web.id, "_csrf": token(client, "/units")}
+    assert client.post("/student/units/enroll", data=data).status_code == 302
+    assert client.post("/student/units/enroll", data=data).status_code == 302
+    db.session.expire_all()
+    student = db.session.query(User).filter_by(username="student15").one()
+    assert len([unit for unit in student_units(db, student) if unit.code == WEB]) == 1
+
+
+def test_lecturer_can_browse_and_immediately_join_another_unit(client, seeded, db):
+    login(client, *LECTURER_2)
+    page = client.get("/units").get_data(as_text=True)
+    assert "Join a course unit" in page
+    assert "CSC2101" in page and "CSC2205" in page
+    assert 'action="/lecturer/units/join"' in page
+
+    response = client.post("/lecturer/units/join", data={
+        "unit_id": db.session.query(CourseUnit).filter_by(code=WEB).one().id,
+        "_csrf": token(client, "/units"),
+    })
+    assert response.status_code == 302 and response.headers["Location"] == "/units"
+    db.session.expire_all()
+    lecturer = db.session.query(User).filter_by(username="lecturer02").one()
+    assert {unit.code for unit in lecturer_units(db, lecturer)} == {DB, WEB}
+
+
+def lecturer_units(db, lecturer):
+    return db.session.query(CourseUnit).filter(CourseUnit.lecturers.contains(lecturer)).all()
+
+
+def test_landing_browse_lists_exclude_units_already_joined_or_enrolled(client, seeded):
+    login(client, *LECTURER)
+    lecturer_page = client.get("/units").get_data(as_text=True)
+    assert lecturer_page.count("CSC2101") == 1
+    assert lecturer_page.count("CSC2205") == 1
+    logout(client)
+    login(client, *STUDENT)
+    student_page = client.get("/units").get_data(as_text=True)
+    assert student_page.count("CSC2101") == 1
+    assert student_page.count("CSC2205") == 1
