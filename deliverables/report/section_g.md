@@ -31,7 +31,13 @@ The expenditure statement records UGX 1,950 actual cash against the UGX 6,900 co
 
 ## 4. Change control and learning
 
-Five change requests were raised. CR-01 changed the working calendar. CR-02 added the network diagram. CR-03 introduced course units. CR-04 added lecturer add/join capability. CR-05 introduced registration-number sign-up against a pre-loaded list.
+Five change requests were raised:
+
+1. **CR-01:** Changed the working calendar.
+2. **CR-02:** Added the network diagram.
+3. **CR-03:** Introduced course units.
+4. **CR-04:** Added lecturer add/join capability.
+5. **CR-05:** Introduced registration-number sign-up against a pre-loaded list.
 
 A process failure occurred when CR-02 and CR-03 were built before the lecturer's decision was recorded, triggering R09. CR-04 and CR-05 followed the decision-first process. The lecturer's 20 November reply was interpreted as approving the recommended options; that interpretation and its limits are recorded in D-19.
 
