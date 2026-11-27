@@ -1,33 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Submission received · script'd{% endblock %}
-
 {% block content %}
-<section class="message-card panel">
-  <div class="success-mark" aria-hidden="true">✓</div>
-
-  <p class="eyebrow">Assessment submitted</p>
-  <h1>Submission received</h1>
-
-  <p>
-    Your answers for
-    <span class="hand">{{ submission.assessment.title }}</span>
-    have been submitted.
-  </p>
-
-  <p class="small">Submitted at {{ submission.submitted_at|eat }}.</p>
-
-  <div class="sticky-note">
-    <p>Your answers are now read-only.</p>
-  </div>
-
-  <div class="confirmation-actions">
-    <a class="stamp" href="{{ url_for('student.my_result', submission_id=submission.id) }}">
-      View my result
-    </a>
-
-    <a class="link" href="{{ url_for('student.unit_page', unit_id=submission.assessment.course_unit_id) }}">
-      Back to the course unit
-    </a>
-  </div>
-</section>
+<h1 id="received">Submission received</h1>
+<p>Your answers for <span class="hand">{{ submission.assessment.title }}</span> have been submitted.</p>
+<p>Submitted at {{ submission.submitted_at|eat }}.</p>
+<p class="flash">Your answers are now read-only. Your marks appear in the Gradebook once your lecturer releases the results.</p>
+<p><a class="link" href="{{ url_for('student.my_result', submission_id=submission.id) }}">view my result</a></p>
+<p><a class="link" href="{{ url_for('student.unit_page', unit_id=submission.assessment.course_unit_id) }}">back to the course unit</a></p>
 {% endblock %}
