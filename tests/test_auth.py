@@ -127,7 +127,7 @@ def test_next_returns_to_the_requested_page(client, seeded):
 @pytest.mark.parametrize("evil", ["https://evil.example/", "//evil.example/", "javascript:alert(1)"])
 def test_next_cannot_leave_the_site(client, seeded, evil):
     r = login(client, *STUDENT, next_url=evil)
-    assert r.headers["Location"] == "/student/"
+    assert r.headers["Location"] == "/units"
 
 
 # ---------------------------------------------------------------- form safety
