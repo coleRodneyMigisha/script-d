@@ -12,6 +12,7 @@ If a tool is missing the script says which command to run by hand.
 """
 from __future__ import annotations
 
+import argparse
 import shutil
 import subprocess
 import sys
