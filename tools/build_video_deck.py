@@ -114,7 +114,7 @@ def frame(n: int, total: int, title: str, band: str, body: str, cue: str) -> str
     <img class="logo" src="data:image/png;base64,%%LOGO%%" alt="script'd">
     <div class="doc"><span>SYE3104 Software Project Management</span><b>Individual presentation</b></div>
   </header>
-  <div class="titlebar"><h1>{title}</h1><span class="stamp">{band}</span></div>
+  <div class="titlebar"><h1>{title}</h1></div>
   <div class="body">{body}</div>
   <div class="cue"><b>Show:</b> {cue}</div>
   <footer class="bottom"><span>script&rsquo;d &nbsp;|&nbsp; Uganda Christian University, Advent 2026</span>
@@ -255,7 +255,7 @@ html,body{height:100%;background:var(--desk);overflow:hidden;font-family:'Lora',
 .doc b{color:var(--ink);font-weight:600}
 .titlebar{position:absolute;left:56px;right:56px;top:100px;display:flex;justify-content:space-between;align-items:center}
 h1{font-weight:400;font-size:42px;color:var(--teal);line-height:1.1}
-.stamp{font-weight:600;letter-spacing:.08em;font-size:15px;color:var(--ink);border:2.5px solid var(--ink);border-radius:4px;padding:3px 14px;transform:rotate(-1.5deg);opacity:.9;white-space:nowrap}
+
 .body{position:absolute;left:56px;right:56px;top:170px;height:420px}
 .bottom{position:absolute;left:56px;right:56px;bottom:22px;height:34px;border-top:1.5px solid var(--rule);display:flex;font-size:13px;color:var(--soft);padding-top:8px}
 .bottom .pg{margin-left:auto;margin-right:290px}
