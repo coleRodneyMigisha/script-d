@@ -17,7 +17,7 @@ Your script is paced at about 4:45, so you have about 15 seconds of slack. The p
 
 OBS Studio is free, open source and the standard tool for this job on Ubuntu. It records the screen, your camera and your microphone together, in one file, with the camera as a small box in the corner. The tools that come with Ubuntu (the GNOME screen recorder, Ctrl+Shift+Alt+R) record the screen only, with no camera, so they do not meet the "video of yourself" rule. SimpleScreenRecorder and Kazam can add a camera only awkwardly and do not work well on Wayland.
 
-**Plan A, used in this guide: one scene.** OBS shows your whole screen with your camera in the bottom-right corner. You switch between the slides, the app and your evidence files with **Alt+Tab**, exactly as you would in a live talk. There is nothing to configure per slide, and you need no keyboard shortcuts inside OBS, which matters because global shortcuts usually do not work on Wayland (section 3).
+**Plan A, used in this guide: one scene and your phone as the camera.** This guide is tailored to an **HP Elite x2 G2 running Ubuntu**, where the built-in laptop cameras are not detected by Ubuntu. Do not spend recording time troubleshooting those cameras. Use your phone with **DroidCam** instead. DroidCam exposes the phone feed to Ubuntu as a virtual Video4Linux camera, which OBS can add like an ordinary webcam. OBS shows your whole screen with that feed in the bottom-right corner. You switch between the slides, the app and your evidence files with **Alt+Tab**. There is nothing to configure per slide, and you need no keyboard shortcuts inside OBS, which matters because global shortcuts usually do not work on Wayland (section 3).
 
 ## 2. Install OBS Studio
 
@@ -59,18 +59,65 @@ sudo apt install -y xdg-desktop-portal xdg-desktop-portal-gnome pipewire wireplu
 
 Log out and back in, then try again. If it is still black, log out, click your name, click the gear icon at the bottom right and choose **Ubuntu on Xorg**, then log in and follow the `x11` row. This always works.
 
-## 4. Check your camera
+## 4. Use your phone as the camera with DroidCam
 
-If you use your phone as the camera through DroidCam, **start the DroidCam client and connect the phone first**, then run:
+The built-in cameras on this HP Elite x2 G2 are not currently detected by Ubuntu. That is why this recording setup uses your phone instead. The phone becomes the camera; Ubuntu sees a virtual camera device created by the `v4l2loopback` kernel module. This does not depend on Ubuntu detecting the laptop's internal cameras.
+
+### 4.1 Install the virtual-camera driver
+
+Open a terminal:
+
+```
+sudo apt update
+sudo apt install -y v4l2loopback-dkms linux-headers-$(uname -r) build-essential dkms v4l-utils
+```
+
+The kernel headers and build tools allow DKMS to build the virtual-camera module for the running Ubuntu kernel. Then load it:
+
+```
+sudo modprobe v4l2loopback
+lsmod | grep v4l2loopback
+```
+
+**You should see** `v4l2loopback` in the module list. If `modprobe` reports that the module is not found, check that the package installation completed and that the headers match the running kernel. If it reports **Key was rejected by service** or a signature/Secure Boot error, the kernel is blocking the unsigned module. Stop here and resolve the Secure Boot module-enrolment prompt before continuing; do not repeatedly reinstall the driver.
+
+### 4.2 Install the official DroidCam Linux client
+
+Download the current Ubuntu/Debian client from the official DroidCam Linux page. The current client is distributed as a 64-bit `.deb` package:
+
+```
+wget -O /tmp/droidcam_client_amd64.deb https://droidcam.app/go/droidCam.client.setup.deb
+sudo apt install -f /tmp/droidcam_client_amd64.deb
+```
+
+Official instructions: https://www.droidcam.app/linux/
+
+Use the official download rather than a third-party package. If the installer reports missing dependencies, let APT resolve them. If the client does not launch, note the exact error rather than downloading a random replacement.
+
+### 4.3 Connect the phone
+
+1. Install/open the **DroidCam** app on your phone and allow camera permission.
+2. Connect the phone and laptop to the **same Wi-Fi network**. Keep the phone awake and the DroidCam app open.
+3. Launch the DroidCam client on Ubuntu.
+4. Use **Refresh Device List**, select your phone, and connect. If automatic discovery fails, check that the phone app has local-network permission, toggle Wi-Fi off and on, and retry. A phone hotspot can be used if the normal network blocks device discovery.
+5. Use the phone's **rear camera** if it gives a clearer image. Put the phone at eye level, keep it steady, and connect its charger.
+
+DroidCam's Linux client uses the virtual-camera driver to expose the feed to other applications. Keep DroidCam connected while recording.
+
+### 4.4 Confirm Ubuntu can see the virtual camera
+
+With DroidCam connected, run:
 
 ```
 v4l2-ctl --list-devices
-ls /dev/video*
+ls -l /dev/video*
 ```
 
-**You should see** your camera listed. A DroidCam virtual camera appears as a `v4l2loopback` device (on your machine it has been `/dev/video14`). Note the name; you pick it in OBS in section 6.
+**You should see** a DroidCam or `v4l2loopback` camera and at least one `/dev/videoN` device. The number is assigned by the system and can change after reconnecting or rebooting. **Do not assume it will always be `/dev/video14`.** Note the device name and select the matching camera in OBS in section 6.
 
-If it is not listed: DroidCam is not connected yet; reconnect and run the commands again. If you get a permissions error in OBS later, run `sudo usermod -aG video $USER`, then log out and in.
+If no virtual camera appears, check that `v4l2loopback` is loaded, reconnect DroidCam, then run the commands again. If OBS reports a permission error, check the device permissions first. Only if your user is not in the `video` group, run `sudo usermod -aG video $USER` and log out and back in.
+
+Use DroidCam for **video only**. Select the laptop microphone or a headset microphone separately in OBS. DroidCam audio adds unnecessary setup and may introduce latency.
 
 ## 5. Prepare the room
 
@@ -110,7 +157,7 @@ Click **Apply**, then **OK**.
 In the **Sources** box at the bottom, click **+**. Add them in this order, because later sources sit on top.
 
 1. **Screen Capture (PipeWire)** or **Screen Capture (XSHM)** (see section 3). Name it `Screen`. Choose your whole screen.
-2. **Video Capture Device (V4L2)**. Name it `Camera`. Pick your camera. Set **Resolution/FPS Type** to **Custom** and **Resolution** to `1280x720`.
+2. **Video Capture Device (V4L2)**. Name it `Phone Camera (DroidCam)`. In the **Device** list, select the DroidCam/`v4l2loopback` device identified in section 4.4, not the HP's built-in camera entries. Set **Resolution/FPS Type** to **Custom** and **Resolution** to `1280x720`. If the device list is empty, return to section 4 and confirm the phone is connected and the virtual camera exists before continuing.
 3. **Audio Input Capture**. Name it `Mic`. Pick your microphone.
 
 ### 6.3 Put the camera in the corner the slides leave empty
@@ -296,9 +343,12 @@ These come from your own records. Saying them correctly is part of the marks.
 |---|---|
 | Black screen in `Screen` (Wayland) | Install the portal packages in section 3, log out and in. If still black, log in with **Ubuntu on Xorg** and use **Screen Capture (XSHM)**. |
 | The screen picker never appears | Click the `Screen` source's **Properties**, then **Select**; allow the share in the GNOME window. |
-| Camera not listed in OBS | The DroidCam client is not connected, or you opened OBS before connecting it. Connect the camera, then restart OBS. Check with `ls /dev/video*`. |
-| Camera permission denied | `sudo usermod -aG video $USER`, then log out and in. |
-| Camera is stretched | Set the camera Resolution to 1280x720 (section 6.2) and crop in **Edit Transform** (section 6.3). |
+| HP's built-in cameras are missing | Expected on this setup. Do not troubleshoot them for this recording. Use the phone camera through DroidCam (section 4). |
+| DroidCam does not discover the phone | Confirm both devices are on the same Wi-Fi, the phone app is open and has camera/local-network permission, then click **Refresh Device List**. Try a phone hotspot if the network blocks discovery. |
+| No `/dev/videoN` device appears | Run `lsmod | grep v4l2loopback`. If the module is absent, run `sudo modprobe v4l2loopback`. Reconnect DroidCam and check `v4l2-ctl --list-devices` again. |
+| Secure Boot blocks the virtual-camera module | If `modprobe` reports a signature or key-rejection error, complete Ubuntu's module-signing/MOK enrolment process, reboot, and try again. |
+| Camera permission denied | Check `ls -l /dev/video*` and `groups`. If your user is not in the `video` group, run `sudo usermod -aG video $USER`, then log out and in. |
+| Camera is stretched | Set the DroidCam source resolution to 1280x720 (section 6.2) and crop in **Edit Transform** (section 6.3). |
 | Nobody can hear me | Check the `Mic` source device; check the Audio Mixer meter moves; check the mic is not muted in Ubuntu **Settings, Sound, Input**. |
 | Voice is quiet or hissy | Raise **Gain** by 5 dB; make sure **Noise Suppression** is on; move the mic closer. |
 | Video stutters or the laptop fans scream | Lower Output (Scaled) Resolution to 1280x720; close other programs; in **Settings, Output** switch Encoder to a hardware option if your machine lists one. |
@@ -312,7 +362,7 @@ These come from your own records. Saying them correctly is part of the marks.
 
 ## 15. One-page checklist
 
-1. OBS installed, one scene set up, ten-second test passed.
+1. OBS installed, DroidCam virtual-camera driver and client installed, phone connected, one scene set up, ten-second test passed.
 2. Do Not Disturb on, screen never blanks, charger in.
 3. App running on a fresh database; Student and Lecturer windows signed in; demo practised to 20 seconds.
 4. Deck open in full screen, rehearsal mode **off**; evidence windows open at the right pages.
